@@ -998,7 +998,7 @@
     $('netVal').className = r.net < 0 ? 'neg' : '';
     $('netLabel').textContent = r.net >= 0 ? '만기까지 남는 돈 (총 이자 절감 − 비용)' : '만기까지 오히려 나가는 돈';
     if (r.saved > 0) {
-      $('netSub').innerHTML = '이자 <b>' + eokWon(r.saved) + '</b> 아끼고, 갈아타기 비용 <b>' + eokWon(r.cost) + '</b>을 빼면 <b>' + eokWon(r.net) + '</b>' + (r.net >= 0 ? '이 남아요' : '이 모자라요');
+      $('netSub').innerHTML = '이자 <b>' + eokWon(r.saved) + '</b> 아끼고, 갈아타기 비용 <b>' + eokWon(r.cost) + '</b>을 빼면 <b>' + eokWon(Math.abs(r.net)) + '</b>' + (r.net >= 0 ? '이 남아요' : '이 모자라요');
     } else if (r.saved === 0) {
       $('netSub').innerHTML = '두 금리가 같아서 이자 절감이 없어요.';
     } else {
@@ -1066,7 +1066,7 @@
       return { t: t, cum: cum, net: nt };
     });
     $('miles').innerHTML = mileData.map(function (d) {
-      var label = d.t === n ? '만기 (' + termLabel(n) + ')' : d.t + '개월 (' + (d.t / 12) + '년)';
+      var label = d.t === n ? '만기 (' + termLabel(n) + ')' : (d.t / 12) + '년 뒤';
       var w = Math.max(5, Math.abs(d.net) / maxAbs * 100);
       var neg = d.net < 0;
       return '<div class="row' + (neg ? ' neg' : '') + '">' +
