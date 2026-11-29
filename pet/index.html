@@ -189,6 +189,9 @@
   .opt[aria-pressed="true"] .ot{color:var(--main-d)}
   .opt[aria-pressed="true"] .of{background:#fff;color:var(--main-d)}
 
+  .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .sizes .chip{flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:13px;justify-content:center}
+  .sizes .chip small{font-size:9.5px;letter-spacing:-.01em}
   .date-wrap{margin-top:12px}
   .date-wrap input[type=date]{
     width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#F8F5F2;
@@ -352,7 +355,7 @@
   <header class="hero">
     <span class="eyebrow">2026 · 반려동물 건강 계산</span>
     <h1>우리 아이 사람 나이,<br>하루 사료는 몇 g?</h1>
-    <p>체중과 활동량만 넣으면 사람 나이, 하루 칼로리,<br>사료량과 물 양까지 한 번에 계산해요.</p>
+    <p>체중과 활동량만 넣으면 사람 나이, 하루 칼로리, <br>사료량과 물 양까지 한 번에 계산해요.</p>
   </header>
 
   <div class="layout">
@@ -370,7 +373,7 @@
           <div class="field-head">
             <label id="sizeLabel">체급 <span class="hint">성견 몸무게 기준</span></label>
           </div>
-          <div class="chips" id="sizeChips" role="group" aria-label="체급">
+          <div class="chips sizes" id="sizeChips" role="group" aria-label="체급">
             <button type="button" class="chip" data-size="small" aria-pressed="true">소형 <small>10kg 미만</small></button>
             <button type="button" class="chip" data-size="medium" aria-pressed="false">중형 <small>10~25kg</small></button>
             <button type="button" class="chip" data-size="large" aria-pressed="false">대형 <small>25kg 이상</small></button>
