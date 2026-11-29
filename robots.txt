@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://minitool-kr.github.io/sitemap.xml
+Sitemap: https://minitool.kr/sitemap.xml

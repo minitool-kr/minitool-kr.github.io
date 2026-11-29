@@ -3,16 +3,16 @@
 설치도 회원가입도 없이 브라우저에서 바로 쓰는 한국어 생활 계산기 모음입니다.
 모든 계산은 서버가 아니라 이용자의 브라우저 안에서만 이뤄집니다.
 
-**사이트:** https://minitool-kr.github.io/
+**사이트:** https://minitool.kr/
 
 ## 도구
 
 | 도구 | 주소 | 설명 |
 | --- | --- | --- |
-| 대출 갚을까, 투자할까? | [/loan/](https://minitool-kr.github.io/loan/) | 여윳돈으로 대출 상환 vs 예적금·투자 비교 (세금·중도상환수수료 반영) |
-| N빵 정산기 | [/nbbang/](https://minitool-kr.github.io/nbbang/) | 모임·여행 비용 자동 정산 + 카톡 붙여넣기용 영수증 |
-| 점심 커피값 내기 | [/coffee/](https://minitool-kr.github.io/coffee/) | 룰렛·사다리·폭탄으로 커피 대장 뽑기 |
-| 연말정산 카드 황금비율 | [/tax/](https://minitool-kr.github.io/tax/) | 신용 15%·체크 30% 소득공제 25% 문턱·한도 계산 + 12월 시뮬레이션 |
+| 대출 갚을까, 투자할까? | [/loan/](https://minitool.kr/loan/) | 여윳돈으로 대출 상환 vs 예적금·투자 비교 (세금·중도상환수수료 반영) |
+| N빵 정산기 | [/nbbang/](https://minitool.kr/nbbang/) | 모임·여행 비용 자동 정산 + 카톡 붙여넣기용 영수증 |
+| 점심 커피값 내기 | [/coffee/](https://minitool.kr/coffee/) | 룰렛·사다리·폭탄으로 커피 대장 뽑기 |
+| 연말정산 카드 황금비율 | [/tax/](https://minitool.kr/tax/) | 신용 15%·체크 30% 소득공제 25% 문턱·한도 계산 + 12월 시뮬레이션 |
 
 ## 구성
 
