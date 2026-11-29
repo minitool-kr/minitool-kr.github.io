@@ -229,7 +229,7 @@
 
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
   .stat{background:#F7F9FB;border-radius:12px;padding:10px 9px}
-  .stat .k{font-size:10.5px;font-weight:700;color:var(--tert);letter-spacing:-.01em;line-height:1.35}
+  .stat .k{font-size:10px;font-weight:700;color:var(--tert);letter-spacing:-.02em;line-height:1.35;white-space:nowrap}
   .stat .v{font-size:14px;font-weight:800;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
   .stat .v small{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0}
 
@@ -813,8 +813,8 @@
     $('statGeneral').innerHTML = num2(up * (1 + state.brand / 100 + (state.fixedBank ? 0 : state.bank / 100))) + '<small>원</small>';
     $('statCash').innerHTML = num2(r.cashRate * c.unitPer) + '<small>원</small>';
     var per = (c.unitPer === 100 ? '100' + c.short : '1' + c.short) + '당';
-    $('statTravelLabel').textContent = '트래블카드 ' + per;
-    $('statGeneralLabel').textContent = '일반카드 ' + per;
+    $('statTravelLabel').textContent = '트래블 ' + per;
+    $('statGeneralLabel').textContent = '일반 ' + per;
     $('statCashLabel').textContent = '현찰 ' + per;
 
     $('dccText').innerHTML = '일반카드로 원화결제(DCC)를 하면 <b>' + nf(r.dcc) + '원</b>이 청구돼요. 현지통화로 결제하면 <b>' + nf(r.general) + '원</b>이라 <b>' + nf(r.dcc - r.general) + '원</b> 더 냅니다.';
