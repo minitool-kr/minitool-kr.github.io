@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F8">
+<title>해외여행 결제 비교 계산기 · 트래블카드 vs 일반카드 vs 현찰 환전 | 미니툴</title>
+<meta name="description" content="해외에서 쓸 금액을 넣으면 트래블카드·일반 신용카드·은행 현찰 환전 중 무엇이 얼마나 싼지 바로 비교합니다. 국제브랜드 수수료, 해외이용 수수료, 현찰 스프레드와 환전 우대율, 원화결제(DCC) 손해까지 한 번에 계산해요.">
+<meta name="keywords" content="해외여행 환전 계산기, 트래블카드 비교, 트래블월렛 트래블로그, 해외결제 수수료, 국제브랜드 수수료, 현찰 환전 우대율, DCC 원화결제, 달러 환율 계산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="해외여행 결제 비교기 | 트래블카드 vs 일반카드 vs 현찰">
+<meta property="og:description" content="같은 100달러를 써도 수단에 따라 1~5% 차이가 납니다. 트래블카드·일반카드·현찰 환전을 총 원화 금액으로 비교하고 DCC 손해까지 확인하세요.">
+<link rel="canonical" href="https://minitool-kr.github.io/travel/">
+<meta property="og:url" content="https://minitool-kr.github.io/travel/">
+<meta property="og:image" content="https://minitool-kr.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 해외여행 카드 결제 vs 환전 비교기 (트래블카드·일반카드·현찰)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool-kr.github.io/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 해외여행 결제 비교기">
+<meta name="twitter:title" content="해외여행 결제 비교기">
+<meta name="twitter:description" content="트래블카드·일반카드·현찰 환전, 총 원화 금액으로 비교하고 DCC 손해까지 확인.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "트래블카드가 일반 신용카드보다 얼마나 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "트래블카드는 보통 환전 수수료와 해외 결제 수수료가 0%입니다. 일반 신용·체크카드는 국제브랜드 수수료 1.0~1.4%에 은행 해외이용 수수료 0.18~0.3%가 붙어 100만원을 쓰면 1만2천원 안팎이 더 나갑니다. 다만 트래블카드는 충전한 잔액만큼만 쓸 수 있고, ATM 인출 수수료·환율 우대 조건이 상품마다 달라 미리 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현지에서 원화로 결제하면 왜 손해인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가맹점이 원화로 환산해 청구하는 DCC(원화결제)를 쓰면 가맹점·카드사 환율에 3~5% 마진이 붙습니다. 결제 단계에서 'KRW'와 '현지통화' 중 고르라고 물으면 반드시 현지통화를 선택해야 합니다. 원화 금액이 미리 보여 편해 보이지만 실제로는 그만큼 더 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현찰 환전은 어떤 통화가 불리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "달러·엔·유로는 현찰 살 때 스프레드가 1.75~2% 수준이지만, 베트남 동·태국 바트·대만 달러 같은 통화는 취급량이 적어 4~9%까지 벌어집니다. 100만원을 환전하면 4만~9만원이 수수료로 나가는 셈이라, 동남아 여행은 트래블카드나 현지 ATM 인출이 유리한 경우가 많습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환전 우대율 90%는 정말 공짜인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우대율은 매매기준율과 현찰 살 때 환율의 차이(스프레드)를 깎아 주는 비율입니다. 90% 우대라도 기준 환율에 붙는 10%만큼은 남고, 카드사·은행의 해외 이용 수수료나 타행 인출 수수료, 최소 수수료가 따로 붙을 수 있습니다. 우대율과 함께 총 원화 금액을 비교해야 정확합니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --main:#0B7FD4;
+    --main-d:#075E9E;
+    --main-soft:#E7F3FC;
+    --ink:#191F28;
+    --sub:#6B7684;
+    --tert:#8B95A1;
+    --line:#EBEEF1;
+    --bg:#F2F5F8;
+    --card:#FFFFFF;
+    --teal:#0FA3A3;
+    --teal-soft:#E4F6F5;
+    --green:#0FA968;
+    --green-soft:#E6F7EF;
+    --gold:#E8A200;
+    --gold-soft:#FFF6E0;
+    --red:#D64545;
+    --red-soft:#FDECEC;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(20,30,50,.04), 0 8px 22px rgba(20,30,50,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button,input,select,summary{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .app{width:100%;max-width:480px;margin:0 auto;padding:0 16px 64px}
+
+  .hero{padding:30px 4px 20px}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--main-d);background:var(--main-soft);padding:5px 10px;border-radius:999px;
+  }
+  .hero h1{font-size:26px;line-height:1.32;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+  .hero p{margin-top:8px;font-size:14px;color:var(--sub);letter-spacing:-.01em}
+
+  .layout{display:grid;gap:14px}
+  .col{display:grid;gap:14px;min-width:0}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:20px 16px;
+    box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);
+  }
+  .card-title{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .card-desc{font-size:12.5px;color:var(--sub);margin-top:4px}
+
+  .field{padding:15px 0;border-bottom:1px solid var(--line)}
+  .field:last-of-type{border-bottom:0;padding-bottom:2px}
+  .field-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .field-head label{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+  .field-head .hint{font-size:11.5px;font-weight:500;color:var(--tert);letter-spacing:0}
+  .amount{
+    display:flex;align-items:baseline;gap:3px;background:#F7F9FB;border:1px solid transparent;
+    border-radius:12px;padding:6px 10px;transition:border-color .15s,background .15s;flex:0 0 auto;
+  }
+  .amount:focus-within{border-color:var(--main);background:#fff}
+  .amount input{
+    width:112px;border:0;background:transparent;text-align:right;padding:0;
+    font-size:18px;font-weight:800;color:var(--main-d);letter-spacing:-.02em;
+    font-feature-settings:"tnum";outline:none;
+  }
+  .amount input::-webkit-outer-spin-button,.amount input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .amount input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .amount .unit{font-size:12px;font-weight:700;color:var(--sub);flex:0 0 auto}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:8px 0 0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--main) 0 var(--p,50%),#E4E8EC var(--p,50%) 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:#fff;border:2px solid var(--main);margin-top:-7px;
+    box-shadow:0 2px 6px rgba(20,30,50,.18);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#E4E8EC}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--main)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--main);background:#fff;border-radius:50%}
+  input[type=range]:focus-visible{outline:2px solid var(--main);outline-offset:4px;border-radius:99px}
+
+  .cur-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .cur-chip{
+    display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;color:#41506A;letter-spacing:-.01em;
+    transition:all .15s;
+  }
+  .cur-chip .c{font-size:10.5px;font-weight:700;color:var(--tert)}
+  .cur-chip[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 4px 12px rgba(11,127,212,.24)}
+  .cur-chip[aria-pressed="true"] .c{color:rgba(255,255,255,.82)}
+
+  .rate-line{margin-top:12px;padding:11px 12px;border-radius:12px;background:#F7F9FB;font-size:12px;color:var(--sub);line-height:1.6}
+  .rate-line b{color:var(--main-d);font-weight:800}
+
+  .fold{margin-top:14px;border-radius:14px;background:#F7F9FB;overflow:hidden}
+  .fold > summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:13px 14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+  }
+  .fold > summary::-webkit-details-marker{display:none}
+  .fold > summary .chev{
+    width:18px;height:18px;flex:0 0 auto;border-radius:50%;background:#E4E8EC;
+    display:grid;place-items:center;transition:transform .2s;color:var(--sub);font-size:10px;
+  }
+  .fold[open] > summary .chev{transform:rotate(180deg)}
+  .fold-body{padding:0 14px 6px}
+  .fold-body .field{border-bottom-color:#E9EDF1;padding:12px 0}
+  .fold-note{font-size:11.5px;color:var(--tert);padding:6px 0 10px;line-height:1.55}
+
+  .pct{display:flex;align-items:baseline;gap:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+  .pct input{width:62px;border:0;background:transparent;text-align:right;font-size:15px;font-weight:800;color:var(--main-d);outline:none}
+  .pct input::-webkit-outer-spin-button,.pct input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pct span{font-size:11.5px;font-weight:700;color:var(--sub)}
+  .check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700;color:#41506A;cursor:pointer}
+  .check input{width:18px;height:18px;accent-color:var(--main)}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;
+    padding:7px 11px;border-radius:999px;background:var(--teal-soft);color:#0A7A7A;letter-spacing:-.01em;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .badge.warn{background:var(--red-soft);color:var(--red)}
+
+  .result-main{margin-top:14px}
+  .result-label{font-size:13px;font-weight:700;color:var(--sub)}
+  .result-value{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+  .result-value b{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+  .result-value span{font-size:16px;font-weight:800;color:var(--sub)}
+  .result-sub{margin-top:6px;font-size:13px;color:var(--sub);letter-spacing:-.01em}
+  .result-sub b{color:var(--main-d);font-weight:800}
+
+  .rows{display:grid;gap:9px;margin-top:16px}
+  .row{
+    border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#FBFCFD;
+    transition:border-color .15s,background .15s;
+  }
+  .row.best{border-color:#9FD9C4;background:#F4FCF8}
+  .row-top{display:flex;align-items:baseline;gap:8px}
+  .row-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .row-tag{font-size:10.5px;font-weight:800;color:#0A7A5A;background:#DDF5EA;border-radius:6px;padding:2px 6px}
+  .row-tag.muted{color:#6B7684;background:#EFF2F5}
+  .row-val{margin-left:auto;font-size:16px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .row-val small{font-size:11px;font-weight:700;color:var(--sub)}
+  .row-bar{height:7px;border-radius:99px;background:#EDF0F4;margin-top:9px;overflow:hidden}
+  .row-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7FC4EE,var(--main));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .row.best .row-bar i{background:linear-gradient(90deg,#5ED3A8,var(--green))}
+  .row-foot{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:var(--tert);font-weight:600}
+  .row-foot b{color:var(--sub);font-weight:800}
+  .row-diff{margin-left:auto;font-weight:800;color:var(--red)}
+  .row-diff.zero{color:#0A7A5A}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stat{background:#F7F9FB;border-radius:12px;padding:10px 9px}
+  .stat .k{font-size:10.5px;font-weight:700;color:var(--tert);letter-spacing:-.01em;line-height:1.35}
+  .stat .v{font-size:14px;font-weight:800;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
+  .stat .v small{font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0}
+
+  .dcc{
+    margin-top:14px;border-radius:14px;padding:13px 14px;background:var(--red-soft);
+    font-size:12.5px;color:#8B2B2B;line-height:1.55;letter-spacing:-.01em;
+  }
+  .dcc .t{font-size:13px;font-weight:800;color:var(--red);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+  .dcc b{font-weight:800}
+  .spot{
+    margin-top:14px;border-radius:14px;padding:14px;background:var(--main-soft);
+    font-size:13.5px;font-weight:700;color:#0B4F7F;letter-spacing:-.01em;line-height:1.55;
+  }
+  .spot b{font-size:15px;font-weight:800}
+
+  .bd{margin-top:16px;border-top:1px solid var(--line)}
+  .bd > summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0 0;font-size:13px;font-weight:800;letter-spacing:-.01em;cursor:pointer;color:var(--sub);
+  }
+  .bd > summary::-webkit-details-marker{display:none}
+  .bd > summary .chev{color:var(--tert);font-size:12px;transition:transform .2s}
+  .bd[open] > summary .chev{transform:rotate(180deg)}
+  .bd-body{padding:12px 0 0}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th:first-child,.tbl td:first-child{text-align:left}
+  .tbl thead th{font-size:11px;font-weight:700;color:var(--tert);padding-bottom:6px}
+  .tbl th{font-weight:600;color:var(--sub)}
+  .tbl td{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .tbl tr.total th,.tbl tr.total td{border-bottom:0;font-size:13.5px;padding-top:11px}
+  .rate-note{margin-top:12px;padding:12px;border-radius:12px;background:#F7F9FB;font-size:11.5px;color:var(--sub);line-height:1.6}
+  .rate-note b{color:var(--ink)}
+
+  .copy-row{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;
+    font-size:13px;font-weight:800;letter-spacing:-.01em;color:#3D4A63;transition:background .15s;
+  }
+  .btn:active{background:#F2F4F6}
+  .btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+  .btn.primary:active{background:var(--main-d)}
+  .copy-note{margin-top:8px;font-size:11.5px;color:var(--main-d);font-weight:700;text-align:center}
+
+  .guide-head{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.4}
+  .guide-body{font-size:13.5px;color:#3F4B5B;margin-top:8px;letter-spacing:-.01em;line-height:1.65}
+  .bullets{margin-top:14px;display:grid;gap:10px}
+  .bullets li{position:relative;padding-left:14px;font-size:13px;color:var(--sub);letter-spacing:-.01em;line-height:1.6}
+  .bullets li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#C3CAD2}
+  .bullets li b{color:var(--ink);font-weight:800}
+
+  .faq-head{font-size:18px;font-weight:800;letter-spacing:-.02em;padding:26px 4px 4px}
+  .faq-sub{font-size:12.5px;color:var(--sub);padding:0 4px 12px}
+  .faq{display:grid;gap:8px}
+  .q{background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);overflow:hidden}
+  .q > summary{
+    list-style:none;display:flex;align-items:flex-start;gap:10px;justify-content:space-between;
+    padding:15px 14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+  }
+  .q > summary::-webkit-details-marker{display:none}
+  .q > summary .qm{color:var(--main);font-weight:800;flex:0 0 auto}
+  .q > summary .chev{flex:0 0 auto;color:var(--tert);font-size:11px;margin-top:2px;transition:transform .2s}
+  .q[open] > summary .chev{transform:rotate(180deg)}
+  .q .a{padding:0 14px 15px 32px;font-size:13px;color:#4A5565;line-height:1.65;letter-spacing:-.01em}
+  .q .a b{color:var(--ink)}
+
+  .disclaimer{
+    margin-top:20px;padding:16px;border-radius:16px;background:#E9EDF2;
+    font-size:11.5px;color:#5A6676;line-height:1.7;letter-spacing:-.01em;
+  }
+  .disclaimer strong{display:block;font-weight:800;color:#3B4757;margin-bottom:4px;font-size:12px}
+  .foot{margin-top:18px;text-align:center;font-size:11px;color:var(--tert);line-height:1.6}
+
+  @media (max-width:359px){
+    .field-head label{font-size:13px;gap:4px}
+    .amount input{font-size:16px}
+    .app{padding:0 12px 56px}
+    .card{padding:18px 13px}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:920px){
+    .app{max-width:1000px;padding:0 24px 80px}
+    .hero{padding:44px 4px 26px}
+    .hero h1{font-size:32px}
+    .hero p{font-size:15px}
+    .layout{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+    .col-left{position:sticky;top:20px}
+    .card{padding:24px 20px;border-radius:22px}
+    .result-value b{font-size:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---- mini-tools 공통 크롬 ---- */
+  .mt-bar{background:rgba(255,255,255,.92);border-bottom:1px solid rgba(17,28,46,.09);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif}
+  .mt-bar-inner{max-width:1120px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mt-home{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#3D4A63;text-decoration:none;padding:6px 12px;border-radius:999px;background:#EDF1F7;line-height:1.25}
+  .mt-home:active{background:#E1E8F2}
+  .mt-brand{font-size:12px;font-weight:800;color:#8A94A6;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mt-footer{padding:26px 16px 42px;border-top:1px solid rgba(17,28,46,.09);background:rgba(255,255,255,.6);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;color:#6B7789;font-size:12.5px;line-height:1.7;word-break:keep-all}
+  .mt-footer-inner{max-width:520px;margin:0 auto}
+  .mt-footer-home{display:inline-block;font-size:13px;font-weight:800;color:#3D4A63;text-decoration:none;margin-bottom:10px}
+  .mt-footer-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+  .mt-footer-tools a{display:inline-block;padding:6px 11px;border-radius:999px;background:#F1F4F9;color:#4A576E;text-decoration:none;font-size:12px;font-weight:700}
+  .mt-footer-note{margin:0 0 6px;font-size:11.5px;color:#8792A4}
+  .mt-footer-note a{color:#6B7789;text-decoration:underline}
+  /* ===== 쿠팡 파트너스 배너 ===== */
+  .mt-ad{margin:28px auto 36px;width:100%;max-width:680px;padding:0 16px}
+  .mt-ad-card{background:#fff;border:1px solid #E4E9F0;border-radius:18px;padding:15px 15px 12px;box-shadow:0 1px 2px rgba(16,28,46,.04)}
+  .mt-ad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .mt-ad-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#3D4A63;line-height:1.3}
+  .mt-ad-tag{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#8792A4;background:#F3F6FA;border-radius:6px;padding:2px 7px}
+  .mt-ad-slot{max-width:100%;overflow:hidden;text-align:center;line-height:0}
+  .mt-ad-slot ins{max-width:100%}
+  .mt-ad-slot iframe{max-width:100%;border:0;vertical-align:top}
+  .mt-ad-note{margin:9px 0 0;font-size:11px;line-height:1.65;color:#8792A4;text-align:left;word-break:keep-all}
+  @media (max-width:520px){
+    .mt-ad{margin:22px auto 28px;padding:0 12px}
+    .mt-ad-card{padding:13px 12px 11px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 매일 쓰는 무료 계산기</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">2026 · 해외 결제 수수료 비교</span>
+    <h1>해외여행 결제<br>뭐가 제일 이득?</h1>
+    <p>트래블카드·일반카드·현찰 환전, 같은 금액을 써도<br>수단에 따라 1~5% 차이가 나요.</p>
+  </header>
+
+  <div class="layout">
+    <div class="col col-left">
+      <section class="card" aria-labelledby="curTitle">
+        <h2 class="card-title" id="curTitle">여행지 통화</h2>
+        <p class="card-desc">현지에서 쓸 통화와 환율을 확인해 주세요.</p>
+        <div class="cur-chips" id="curChips" role="group" aria-label="통화 선택"></div>
+
+        <div class="field" style="margin-top:14px">
+          <div class="field-head">
+            <label for="inRate" id="rateLabel">매매기준율 <span class="hint" id="rateHint">1달러당</span></label>
+            <div class="amount">
+              <input id="inRate" type="number" inputmode="decimal" min="0" step="0.01" value="1335.11">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="rate-line" id="rateLine">2026년 11월 29일 시장 환율을 참고값으로 넣었어요. 은행 고시 환율로 바꿔도 돼요.</div>
+      </section>
+
+      <section class="card" aria-labelledby="amtTitle">
+        <h2 class="card-title" id="amtTitle">현지에서 쓸 금액</h2>
+        <p class="card-desc">호텔·쇼핑·식비를 합쳐 대략 넣어 보세요.</p>
+
+        <div class="field" style="margin-top:6px">
+          <div class="field-head">
+            <label for="inAmount">결제 금액</label>
+            <div class="amount">
+              <input id="inAmount" type="number" inputmode="numeric" min="0" step="1" value="500">
+              <span class="unit" id="amtUnit">달러</span>
+            </div>
+          </div>
+          <input id="rgAmount" type="range" min="0" max="3000" step="10" value="500" aria-label="결제 금액 조절">
+        </div>
+        <div class="rate-line" id="amtEcho">현지 결제액 <b>500달러</b> = 기준 환율로 <b>667,555원</b></div>
+      </section>
+
+      <section class="card" aria-labelledby="optTitle">
+        <h2 class="card-title" id="optTitle">수수료 조건</h2>
+        <p class="card-desc">카드사·은행 조건을 알면 더 정확해져요.</p>
+
+        <details class="fold">
+          <summary><span>카드·환전 수수료 조정</span><span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="fold-body">
+            <div class="field">
+              <div class="field-head">
+                <label for="inTravel">트래블카드 해외결제 수수료 <span class="hint">보통 0%</span></label>
+                <div class="pct"><input id="inTravel" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0"><span>%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="inBrand">일반카드 국제브랜드 수수료 <span class="hint">1.0~1.4%</span></label>
+                <div class="pct"><input id="inBrand" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="1.0"><span>%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="inBank">일반카드 해외이용 수수료 <span class="hint">0.18~0.3%</span></label>
+                <div class="pct"><input id="inBank" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.2"><span>%</span></div>
+              </div>
+              <label class="check"><input type="checkbox" id="fixedBank"> 대신 건당 $0.50 고정으로 계산</label>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="inSpread">현찰 살 때 스프레드 <span class="hint" id="spreadHint">달러 1.75%</span></label>
+                <div class="pct"><input id="inSpread" type="number" inputmode="decimal" min="0" max="15" step="0.05" value="1.75"><span>%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="rgPref">환전 우대율 <span class="hint">0~90%</span></label>
+                <div class="pct"><input id="inPref" type="number" inputmode="numeric" min="0" max="90" step="5" value="50"><span>%</span></div>
+              </div>
+              <input id="rgPref" type="range" min="0" max="90" step="5" value="50" aria-label="환전 우대율 조절">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="inDcc">원화결제(DCC) 추가 마크업 <span class="hint">3~5%</span></label>
+                <div class="pct"><input id="inDcc" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="3.5"><span>%</span></div>
+              </div>
+            </div>
+            <p class="fold-note">우대율은 스프레드를 깎아 주는 비율이에요. 90%면 스프레드의 90%를 빼고 남은 10%만 붙습니다.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="col col-right">
+      <section class="card" aria-labelledby="resTitle">
+        <span class="badge" id="bestBadge"><span class="dot"></span><span id="bestBadgeText">계산 중</span></span>
+        <h2 class="card-title" id="resTitle" style="margin-top:12px">가장 싼 방법</h2>
+        <div class="result-main">
+          <div class="result-value"><b id="bestTotal">0</b><span>원</span></div>
+          <p class="result-sub" id="bestSub">금액을 넣으면 비교해 드려요.</p>
+        </div>
+
+        <div class="rows" id="rows"></div>
+
+        <div class="stats">
+          <div class="stat"><div class="k" id="statTravelLabel">트래블카드</div><div class="v" id="statTravel">0<small>원</small></div></div>
+          <div class="stat"><div class="k" id="statGeneralLabel">일반카드</div><div class="v" id="statGeneral">0<small>원</small></div></div>
+          <div class="stat"><div class="k" id="statCashLabel">현찰</div><div class="v" id="statCash">0<small>원</small></div></div>
+        </div>
+
+        <div class="dcc" id="dccBox">
+          <div class="t">⚠️ 현지에서 '원화'로 결제하면</div>
+          <div id="dccText">계산 중</div>
+        </div>
+
+        <div class="spot" id="spot">가장 유리한 수단을 알려드릴게요.</div>
+
+        <details class="bd">
+          <summary>계산 내역 보기 <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="bd-body">
+            <table class="tbl">
+              <thead><tr><th>항목</th><th>트래블카드</th><th>일반카드</th><th>현찰</th></tr></thead>
+              <tbody id="bdBody"></tbody>
+            </table>
+            <p class="rate-note">
+              <b>계산 방식</b> 기준 환율 × 금액에 각 수단의 수수료를 더했어요. 현찰은 스프레드에 (1−우대율)을 곱해 살 때 환율을 만들었습니다. 카드 결제일에 환율이 오르내리면 실제 금액은 달라질 수 있어요.
+            </p>
+          </div>
+        </details>
+
+        <div class="copy-row">
+          <button class="btn primary" type="button" id="shareBtn">결과 공유하기</button>
+          <button class="btn" type="button" id="copyBtn">복사</button>
+        </div>
+        <p class="copy-note" id="copyNote" hidden>결과를 복사했어요. 카톡에 붙여넣어 보세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="guideTitle">
+        <h2 class="guide-head" id="guideTitle">현지에서 이 세 가지만 기억하세요</h2>
+        <p class="guide-body">수수료는 결제할 때 한 번에 보이지 않아서, 돌아와서 명세서를 봐야 알게 되는 경우가 많아요.</p>
+        <ul class="bullets">
+          <li><b>원화(KRW) 말고 현지통화로</b> — 결제 단말기에 원화 금액이 먼저 뜨면 DCC예요. 3~5% 더 냅니다.</li>
+          <li><b>큰 결제는 트래블카드</b>로, 환전 수수료 0%·해외결제 수수료 0%인 상품이 많아요. 충전 잔액과 ATM 인출 한도는 미리 확인하세요.</li>
+          <li><b>현찰은 달러·엔·유로가 유리</b>해요. 동·바트·대만달러는 스프레드가 4~9%라 소액만 바꾸는 편이 좋아요.</li>
+          <li><b>환전 우대율은 스프레드 기준</b>이에요. 90% 우대라도 카드 수수료·ATM 수수료가 따로 붙을 수 있어요.</li>
+          <li>시장·노점은 현금, 호텔·면세점·대형마트는 카드가 편해요. 잔돈은 남기지 말고 마지막에 쓰세요.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="faq-wrap">
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">수수료 구조가 헷갈릴 때 확인해 보세요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span class="qm">Q</span><span>트래블카드가 일반카드보다 얼마나 유리한가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">대개 <b>1.2~1.7%</b> 차이예요. 일반 신용·체크카드는 국제브랜드 수수료 1.0~1.4%에 은행 해외이용 수수료 0.18~0.3%가 붙습니다. 100만원을 쓰면 1만2천원 안팎이 더 나가는 셈이에요. 대신 트래블카드는 충전한 만큼만 쓸 수 있고, ATM 인출 수수료와 환율 우대 조건이 상품마다 달라요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>현지에서 원화로 결제하면 왜 손해인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">가맹점이 자체 환율로 원화를 계산해 청구하는 DCC(원화결제)에는 <b>3~5% 마진</b>이 붙어요. 원화 금액이 미리 보여 편해 보이지만 실제로는 그만큼 더 냅니다. 결제할 때 'KRW'와 현지통화 중 고르라고 하면 반드시 현지통화를 선택하세요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>현찰 환전은 어떤 통화가 불리한가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">달러·엔·유로는 스프레드가 <b>1.75~2%</b> 수준이지만 베트남 동·태국 바트·대만 달러는 취급량이 적어 <b>4~9%</b>까지 벌어져요. 100만원을 바꾸면 4만~9만원이 수수료로 나가는 셈입니다. 동남아는 트래블카드나 현지 ATM 인출이 유리한 경우가 많아요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>환전 우대율 90%는 정말 공짜인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">우대율은 매매기준율과 현찰 살 때 환율의 차이(스프레드)를 깎아 주는 비율이에요. 90% 우대라도 남은 10%는 붙고, 타행 인출 수수료·최소 수수료가 따로 있을 수 있어요. 우대율뿐 아니라 <b>총 원화 금액</b>으로 비교해야 정확합니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>계산에 쓴 환율은 어디서 가져왔나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">2026년 11월 29일 시장 환율을 참고값으로 넣었어요. 은행의 매매기준율·현찰 환율은 고시 시점마다 조금씩 달라서, 실제로 환전하거나 결제할 때의 환율을 위 칸에 직접 넣으면 더 정확하게 계산됩니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>알아 두세요</strong>
+    이 계산기는 공개된 환율과 일반적인 수수료율을 기준으로 한 참고용 도구입니다. 카드사·은행·상품마다 수수료율과 우대 조건이 다르고, 카드 결제일의 환율·국제브랜드 적용 환율에 따라 실제 청구 금액이 달라집니다. 특정 상품의 가입을 권유하지 않으며, 정확한 조건은 발급사 안내를 확인해 주세요.
+  </div>
+  <p class="foot">미니툴 · 계산은 이 기기 안에서만 이뤄지고 입력값은 서버로 보내지 않아요.</p>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">오늘의 추천 상품</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../electric/">겨울 난방 전기요금</a></li>
+      <li><a href="../loan/">대출 갚을까 투자할까</a></li>
+      <li><a href="../nbbang/">N빵 정산기</a></li>
+      <li><a href="../coffee/">커피값 내기</a></li>
+      <li><a href="../tax/">연말정산 카드</a></li>
+    </ul>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 통화 데이터 (rate = unitPer 단위당 원, 2026-11-29 시장 환율 참고값) ---------- */
+  var CURRENCIES = [
+    { code: 'USD', name: '미국 달러', short: '달러', unit: '\u0024', unitPer: 1,   rate: 1335.11, spread: 1.75, step: 10,    max: 5000,    def: 500,    amtUnit: '달러' },
+    { code: 'JPY', name: '일본 엔',  short: '엔',   unit: '\u00a5', unitPer: 100, rate: 837.88,  spread: 1.75, step: 1000,  max: 500000,  def: 50000,  amtUnit: '엔' },
+    { code: 'EUR', name: '유로',     short: '유로', unit: '\u20ac', unitPer: 1,   rate: 1464.13, spread: 1.99, step: 10,    max: 3000,    def: 300,    amtUnit: '유로' },
+    { code: 'VND', name: '베트남 동', short: '동',  unit: '\u20ab', unitPer: 100, rate: 5.18,    spread: 6.0,  step: 50000, max: 20000000, def: 1000000, amtUnit: '동' },
+    { code: 'THB', name: '태국 바트', short: '바트', unit: '\u0e3f', unitPer: 1,  rate: 39.35,   spread: 4.5,  step: 500,   max: 50000,   def: 10000,  amtUnit: '바트' },
+    { code: 'TWD', name: '대만 달러', short: '대만', unit: 'NT\u0024', unitPer: 1, rate: 40.49, spread: 4.5,  step: 500,   max: 50000,   def: 10000,  amtUnit: '대만달러' },
+    { code: 'SGD', name: '싱가포르 달러', short: '싱가', unit: 'S\u0024', unitPer: 1, rate: 1035.20, spread: 1.75, step: 50, max: 3000, def: 500, amtUnit: '싱가폴달러' },
+    { code: 'HKD', name: '홍콩 달러', short: '홍콩', unit: 'HK\u0024', unitPer: 1, rate: 170.62, spread: 3.0, step: 500,  max: 30000,   def: 5000,   amtUnit: '홍콩달러' }
+  ];
+
+  var state = {
+    code: 'USD',
+    rate: 1335.11,
+    amount: 500,
+    travel: 0,
+    brand: 1.0,
+    bank: 0.2,
+    fixedBank: false,
+    spread: 1.75,
+    pref: 50,
+    dcc: 3.5
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+  var cur = function () {
+    for (var i = 0; i < CURRENCIES.length; i++) if (CURRENCIES[i].code === state.code) return CURRENCIES[i];
+    return CURRENCIES[0];
+  };
+
+  /* ---------- 통화 칩 ---------- */
+  var chipsEl = $('curChips');
+  CURRENCIES.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cur-chip';
+    b.dataset.code = c.code;
+    b.setAttribute('aria-pressed', c.code === state.code ? 'true' : 'false');
+    b.innerHTML = c.code + '<span class="c">' + c.short + '</span>';
+    b.addEventListener('click', function () { selectCurrency(c.code); });
+    chipsEl.appendChild(b);
+  });
+
+  function selectCurrency(code) {
+    var c = null;
+    CURRENCIES.forEach(function (x) { if (x.code === code) c = x; });
+    if (!c) return;
+    state.code = code;
+    state.rate = c.rate;
+    state.amount = c.def;
+    state.spread = c.spread;
+    $('inRate').value = c.rate;
+    $('inSpread').value = c.spread;
+    $('inAmount').value = c.def;
+    $('amtUnit').textContent = c.amtUnit;
+    $('rateHint').textContent = c.unitPer === 100 ? '100' + c.short + '당' : '1' + c.short + '당';
+    $('spreadHint').textContent = c.short + ' ' + c.spread + '%';
+    var rg = $('rgAmount');
+    rg.max = c.max;
+    rg.step = c.step;
+    rg.value = c.def;
+    fillRange(rg);
+    Array.prototype.forEach.call(chipsEl.querySelectorAll('.cur-chip'), function (x) {
+      x.setAttribute('aria-pressed', x.dataset.code === code ? 'true' : 'false');
+    });
+    update();
+  }
+
+  /* ---------- 입력 ---------- */
+  function fillRange(r) {
+    var min = parseFloat(r.min), max = parseFloat(r.max), v = parseFloat(r.value);
+    var pct = max > min ? (v - min) / (max - min) * 100 : 0;
+    r.style.setProperty('--p', pct + '%');
+  }
+
+  $('inRate').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    state.rate = isFinite(v) ? Math.max(0, v) : 0;
+    update();
+  });
+  $('inAmount').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    state.amount = isFinite(v) ? Math.max(0, v) : 0;
+    var rg = $('rgAmount');
+    rg.value = Math.min(parseFloat(rg.max), state.amount);
+    fillRange(rg);
+    update();
+  });
+  $('rgAmount').addEventListener('input', function () {
+    state.amount = parseFloat(this.value);
+    $('inAmount').value = state.amount;
+    fillRange(this);
+    update();
+  });
+
+  function bindPct(id, key, max) {
+    $(id).addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      state[key] = isFinite(v) ? Math.min(max, Math.max(0, v)) : 0;
+      update();
+    });
+  }
+  bindPct('inTravel', 'travel', 20);
+  bindPct('inBrand', 'brand', 20);
+  bindPct('inBank', 'bank', 20);
+  bindPct('inSpread', 'spread', 50);
+  bindPct('inDcc', 'dcc', 50);
+
+  $('inPref').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    state.pref = isFinite(v) ? Math.min(90, Math.max(0, v)) : 0;
+    $('rgPref').value = state.pref;
+    fillRange($('rgPref'));
+    update();
+  });
+  $('rgPref').addEventListener('input', function () {
+    state.pref = parseFloat(this.value);
+    $('inPref').value = state.pref;
+    fillRange(this);
+    update();
+  });
+  $('fixedBank').addEventListener('change', function () {
+    state.fixedBank = this.checked;
+    update();
+  });
+
+  /* ---------- 계산 ---------- */
+  function computeAll() {
+    var c = cur();
+    var perUnit = state.rate / c.unitPer;          // 원 / 현지 1단위
+    var base = state.amount * perUnit;             // 기준 환율 환산액
+
+    var travelFee = state.travel / 100;
+    var travelTotal = base * (1 + travelFee);
+
+    var brandFee = state.brand / 100;
+    var bankFee = state.fixedBank ? 0 : state.bank / 100;
+    var usdRate = state.rate; // will be overwritten for USD only use
+    var usdPerUnit = 1335.11;
+    CURRENCIES.forEach(function (x) { if (x.code === 'USD') usdPerUnit = x.rate; });
+    var fixedCharge = state.fixedBank ? 0.5 * (state.code === 'USD' ? perUnit : usdPerUnit) : 0;
+    var generalTotal = base * (1 + brandFee + bankFee) + fixedCharge;
+
+    var spreadEff = state.spread / 100 * (1 - state.pref / 100);
+    var cashRate = perUnit * (1 + spreadEff);
+    var cashTotal = state.amount * cashRate;
+
+    var dccTotal = generalTotal * (1 + state.dcc / 100);
+
+    return {
+      perUnit: perUnit, base: base,
+      travel: travelTotal,
+      general: generalTotal,
+      cash: cashTotal,
+      cashRate: cashRate,
+      spreadEff: spreadEff,
+      dcc: dccTotal,
+      feeTravel: travelTotal - base,
+      feeGeneral: generalTotal - base,
+      feeCash: cashTotal - base
+    };
+  }
+
+  /* ---------- 결과 ---------- */
+  function unitLabel(perUnit) {
+    var c = cur();
+    if (c.unitPer === 100) return '100' + c.short + ' ' + num2(perUnit * 100) + '원';
+    return '1' + c.short + ' ' + num2(perUnit) + '원';
+  }
+  function num2(n) {
+    return n.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function update() {
+    var c = cur();
+    var r = computeAll();
+
+    $('amtEcho').innerHTML = '현지 결제액 <b>' + nf(state.amount) + c.amtUnit + '</b> = 기준 환율로 <b>' + nf(r.base) + '원</b>';
+
+    var items = [
+      { key: 'travel', name: '트래블카드', total: r.travel, fee: r.feeTravel, tag: '환전·결제 수수료 0%', note: '충전식 선불카드 기준' },
+      { key: 'general', name: '일반 신용·체크카드', total: r.general, fee: r.feeGeneral, tag: '브랜드 ' + state.brand + '% + 은행 ' + (state.fixedBank ? '$0.5' : state.bank + '%'), note: '카드사별로 조금씩 달라요' },
+      { key: 'cash', name: '은행 현찰 환전', total: r.cash, fee: r.feeCash, tag: '스프레드 ' + (r.spreadEff * 100).toFixed(2) + '% (우대 ' + state.pref + '%)', note: '살 때 환율 ' + unitLabel(r.cashRate) }
+    ];
+    items.sort(function (a, b) { return a.total - b.total; });
+    var best = items[0];
+    var worst = items[items.length - 1];
+
+    $('bestBadgeText').textContent = best.name + '가 가장 저렴';
+    $('bestTotal').textContent = nf(best.total);
+    $('bestSub').innerHTML = '가장 비싼 <b>' + worst.name + '</b>보다 <b>' + nf(worst.total - best.total) + '원</b> 아껴요';
+
+    var max = worst.total || 1;
+    var rows = items.map(function (it) {
+      var diff = it.total - best.total;
+      var isBest = it === best;
+      return '<div class="row' + (isBest ? ' best' : '') + '">' +
+        '<div class="row-top">' +
+          '<span class="row-name">' + it.name + '</span>' +
+          (isBest ? '<span class="row-tag">가장 저렴</span>' : '<span class="row-tag muted">+' + nf(diff) + '원</span>') +
+          '<span class="row-val">' + nf(it.total) + '<small>원</small></span>' +
+        '</div>' +
+        '<div class="row-bar"><i style="width:' + Math.max(12, it.total / max * 100) + '%"></i></div>' +
+        '<div class="row-foot"><b>' + it.tag + '</b>' +
+          '<span class="row-diff' + (isBest ? ' zero' : '') + '">' + (isBest ? '기준' : '+' + nf(diff) + '원') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    $('rows').innerHTML = rows;
+
+    $('statTravel').innerHTML = num2(r.perUnit * (1 + state.travel / 100)) + '<small>원</small>';
+    $('statGeneral').innerHTML = num2(r.perUnit * (1 + state.brand / 100 + (state.fixedBank ? 0 : state.bank / 100))) + '<small>원</small>';
+    $('statCash').innerHTML = num2(r.cashRate) + '<small>원</small>';
+    var per = (c.unitPer === 100 ? '100' + c.short : '1' + c.short) + '당';
+    $('statTravelLabel').textContent = '트래블카드 ' + per;
+    $('statGeneralLabel').textContent = '일반카드 ' + per;
+    $('statCashLabel').textContent = '현찰 ' + per;
+
+    $('dccText').innerHTML = '일반카드로 원화결제(DCC)를 하면 <b>' + nf(r.dcc) + '원</b>이 청구돼요. 현지통화로 결제하면 <b>' + nf(r.general) + '원</b>이라 <b>' + nf(r.dcc - r.general) + '원</b> 더 냅니다.';
+
+    // 스팟 문구
+    var spot = $('spot');
+    var cashGap = r.cash - r.travel;
+    if (state.amount <= 0) {
+      spot.className = 'spot';
+      spot.textContent = '금액을 넣으면 가장 유리한 수단을 알려드려요.';
+    } else if (cashGap > 0 && c.spread >= 4) {
+      spot.className = 'spot';
+      spot.innerHTML = '<b>' + c.name + '은 현찰이 불리해요.</b> 스프레드가 ' + c.spread + '%로 커서 현찰로 바꾸면 ' + nf(cashGap) + '원을 더 냅니다. 소액만 환전하고 결제는 카드로 하세요.';
+    } else if (best.key === 'travel') {
+      spot.className = 'spot';
+      spot.innerHTML = '<b>트래블카드가 ' + nf(items[1].total - r.travel) + '원 이득이에요.</b> 충전 잔액과 ATM 인출 한도만 미리 확인하세요.';
+    } else if (best.key === 'cash') {
+      spot.className = 'spot';
+      spot.innerHTML = '<b>우대율 ' + state.pref + '%면 현찰이 조금 더 싸요.</b> 다만 남은 현금을 다시 원화로 바꿀 때 스프레드가 한 번 더 붙어요.';
+    } else {
+      spot.className = 'spot';
+      spot.innerHTML = '<b>일반카드가 가장 싸요.</b> 카드사 프로모션·포인트 적립까지 따지면 차이가 더 벌어질 수 있어요.';
+    }
+
+    // 표
+    var tbl = [
+      ['기준 환산액', r.base, r.base, r.base],
+      ['수수료율', state.travel + '%', (state.brand + (state.fixedBank ? 0 : state.bank)).toFixed(2) + '%', (r.spreadEff * 100).toFixed(2) + '%'],
+      ['수수료 금액', r.feeTravel, r.feeGeneral, r.feeCash]
+    ];
+    var html = tbl.map(function (row, i) {
+      if (i === 1) {
+        return '<tr><th>' + row[0] + '</th><td>' + row[1] + '</td><td>' + row[2] + '</td><td>' + row[3] + '</td></tr>';
+      }
+      return '<tr><th>' + row[0] + '</th><td>' + nf(row[1]) + '</td><td>' + nf(row[2]) + '</td><td>' + nf(row[3]) + '</td></tr>';
+    }).join('');
+    html += '<tr class="total"><th>총 원화 금액</th><td>' + nf(r.travel) + '</td><td>' + nf(r.general) + '</td><td>' + nf(r.cash) + '</td></tr>';
+    html += '<tr><th>1' + c.short + '당</th><td>' + (r.perUnit * (1 + state.travel / 100)).toFixed(2) + '</td><td>' + (r.perUnit * (1 + state.brand / 100 + (state.fixedBank ? 0 : state.bank / 100))).toFixed(2) + '</td><td>' + r.cashRate.toFixed(2) + '</td></tr>';
+    $('bdBody').innerHTML = html;
+
+    state._summary = '✈️ 해외 결제 비교 (' + c.code + ' ' + nf(state.amount) + ')\n' +
+      '트래블카드 ' + nf(r.travel) + '원\n' +
+      '일반카드 ' + nf(r.general) + '원\n' +
+      '현찰 ' + nf(r.cash) + '원\n' +
+      '가장 싼 건 ' + best.name + ' (일반카드 대비 ' + nf(r.general - best.total) + '원 차이)\n' +
+      'minitool-kr.github.io/travel/';
+  }
+
+  /* ---------- 공유 ---------- */
+  function showCopied() {
+    var n = $('copyNote');
+    n.hidden = false;
+    setTimeout(function () { n.hidden = true; }, 2600);
+  }
+  $('copyBtn').addEventListener('click', function () {
+    var text = state._summary || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  $('shareBtn').addEventListener('click', function () {
+    var text = state._summary || '';
+    if (navigator.share) {
+      navigator.share({ title: '해외 결제 비교', text: text }).catch(function () {});
+    } else {
+      $('copyBtn').click();
+    }
+  });
+
+  /* ---------- 초기화 ---------- */
+  fillRange($('rgAmount'));
+  fillRange($('rgPref'));
+  $('rateHint').textContent = '1달러당';
+  update();
+
+  window.__travel = { compute: computeAll, state: state, selectCurrency: selectCurrency, CURRENCIES: CURRENCIES };
+})();
+</script>
+</body>
+</html>
