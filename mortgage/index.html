@@ -511,7 +511,7 @@
         <span class="badge" id="verdictBadge"><span class="dot"></span><span id="verdictText">계산 중</span></span>
         <h2 class="card-title" id="resTitle" style="margin-top:12px">만기까지 남는 돈</h2>
         <div class="result-main">
-          <div class="result-label" id="netLabel">이자 절감에서 비용을 뺀 순이익</div>
+          <div class="result-label" id="netLabel">총 이자 절감 − 갈아타기 비용</div>
           <div class="result-value"><b id="netVal">0</b><span>원</span></div>
           <p class="result-sub" id="netSub">금액을 넣으면 계산해 드려요.</p>
         </div>
@@ -996,7 +996,7 @@
     /* 순이익 */
     $('netVal').textContent = nf(r.net);
     $('netVal').className = r.net < 0 ? 'neg' : '';
-    $('netLabel').textContent = r.net >= 0 ? '만기까지 남는 돈 (총 이자 절감 − 비용)' : '만기까지 오히려 나가는 돈';
+    $('netLabel').textContent = r.net >= 0 ? '총 이자 절감 − 갈아타기 비용' : '만기까지 오히려 나가는 돈';
     if (r.saved > 0) {
       $('netSub').innerHTML = '이자 <b>' + eokWon(r.saved) + '</b> 아끼고, 갈아타기 비용 <b>' + eokWon(r.cost) + '</b>을 빼면 <b>' + eokWon(Math.abs(r.net)) + '</b>' + (r.net >= 0 ? '이 남아요' : '이 모자라요');
     } else if (r.saved === 0) {
