@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F8">
+<title>주담대 갈아타기 손익분기 계산기 · 대환대출 이득일까? | 미니툴</title>
+<meta name="description" content="대출 잔액과 금리, 중도상환수수료·인지세를 넣으면 주담대를 갈아타서 몇 개월째부터 이득인지, 만기까지 얼마가 남는지 바로 계산합니다. 원리금균등·원금균등, 수수료 면제 조건까지 비교해요.">
+<meta name="keywords" content="주담대 갈아타기, 대환대출 계산기, 손익분기점, 중도상환수수료, 인지세, 원리금균등, 원금균등, 주택담보대출 금리 비교, 대환대출 조건">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="주담대 갈아타기 손익분기 계산기 | 대환대출 이득일까?">
+<meta property="og:description" content="금리 0.6%p 차이도 수수료와 인지세를 빼면 이야기가 달라집니다. 몇 개월째부터 본전인지, 만기까지 얼마가 남는지 계산해 보세요.">
+<link rel="canonical" href="https://minitool-kr.github.io/mortgage/">
+<meta property="og:url" content="https://minitool-kr.github.io/mortgage/">
+<meta property="og:image" content="https://minitool-kr.github.io/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 주담대 갈아타기 손익분기 계산기">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool-kr.github.io/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 주담대 갈아타기 손익분기 계산기">
+<meta name="twitter:title" content="주담대 갈아타기 손익분기 계산기">
+<meta name="twitter:description" content="중도상환수수료·인지세까지 넣어 몇 개월째부터 이득인지 계산.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "손익분기점은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "갈아타기 비용(중도상환수수료+인지세+기타 부대비용)을 매달 아끼는 이자로 회수하는 시점을 계산합니다. 이 계산기는 매달 잔액이 줄어드는 것을 반영해, 누적 이자 절감액이 비용을 넘어서는 달을 찾습니다. 원금 상환액의 차이는 이득이 아니라 미래 이자 감소로 이미 반영되기 때문에 이자 절감 기준으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "은행권 주택담보대출의 중도상환수수료는 통상 최대 1.2%이고, 대출 실행일로부터 3년이 지나면 면제됩니다. 은행 앱에서 직접 상환하면 수수료를 깎아 주는 곳도 있습니다. 3억원 잔액에 0.7%를 적용하면 210만원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인지세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인지세는 새 대출 계약서에 붙는 세금으로, 대출금액 5천만원 이하는 없고 5천만~1억원은 7만원, 1억~10억원은 15만원, 10억원 초과는 35만원입니다. 고객과 금융기관이 절반씩 부담하므로 3억원이면 고객 부담은 7만 5,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원금균등과 원리금균등 중 어떤 방식으로 비교해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지금 갚고 있는 방식과 같은 방식으로 비교하는 것이 정확합니다. 원리금균등은 매달 상환액이 같고, 원금균등은 처음에 많이 내고 점점 줄어듭니다. 같은 금리·기간이라면 총 이자는 원금균등이 적지만 초기 부담이 큽니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "갈아타면 상환 기간이 리셋되는데 괜찮나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대환대출은 보통 상환 기간을 다시 설정합니다. 기간이 길어지면 월 상환액은 줄지만 총 이자는 늘어날 수 있어, 이 계산기처럼 같은 남은 기간으로 비교해 보고 여유가 있다면 기간을 줄이는 편이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산기에 반영되지 않은 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우대금리 조건(급여이체·카드 실적)의 변동, 금리 인상 가능성, 근저당권 설정·말소 비용, 법무사 비용, 중간에 원금을 더 갚는 계획은 반영하지 않습니다. 실제 조건과 비용은 은행 안내와 약정서를 확인해 주세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --main:#0B7FD4;
+    --main-d:#075E9E;
+    --main-soft:#E7F3FC;
+    --ink:#191F28;
+    --sub:#6B7684;
+    --tert:#8B95A1;
+    --line:#EBEEF1;
+    --bg:#F2F5F8;
+    --card:#FFFFFF;
+    --teal:#0FA3A3;
+    --teal-soft:#E4F6F5;
+    --green:#0FA968;
+    --green-soft:#E6F7EF;
+    --gold:#E8A200;
+    --gold-soft:#FFF6E0;
+    --red:#D64545;
+    --red-soft:#FDECEC;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(20,30,50,.04), 0 8px 22px rgba(20,30,50,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button,input,select,summary{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .app{width:100%;max-width:480px;margin:0 auto;padding:0 16px 64px}
+
+  .hero{padding:30px 4px 20px}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    color:var(--main-d);background:var(--main-soft);padding:5px 10px;border-radius:999px;
+  }
+  .hero h1{font-size:26px;line-height:1.32;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+  .hero p{margin-top:8px;font-size:14px;color:var(--sub);letter-spacing:-.01em}
+
+  .layout{display:grid;gap:14px}
+  .col{display:grid;gap:14px;min-width:0}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:20px 16px;
+    box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);
+  }
+  .card-title{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .card-desc{font-size:12.5px;color:var(--sub);margin-top:4px}
+
+  .field{padding:15px 0;border-bottom:1px solid var(--line)}
+  .field:first-of-type{padding-top:6px}
+  .field:last-of-type{border-bottom:0;padding-bottom:2px}
+  .field.bare{border-bottom:0;padding-bottom:0}
+  .field-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .field-head label{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+  .field-head .hint{font-size:11.5px;font-weight:500;color:var(--tert);letter-spacing:0}
+  .amount{
+    display:flex;align-items:baseline;gap:3px;background:#F7F9FB;border:1px solid transparent;
+    border-radius:12px;padding:6px 10px;transition:border-color .15s,background .15s;flex:0 0 auto;
+  }
+  .amount:focus-within{border-color:var(--main);background:#fff}
+  .amount input{
+    width:112px;border:0;background:transparent;text-align:right;padding:0;
+    font-size:18px;font-weight:800;color:var(--main-d);letter-spacing:-.02em;
+    font-feature-settings:"tnum";outline:none;
+  }
+  .amount input::-webkit-outer-spin-button,.amount input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .amount input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .amount .unit{font-size:12px;font-weight:700;color:var(--sub);flex:0 0 auto}
+  .term-row{display:flex;gap:8px;margin-top:10px}
+  .term-row .amount{flex:1;justify-content:flex-end;background:#F7F9FB;padding:8px 11px}
+  .term-row .amount input{width:52px;font-size:18px}
+
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:8px 0 0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--main) 0 var(--p,50%),#E4E8EC var(--p,50%) 100%);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:#fff;border:2px solid var(--main);margin-top:-7px;
+    box-shadow:0 2px 6px rgba(20,30,50,.18);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#E4E8EC}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--main)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--main);background:#fff;border-radius:50%}
+  input[type=range]:focus-visible{outline:2px solid var(--main);outline-offset:4px;border-radius:99px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;
+    font-size:11.5px;font-weight:800;color:#41506A;letter-spacing:-.01em;transition:all .15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 10px rgba(11,127,212,.22)}
+
+  .group-label{font-size:11.5px;font-weight:800;color:var(--tert);letter-spacing:.02em;margin-top:15px}
+  .segmented{display:flex;gap:4px;background:#F2F4F6;border-radius:12px;padding:4px;margin-top:9px}
+  .segmented button{
+    flex:1;border:0;background:transparent;border-radius:9px;padding:10px 4px;
+    font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.03em;transition:all .15s;
+  }
+  .segmented button[aria-pressed="true"]{background:#fff;color:var(--main-d);box-shadow:0 1px 3px rgba(20,30,50,.10)}
+
+  .rate-line{margin-top:12px;padding:11px 12px;border-radius:12px;background:#F7F9FB;font-size:12px;color:var(--sub);line-height:1.6}
+  .rate-line b{color:var(--main-d);font-weight:800}
+  .fee-line{margin-top:8px;font-size:11.5px;color:var(--tert);line-height:1.55}
+  .fee-line b{color:var(--sub);font-weight:800}
+  .ro{font-size:14px;font-weight:800;color:var(--main-d);white-space:nowrap;letter-spacing:-.02em}
+  .cost-total{
+    margin-top:8px;padding:12px 14px;border-radius:12px;background:var(--main-soft);
+    font-size:12.5px;color:#0B4F7F;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  }
+  .cost-total b{font-size:16px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+
+  .pct{display:flex;align-items:baseline;gap:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+  .pct input{width:62px;border:0;background:transparent;text-align:right;font-size:15px;font-weight:800;color:var(--main-d);outline:none}
+  .pct input::-webkit-outer-spin-button,.pct input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pct span{font-size:11.5px;font-weight:700;color:var(--sub)}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;
+    padding:7px 11px;border-radius:999px;background:var(--teal-soft);color:#0A7A7A;letter-spacing:-.01em;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .badge.mid{background:var(--gold-soft);color:#8A5A00}
+  .badge.warn{background:var(--red-soft);color:var(--red)}
+
+  .result-main{margin-top:14px}
+  .result-label{font-size:13px;font-weight:700;color:var(--sub)}
+  .result-value{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+  .result-value b{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+  .result-value b.neg{color:var(--red)}
+  .result-value span{font-size:16px;font-weight:800;color:var(--sub)}
+  .result-sub{margin-top:6px;font-size:13px;color:var(--sub);letter-spacing:-.01em}
+  .result-sub b{color:var(--main-d);font-weight:800}
+
+  .be{margin-top:15px;border-radius:16px;padding:15px 16px;background:linear-gradient(135deg,#E7F3FC,#F4FAFE);border:1px solid #D5E9F8}
+  .be-k{font-size:11.5px;font-weight:800;color:var(--main-d);letter-spacing:.02em}
+  .be-v{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:3px;line-height:1.3;color:#083F63}
+  .be-s{margin-top:5px;font-size:11.5px;color:#4A6A80;line-height:1.55}
+  .be.mid{background:linear-gradient(135deg,#FFF6E0,#FFFCF4);border-color:#F2E2B8}
+  .be.mid .be-k{color:#8A5A00}
+  .be.mid .be-v{color:#6F4700}
+  .be.mid .be-s{color:#7A6636}
+  .be.keep{background:#F4F6F8;border-color:#E4E9EF}
+  .be.keep .be-k{color:#5A6676}
+  .be.keep .be-v{color:#3B4757}
+  .be.keep .be-s{color:#6B7684}
+
+  .pay{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#FBFCFD}
+  .pay-top{display:flex;align-items:center;gap:8px}
+  .pay-col{flex:1;min-width:0}
+  .pay-k{display:block;font-size:10.5px;font-weight:700;color:var(--tert);letter-spacing:-.01em}
+  .pay-col b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:2px;white-space:nowrap}
+  .pay-col.new b{color:var(--main-d)}
+  .pay-arrow{flex:0 0 auto;color:#AEB8C4;font-size:14px;font-weight:800}
+  .pay-save{margin-top:10px;padding-top:9px;border-top:1px dashed #E1E6EC;font-size:12.5px;font-weight:800;color:#0A7A5A}
+  .pay-save.muted{color:var(--sub)}
+  .pay-note{margin-top:3px;font-size:11px;color:var(--tert)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stat{background:#F7F9FB;border-radius:12px;padding:10px 9px}
+  .stat .k{font-size:10px;font-weight:700;color:var(--tert);letter-spacing:-.02em;line-height:1.35;white-space:nowrap}
+  .stat .v{font-size:13.5px;font-weight:800;letter-spacing:-.03em;margin-top:3px;white-space:nowrap}
+  .stat .v small{font-size:10px;font-weight:700;color:var(--sub);letter-spacing:0}
+
+  .sec-head{font-size:14px;font-weight:800;letter-spacing:-.01em;margin-top:20px}
+  .sec-sub{font-size:11.5px;color:var(--tert);margin-top:3px}
+
+  .rows{display:grid;gap:9px;margin-top:12px}
+  .row{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#FBFCFD}
+  .row-top{display:flex;align-items:baseline;gap:8px}
+  .row-name{font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .row-val{margin-left:auto;font-size:14.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:#0A7A5A}
+  .row-val.neg{color:var(--red)}
+  .row-bar{height:7px;border-radius:99px;background:#EDF0F4;margin-top:9px;overflow:hidden}
+  .row-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5ED3A8,var(--green));transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .row.neg .row-bar i{background:linear-gradient(90deg,#F1A3A3,var(--red))}
+  .row-foot{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:var(--tert);font-weight:600}
+  .row-foot b{color:var(--sub);font-weight:800}
+
+  .spot{
+    margin-top:14px;border-radius:14px;padding:14px;background:var(--main-soft);
+    font-size:13px;font-weight:700;color:#0B4F7F;letter-spacing:-.01em;line-height:1.55;
+  }
+  .spot b{font-size:14.5px;font-weight:800}
+  .spot.mid{background:var(--gold-soft);color:#7A5300}
+  .spot.keep{background:#F1F4F7;color:#4A5565}
+
+  .bd{margin-top:16px;border-top:1px solid var(--line)}
+  .bd > summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0 0;font-size:13px;font-weight:800;letter-spacing:-.01em;cursor:pointer;color:var(--sub);
+  }
+  .bd > summary::-webkit-details-marker{display:none}
+  .bd > summary .chev{color:var(--tert);font-size:12px;transition:transform .2s}
+  .bd[open] > summary .chev{transform:rotate(180deg)}
+  .bd-body{padding:12px 0 0}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th:first-child,.tbl td:first-child{text-align:left}
+  .tbl thead th{font-size:11px;font-weight:700;color:var(--tert);padding-bottom:6px}
+  .tbl th{font-weight:600;color:var(--sub)}
+  .tbl td{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .tbl td.minus{color:var(--green)}
+  .tbl tr.total th,.tbl tr.total td{border-bottom:0;font-size:13.5px;padding-top:11px}
+  .rate-note{margin-top:12px;padding:12px;border-radius:12px;background:#F7F9FB;font-size:11.5px;color:var(--sub);line-height:1.6}
+  .rate-note b{color:var(--ink)}
+
+  .copy-row{display:flex;gap:8px;margin-top:14px}
+  .btn{
+    flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;
+    font-size:13px;font-weight:800;letter-spacing:-.01em;color:#3D4A63;transition:background .15s;
+  }
+  .btn:active{background:#F2F4F6}
+  .btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+  .btn.primary:active{background:var(--main-d)}
+  .copy-note{margin-top:8px;font-size:11.5px;color:var(--main-d);font-weight:700;text-align:center}
+
+  .guide-head{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.4}
+  .guide-body{font-size:13.5px;color:#3F4B5B;margin-top:8px;letter-spacing:-.01em;line-height:1.65}
+  .bullets{margin-top:14px;display:grid;gap:10px}
+  .bullets li{position:relative;padding-left:14px;font-size:13px;color:var(--sub);letter-spacing:-.01em;line-height:1.6}
+  .bullets li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:#C3CAD2}
+  .bullets li b{color:var(--ink);font-weight:800}
+
+  .faq-head{font-size:18px;font-weight:800;letter-spacing:-.02em;padding:26px 4px 4px}
+  .faq-sub{font-size:12.5px;color:var(--sub);padding:0 4px 12px}
+  .faq{display:grid;gap:8px}
+  .q{background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);overflow:hidden}
+  .q > summary{
+    list-style:none;display:flex;align-items:flex-start;gap:10px;justify-content:space-between;
+    padding:15px 14px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+  }
+  .q > summary::-webkit-details-marker{display:none}
+  .q > summary .qm{color:var(--main);font-weight:800;flex:0 0 auto}
+  .q > summary .chev{flex:0 0 auto;color:var(--tert);font-size:11px;margin-top:2px;transition:transform .2s}
+  .q[open] > summary .chev{transform:rotate(180deg)}
+  .q .a{padding:0 14px 15px 32px;font-size:13px;color:#4A5565;line-height:1.65;letter-spacing:-.01em}
+  .q .a b{color:var(--ink)}
+
+  .disclaimer{
+    margin-top:20px;padding:16px;border-radius:16px;background:#E9EDF2;
+    font-size:11.5px;color:#5A6676;line-height:1.7;letter-spacing:-.01em;
+  }
+  .disclaimer strong{display:block;font-weight:800;color:#3B4757;margin-bottom:4px;font-size:12px}
+  .foot{margin-top:18px;text-align:center;font-size:11px;color:var(--tert);line-height:1.6}
+
+  @media (max-width:359px){
+    .field-head label{font-size:13px;gap:4px}
+    .amount input{font-size:16px}
+    .app{padding:0 12px 56px}
+    .card{padding:18px 13px}
+    .stats{grid-template-columns:1fr 1fr}
+    .result-value b{font-size:32px}
+    .pay-col b{font-size:13.5px}
+    .segmented button{font-size:11.5px}
+  }
+  @media (min-width:920px){
+    .app{max-width:1000px;padding:0 24px 80px}
+    .hero{padding:44px 4px 26px}
+    .hero h1{font-size:32px}
+    .hero p{font-size:15px}
+    .layout{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+    .col-left{position:sticky;top:20px}
+    .card{padding:24px 20px;border-radius:22px}
+    .result-value b{font-size:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---- mini-tools 공통 크롬 ---- */
+  .mt-bar{background:rgba(255,255,255,.92);border-bottom:1px solid rgba(17,28,46,.09);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif}
+  .mt-bar-inner{max-width:1120px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mt-home{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#3D4A63;text-decoration:none;padding:6px 12px;border-radius:999px;background:#EDF1F7;line-height:1.25}
+  .mt-home:active{background:#E1E8F2}
+  .mt-brand{font-size:12px;font-weight:800;color:#8A94A6;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mt-footer{padding:26px 16px 42px;border-top:1px solid rgba(17,28,46,.09);background:rgba(255,255,255,.6);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;color:#6B7789;font-size:12.5px;line-height:1.7;word-break:keep-all}
+  .mt-footer-inner{max-width:520px;margin:0 auto}
+  .mt-footer-home{display:inline-block;font-size:13px;font-weight:800;color:#3D4A63;text-decoration:none;margin-bottom:10px}
+  .mt-footer-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+  .mt-footer-tools a{display:inline-block;padding:6px 11px;border-radius:999px;background:#F1F4F9;color:#4A576E;text-decoration:none;font-size:12px;font-weight:700}
+  .mt-footer-note{margin:0 0 6px;font-size:11.5px;color:#8792A4}
+  .mt-footer-note a{color:#6B7789;text-decoration:underline}
+  /* ===== 쿠팡 파트너스 배너 ===== */
+  .mt-ad{margin:28px auto 36px;width:100%;max-width:680px;padding:0 16px}
+  .mt-ad-card{background:#fff;border:1px solid #E4E9F0;border-radius:18px;padding:15px 15px 12px;box-shadow:0 1px 2px rgba(16,28,46,.04)}
+  .mt-ad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .mt-ad-title{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#3D4A63;line-height:1.3}
+  .mt-ad-tag{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#8792A4;background:#F3F6FA;border-radius:6px;padding:2px 7px}
+  .mt-ad-slot{max-width:100%;overflow:hidden;text-align:center;line-height:0}
+  .mt-ad-slot ins{max-width:100%}
+  .mt-ad-slot iframe{max-width:100%;border:0;vertical-align:top}
+  .mt-ad-note{margin:9px 0 0;font-size:11px;line-height:1.65;color:#8792A4;text-align:left;word-break:keep-all}
+  @media (max-width:520px){
+    .mt-ad{margin:22px auto 28px;padding:0 12px}
+    .mt-ad-card{padding:13px 12px 11px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 매일 쓰는 무료 계산기</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">2026 · 주담대 대환 손익분기</span>
+    <h1>주담대 갈아타기,<br>몇 개월이면 본전?</h1>
+    <p>금리 0.6%p 차이도 수수료와 인지세를 빼면<br>이득인지 아닌지 달라져요.</p>
+  </header>
+
+  <div class="layout">
+    <div class="col col-left">
+      <section class="card" aria-labelledby="balTitle">
+        <h2 class="card-title" id="balTitle">대출 잔액</h2>
+        <p class="card-desc">지금 갚아야 남은 원금이에요. 갈아탈 금액과 같다고 봐요.</p>
+
+        <div class="field bare" style="margin-top:8px">
+          <div class="field-head">
+            <label for="inBal">잔액 <span class="hint" id="balEcho">3억원</span></label>
+            <div class="amount">
+              <input id="inBal" type="number" inputmode="numeric" min="1000" max="150000" step="100" value="30000">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+          <input id="rgBal" type="range" min="1000" max="100000" step="100" value="30000" aria-label="대출 잔액 슬라이더">
+        </div>
+        <div class="chips" id="balChips" role="group" aria-label="잔액 빠른 선택"></div>
+      </section>
+
+      <section class="card" aria-labelledby="termTitle">
+        <h2 class="card-title" id="termTitle">남은 상환 기간</h2>
+        <p class="card-desc">갈아탄 뒤에도 같은 기간으로 계산해요.</p>
+
+        <div class="term-row">
+          <div class="amount">
+            <input id="inYears" type="number" inputmode="numeric" min="0" max="40" step="1" value="25" aria-label="남은 기간 년">
+            <span class="unit">년</span>
+          </div>
+          <div class="amount">
+            <input id="inMonths" type="number" inputmode="numeric" min="0" max="11" step="1" value="0" aria-label="남은 기간 개월">
+            <span class="unit">개월</span>
+          </div>
+        </div>
+        <input id="rgYears" type="range" min="1" max="40" step="1" value="25" aria-label="남은 기간 슬라이더">
+        <div class="rate-line" id="termEcho">총 <b>300개월</b> 남았어요.</div>
+
+        <div class="group-label">상환 방식</div>
+        <div class="segmented" id="methodSeg" role="group" aria-label="상환 방식">
+          <button type="button" data-val="equal" aria-pressed="true">원리금균등분할</button>
+          <button type="button" data-val="principal" aria-pressed="false">원금균등분할</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="rateTitle">
+        <h2 class="card-title" id="rateTitle">금리</h2>
+        <p class="card-desc">은행 앱에 표시되는 최종 금리를 넣어 주세요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inRateNow">현재 대출 금리 <span class="hint">연이율</span></label>
+            <div class="pct"><input id="inRateNow" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="4.3"><span>%</span></div>
+          </div>
+          <input id="rgRateNow" type="range" min="1" max="10" step="0.05" value="4.3" aria-label="현재 금리 슬라이더">
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label for="inRateNew">갈아탈 예상 금리 <span class="hint">우대금리 포함</span></label>
+            <div class="pct"><input id="inRateNew" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="3.7"><span>%</span></div>
+          </div>
+          <input id="rgRateNew" type="range" min="1" max="10" step="0.05" value="3.7" aria-label="갈아탈 금리 슬라이더">
+        </div>
+        <div class="rate-line" id="rateEcho">금리 차 <b>0.60%p</b> 낮아져요.</div>
+      </section>
+
+      <section class="card" aria-labelledby="costTitle">
+        <h2 class="card-title" id="costTitle">갈아타기 비용</h2>
+        <p class="card-desc">처음 한 번 드는 돈이에요. 본전 회수 기간을 좌우해요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inFee">중도상환수수료율 <span class="hint">최대 1.2%</span></label>
+            <div class="pct"><input id="inFee" type="number" inputmode="decimal" min="0" max="1.2" step="0.05" value="0.7"><span>%</span></div>
+          </div>
+          <input id="rgFee" type="range" min="0" max="1.2" step="0.05" value="0.7" aria-label="중도상환수수료율 슬라이더">
+          <div class="chips" id="feeChips" role="group" aria-label="수수료율 빠른 선택"></div>
+          <p class="fee-line" id="feeEcho">잔액의 0.7% = <b>210만원</b></p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label>인지세 <span class="hint">고객 50% 부담 자동 계산</span></label>
+            <div class="ro" id="stampVal">7만 5,000원</div>
+          </div>
+          <p class="fee-line" id="stampNote">1억~10억 구간 · 인지세 15만원의 절반</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inOther">기타 부대비용 <span class="hint">채권매입할인·등기 등</span></label>
+            <div class="amount">
+              <input id="inOther" type="number" inputmode="numeric" min="0" max="2000" step="10" value="0">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+          <div class="chips" id="otherChips" role="group" aria-label="기타 비용 빠른 선택"></div>
+        </div>
+
+        <div class="cost-total" id="costTotal">갈아타기 비용 합계 <b>217만 5,000원</b></div>
+      </section>
+    </div>
+
+    <div class="col col-right">
+      <section class="card" aria-labelledby="resTitle">
+        <span class="badge" id="verdictBadge"><span class="dot"></span><span id="verdictText">계산 중</span></span>
+        <h2 class="card-title" id="resTitle" style="margin-top:12px">만기까지 남는 돈</h2>
+        <div class="result-main">
+          <div class="result-label" id="netLabel">이자 절감에서 비용을 뺀 순이익</div>
+          <div class="result-value"><b id="netVal">0</b><span>원</span></div>
+          <p class="result-sub" id="netSub">금액을 넣으면 계산해 드려요.</p>
+        </div>
+
+        <div class="be" id="beBox">
+          <div class="be-k">손익분기점</div>
+          <div class="be-v" id="beVal">계산 중</div>
+          <div class="be-s" id="beSub"></div>
+        </div>
+
+        <div class="pay">
+          <div class="pay-top">
+            <div class="pay-col">
+              <span class="pay-k" id="payNowK">현재 월 상환액</span>
+              <b id="payNow">0원</b>
+            </div>
+            <span class="pay-arrow" aria-hidden="true">→</span>
+            <div class="pay-col new">
+              <span class="pay-k" id="payNewK">갈아탄 후 월 상환액</span>
+              <b id="payNew">0원</b>
+            </div>
+          </div>
+          <div class="pay-save" id="paySave">매월 0원 절약</div>
+          <div class="pay-note" id="payNote"></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k" id="statIntK">월 이자 절감</div><div class="v" id="statInt">0<small>원</small></div></div>
+          <div class="stat"><div class="k">총 이자 절감</div><div class="v" id="statTotal">0<small>원</small></div></div>
+          <div class="stat"><div class="k">갈아타기 비용</div><div class="v" id="statCost">0<small>원</small></div></div>
+        </div>
+
+        <h3 class="sec-head">시점별 누적 순이익</h3>
+        <p class="sec-sub">갈아타기 비용을 빼고 남는 금액이에요.</p>
+        <div class="rows" id="miles"></div>
+
+        <div class="spot" id="spot"></div>
+
+        <details class="bd">
+          <summary>계산 내역 보기 <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="bd-body">
+            <table class="tbl">
+              <thead><tr><th>항목</th><th>현재 대출</th><th>갈아탄 후</th></tr></thead>
+              <tbody id="bdBody"></tbody>
+            </table>
+            <table class="tbl" style="margin-top:14px">
+              <thead><tr><th>갈아타기 비용</th><th>금액</th></tr></thead>
+              <tbody id="costBody"></tbody>
+            </table>
+            <p class="rate-note">
+              <b>계산 방식</b> 갈아타기 비용은 중도상환수수료(잔액 × 수수료율) + 인지세(고객 부담 50%) + 기타 부대비용입니다. 손익분기점은 매달 아낀 이자를 누적으로 더해 비용을 넘어서는 달로 계산했어요. 원금 상환액 차이는 이득이 아니라 미래 이자 감소로 이미 반영되어 있어 이자 절감 기준으로 봅니다.
+            </p>
+          </div>
+        </details>
+
+        <div class="copy-row">
+          <button class="btn primary" type="button" id="shareBtn">결과 공유하기</button>
+          <button class="btn" type="button" id="copyBtn">복사</button>
+        </div>
+        <p class="copy-note" id="copyNote" hidden>결과를 복사했어요. 카톡에 붙여넣어 보세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="guideTitle">
+        <h2 class="guide-head" id="guideTitle">갈아타기 전에 이 다섯 가지만 확인하세요</h2>
+        <p class="guide-body">금리만 보고 옮기면 수수료와 부대비용에서 되레 손해를 볼 수 있어요.</p>
+        <ul class="bullets">
+          <li><b>중도상환수수료</b> — 최대 1.2%, 대출 실행 3년 뒤부터는 면제예요. 은행 앱에서 직접 상환하면 깎아 주는 곳도 있어요.</li>
+          <li><b>인지세</b> — 새 계약서에 붙는 세금이에요. 1억~10억이면 15만원의 절반인 7만 5,000원을 고객이 냅니다.</li>
+          <li><b>우대금리 유지 조건</b> — 급여이체·카드 실적·자동이체가 빠지면 금리가 0.2~0.5%p 올라갈 수 있어요.</li>
+          <li><b>기간 리셋</b> — 25년으로 다시 늘리면 월 상환액은 줄지만 총 이자는 늘어요. 같은 기간으로 비교해 보세요.</li>
+          <li><b>변동·고정 선택</b> — 금리 인하 기대가 크면 변동, 앞으로 오를 걱정이면 고정이 편해요. 5년 고정 후 변동도 있어요.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="faq-wrap">
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">숫자가 헷갈릴 때 확인해 보세요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span class="qm">Q</span><span>손익분기점은 어떻게 계산하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">갈아타기 비용(중도상환수수료 + 인지세 + 기타 부대비용)을 매달 아끼는 이자로 회수하는 시점이에요. 이 계산기는 매달 잔액이 줄어드는 것을 반영해서 <b>누적 이자 절감액이 비용을 넘어서는 달</b>을 찾습니다. 원금 상환액이 달라지는 부분은 이득이 아니라 미래 이자 감소로 이미 반영되기 때문에 이자 절감 기준으로 계산해요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>중도상환수수료는 얼마나 되나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">은행권 주택담보대출은 통상 <b>최대 1.2%</b>이고, 대출 실행일로부터 <b>3년이 지나면 면제</b>됩니다. 은행 앱에서 직접 상환하면 수수료를 깎아 주는 상품도 있어요. 3억원 잔액에 0.7%를 적용하면 210만원입니다. 면제 조건이 되면 이 금액이 0원이 되니, 위에서 수수료율을 0%로 바꿔서도 한번 계산해 보세요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>인지세는 얼마인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">인지세는 새 대출 계약서에 붙는 세금이에요. 대출금액 <b>5천만원 이하는 없음</b>, <b>5천만~1억원은 7만원</b>, <b>1억~10억원은 15만원</b>, <b>10억원 초과는 35만원</b>이고, 고객과 금융기관이 <b>절반씩</b> 부담합니다. 3억원이면 고객 부담은 7만 5,000원이고, 이 계산기는 잔액에 따라 자동으로 넣어요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>원금균등과 원리금균등 중 어떤 걸로 비교해야 하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">지금 갚고 있는 방식과 <b>같은 방식</b>으로 비교하는 게 정확해요. 원리금균등은 매달 같은 금액을 내고, 원금균등은 처음에 많이 내고 점점 줄어듭니다. 같은 금리·기간이라면 총 이자는 원금균등이 적지만 초기 부담이 커요. 이 계산기는 두 대출을 같은 방식으로 나란히 계산합니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>갈아타면 상환 기간이 리셋되는데 괜찮나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">대환대출은 보통 상환 기간을 다시 설정해요. 기간이 길어지면 월 상환액은 줄지만 <b>총 이자는 늘어날 수</b> 있습니다. 이 계산기처럼 남은 기간을 그대로 두고 비교해 보고, 여유가 있다면 기간을 줄이는 쪽이 총이자에 유리해요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>이 계산기에 반영되지 않은 것은 무엇인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">우대금리 조건(급여이체·카드 실적)의 변동, 앞으로의 금리 인상, 근저당권 설정·말소 비용, 법무사 비용, 중간에 원금을 더 갚는 계획은 반영하지 않았어요. 실제 금리와 비용은 <b>은행 안내와 약정서</b>로 확인해 주세요.</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>알아 두세요</strong>
+    이 계산기는 입력한 금액과 일반적인 수수료·인지세 기준으로 계산한 참고용 도구입니다. 실제 대환 조건, 우대금리, 부대비용은 금융기관과 상품마다 다르고, 금리가 변동되면 결과도 달라집니다. 특정 상품의 가입을 권유하지 않으며, 정확한 조건은 은행 안내를 확인해 주세요.
+  </div>
+  <p class="foot">미니툴 · 계산은 이 기기 안에서만 이뤄지고 입력값은 서버로 보내지 않아요.</p>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">오늘의 추천 상품</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../loan/">대출 갚을까 투자할까</a></li>
+      <li><a href="../tax/">연말정산 카드</a></li>
+      <li><a href="../electric/">겨울 난방 전기요금</a></li>
+      <li><a href="../travel/">해외여행 결제 비교</a></li>
+      <li><a href="../nbbang/">N빵 정산기</a></li>
+      <li><a href="../coffee/">커피값 내기</a></li>
+    </ul>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var state = {
+    balance: 300000000,
+    years: 25,
+    monthsPart: 0,
+    method: 'equal',
+    rateNow: 4.3,
+    rateNew: 3.7,
+    feeRate: 0.7,
+    otherCost: 0
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+
+  function eokWon(n) {
+    var neg = n < 0;
+    var v = Math.abs(Math.round(n));
+    if (v >= 10000000) v = Math.round(v / 10000) * 10000;
+    var out = '';
+    var eok = Math.floor(v / 100000000);
+    var man = Math.floor((v % 100000000) / 10000);
+    var won = v % 10000;
+    if (eok) out += nf(eok) + '억';
+    if (man) out += (out ? ' ' : '') + nf(man) + '만';
+    if (won) out += (out ? ' ' : '') + nf(won);
+    if (!out) out = '0';
+    return (neg ? '−' : '') + out + '원';
+  }
+
+  function manWon(n) {
+    var neg = n < 0;
+    var v = Math.abs(n) / 10000;
+    var s = v >= 1000 ? nf(Math.round(v)) : String(Math.round(v * 10) / 10).replace(/\.0$/, '');
+    return (neg ? '−' : '') + s + '만원';
+  }
+
+  function termMonths() {
+    var m = state.years * 12 + state.monthsPart;
+    return Math.max(6, Math.min(480, m));
+  }
+
+  function stampInfo(b) {
+    if (b <= 50000000) return { amt: 0, note: '5천만원 이하 · 인지세 없음' };
+    if (b <= 100000000) return { amt: 35000, note: '5천만~1억 구간 · 인지세 7만원의 절반' };
+    if (b <= 1000000000) return { amt: 75000, note: '1억~10억 구간 · 인지세 15만원의 절반' };
+    return { amt: 175000, note: '10억 초과 구간 · 인지세 35만원의 절반' };
+  }
+
+  /* ---------- 상환 스케줄 ---------- */
+  function schedule(balance, annualRate, n, method) {
+    var i = annualRate / 100 / 12;
+    var ints = [], pays = [], bal = balance, totalInt = 0, sumPay = 0;
+    var fixedPay = 0, fixedPrin = balance / n;
+    if (method === 'equal') {
+      fixedPay = i === 0 ? balance / n : balance * i / (1 - Math.pow(1 + i, -n));
+    }
+    for (var t = 1; t <= n; t++) {
+      var interest = bal * i;
+      var prin, pay;
+      if (method === 'equal') {
+        pay = fixedPay;
+        prin = pay - interest;
+        if (t === n) { prin = bal; pay = prin + interest; }
+      } else {
+        prin = t === n ? bal : fixedPrin;
+        pay = prin + interest;
+      }
+      bal -= prin;
+      if (bal < 0.5) bal = 0;
+      ints.push(interest);
+      pays.push(pay);
+      totalInt += interest;
+      sumPay += pay;
+    }
+    return {
+      ints: ints,
+      pays: pays,
+      totalInt: totalInt,
+      totalPay: sumPay,
+      firstPay: pays[0],
+      monthly: method === 'equal' ? fixedPay : 0
+    };
+  }
+
+  function breakEven(ints, cost) {
+    if (cost <= 0) return 0;
+    var cum = 0;
+    for (var t = 0; t < ints.length; t++) {
+      cum += ints[t];
+      if (cum >= cost - 1) return t + 1;
+    }
+    return null;
+  }
+
+  function cumSaved(ints, t) {
+    var s = 0;
+    for (var k = 0; k < t && k < ints.length; k++) s += ints[k];
+    return s;
+  }
+
+  /* ---------- 입력 ---------- */
+  function fillRange(r) {
+    var min = parseFloat(r.min), max = parseFloat(r.max), v = parseFloat(r.value);
+    var pct = max > min ? (v - min) / (max - min) * 100 : 0;
+    r.style.setProperty('--p', Math.max(0, Math.min(100, pct)) + '%');
+  }
+
+  function syncChips(el, val) {
+    Array.prototype.forEach.call(el.querySelectorAll('.chip'), function (x) {
+      x.setAttribute('aria-pressed', Math.abs(parseFloat(x.dataset.val) - val) < 1e-9 ? 'true' : 'false');
+    });
+  }
+
+  function buildChips(el, items, onPick) {
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = it.label;
+      b.dataset.val = String(it.val);
+      b.addEventListener('click', function () { onPick(it.val); });
+      el.appendChild(b);
+    });
+  }
+
+  /* 잔액 */
+  function setBalance(v, fromRange, skipInput) {
+    state.balance = Math.max(10000000, Math.min(1500000000, Math.round(v)));
+    var man = Math.round(state.balance / 10000);
+    if (!fromRange) {
+      $('rgBal').value = Math.min(100000, Math.max(1000, man));
+      fillRange($('rgBal'));
+    }
+    if (!skipInput) $('inBal').value = man;
+    syncChips($('balChips'), man);
+    update();
+  }
+  $('inBal').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (!isFinite(v)) return;
+    setBalance(v * 10000, false, true);
+  });
+  $('rgBal').addEventListener('input', function () {
+    state.balance = parseFloat(this.value) * 10000;
+    $('inBal').value = this.value;
+    fillRange(this);
+    syncChips($('balChips'), parseFloat(this.value));
+    update();
+  });
+
+  /* 기간 */
+  function setYears(v, skipInput) {
+    state.years = Math.max(0, Math.min(40, Math.round(v)));
+    if (!skipInput) $('inYears').value = state.years;
+    $('rgYears').value = Math.max(1, state.years);
+    fillRange($('rgYears'));
+    update();
+  }
+  $('inYears').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (!isFinite(v)) return;
+    setYears(v, true);
+  });
+  $('inMonths').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (!isFinite(v)) return;
+    state.monthsPart = Math.max(0, Math.min(11, Math.round(v)));
+    update();
+  });
+  $('rgYears').addEventListener('input', function () {
+    setYears(parseFloat(this.value));
+  });
+  /* 상환 방식 */
+  Array.prototype.forEach.call($('methodSeg').querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      state.method = b.dataset.val;
+      Array.prototype.forEach.call($('methodSeg').querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      update();
+    });
+  });
+
+  /* 금리 */
+  function bindRate(inId, rgId, key) {
+    $(inId).addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      if (!isFinite(v)) return;
+      state[key] = Math.max(0, Math.min(20, v));
+      $(rgId).value = Math.max(1, Math.min(10, state[key]));
+      fillRange($(rgId));
+      update();
+    });
+    $(rgId).addEventListener('input', function () {
+      state[key] = parseFloat(this.value);
+      $(inId).value = state[key];
+      fillRange(this);
+      update();
+    });
+  }
+  bindRate('inRateNow', 'rgRateNow', 'rateNow');
+  bindRate('inRateNew', 'rgRateNew', 'rateNew');
+
+  /* 수수료 */
+  function setFee(v) {
+    state.feeRate = Math.max(0, Math.min(1.2, Math.round(v * 100) / 100));
+    $('inFee').value = String(state.feeRate);
+    $('rgFee').value = state.feeRate;
+    fillRange($('rgFee'));
+    syncChips($('feeChips'), state.feeRate);
+    update();
+  }
+  $('inFee').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (!isFinite(v)) return;
+    state.feeRate = Math.max(0, Math.min(1.2, v));
+    $('rgFee').value = state.feeRate;
+    fillRange($('rgFee'));
+    syncChips($('feeChips'), state.feeRate);
+    update();
+  });
+  $('rgFee').addEventListener('input', function () {
+    state.feeRate = parseFloat(this.value);
+    $('inFee').value = state.feeRate;
+    fillRange(this);
+    syncChips($('feeChips'), state.feeRate);
+    update();
+  });
+
+  /* 기타 비용 */
+  function setOther(manwon) {
+    state.otherCost = manwon * 10000;
+    $('inOther').value = manwon;
+    syncChips($('otherChips'), manwon);
+    update();
+  }
+  $('inOther').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    state.otherCost = isFinite(v) ? Math.max(0, v) * 10000 : 0;
+    syncChips($('otherChips'), isFinite(v) ? Math.max(0, v) : 0);
+    update();
+  });
+
+  /* ---------- 계산 ---------- */
+  function compute() {
+    var n = termMonths();
+    var s0 = schedule(state.balance, state.rateNow, n, state.method);
+    var s1 = schedule(state.balance, state.rateNew, n, state.method);
+    var fee = state.balance * state.feeRate / 100;
+    var stamp = stampInfo(state.balance);
+    var cost = fee + stamp.amt + state.otherCost;
+    var diffInts = s0.ints.map(function (x, k) { return x - s1.ints[k]; });
+    var saved = s0.totalInt - s1.totalInt;
+    var net = saved - cost;
+    var be = breakEven(diffInts, cost);
+    var beWaived = breakEven(diffInts, cost - fee);
+    var verdict;
+    if (saved > cost && be !== null) verdict = 'good';
+    else if (saved > (cost - fee) && beWaived !== null) verdict = 'waive';
+    else verdict = 'keep';
+    return {
+      n: n, s0: s0, s1: s1, fee: fee, stamp: stamp, cost: cost,
+      diffInts: diffInts, saved: saved, net: net, be: be, beWaived: beWaived,
+      verdict: verdict, waivedCost: cost - fee
+    };
+  }
+
+  function termLabel(months) {
+    var y = Math.floor(months / 12), m = months % 12;
+    if (months % 12 === 0) return (months / 12) + '년';
+    if (months < 12) return months + '개월';
+    return y + '년 ' + m + '개월';
+  }
+
+  function beText(be) {
+    if (be === 0) return '비용 0원 · 바로 이득!';
+    return be + '개월째부터 순이익!';
+  }
+
+  function beDetail(be, cost) {
+    if (be === 0) return '갈아타기 비용이 없어 첫 달부터 이득이에요.';
+    var y = Math.floor(be / 12), m = be % 12;
+    var when = y > 0 ? (y + '년' + (m ? ' ' + m + '개월' : '')) : (m + '개월');
+    return '갈아타기 비용 ' + eokWon(cost) + '을 이자 절감으로 회수하는 시점이에요 (약 ' + when + ').';
+  }
+
+  function update() {
+    var r = compute();
+    var n = r.n;
+    var principal = state.method === 'principal';
+
+    /* 입력 쪽 요약 */
+    $('balEcho').textContent = eokWon(state.balance);
+    $('termEcho').innerHTML = '총 <b>' + n + '개월</b> (' + termLabel(n) + ') 남았어요.';
+    $('feeEcho').innerHTML = state.feeRate === 0
+      ? '중도상환수수료 <b>면제</b> (0원)'
+      : '잔액의 ' + state.feeRate + '% = <b>' + eokWon(r.fee) + '</b>';
+    $('stampVal').textContent = r.stamp.amt ? eokWon(r.stamp.amt) : '없음';
+    $('stampNote').textContent = r.stamp.note;
+    $('costTotal').innerHTML = '갈아타기 비용 합계 <b>' + eokWon(r.cost) + '</b>';
+
+    var diff = state.rateNow - state.rateNew;
+    $('rateEcho').innerHTML = diff > 0
+      ? '금리 차 <b>' + diff.toFixed(2) + '%p</b> 낮아져요.'
+      : (diff < 0
+        ? '갈아탈 금리가 <b>' + Math.abs(diff).toFixed(2) + '%p</b> 더 높아요.'
+        : '두 금리가 <b>같아요</b>. 금리를 다시 확인해 주세요.');
+
+    /* 판정 */
+    var badge = $('verdictBadge');
+    badge.className = 'badge' + (r.verdict === 'waive' ? ' mid' : r.verdict === 'keep' ? ' warn' : '');
+    $('verdictText').textContent =
+      r.verdict === 'good' ? '갈아타는 게 이득!' :
+      r.verdict === 'waive' ? '수수료 면제 후 갈아타기 추천' : '유지 추천';
+
+    /* 순이익 */
+    $('netVal').textContent = nf(r.net);
+    $('netVal').className = r.net < 0 ? 'neg' : '';
+    $('netLabel').textContent = r.net >= 0 ? '만기까지 남는 돈 (총 이자 절감 − 비용)' : '만기까지 오히려 나가는 돈';
+    if (r.saved > 0) {
+      $('netSub').innerHTML = '이자 <b>' + eokWon(r.saved) + '</b> 아끼고, 갈아타기 비용 <b>' + eokWon(r.cost) + '</b>을 빼면 <b>' + eokWon(r.net) + '</b>' + (r.net >= 0 ? '이 남아요' : '이 모자라요');
+    } else if (r.saved === 0) {
+      $('netSub').innerHTML = '두 금리가 같아서 이자 절감이 없어요.';
+    } else {
+      $('netSub').innerHTML = '이자가 오히려 <b>' + eokWon(-r.saved) + '</b> 늘어나요.';
+    }
+
+    /* 손익분기 */
+    var beBox = $('beBox');
+    beBox.className = 'be' + (r.verdict === 'waive' ? ' mid' : r.verdict === 'keep' ? ' keep' : '');
+    if (r.verdict === 'good') {
+      $('beVal').textContent = beText(r.be);
+      $('beSub').textContent = beDetail(r.be, r.cost);
+    } else if (r.verdict === 'waive') {
+      $('beVal').textContent = '수수료 면제 시 ' + beText(r.beWaived);
+      var curPart = r.be === null ? '남은 기간 안에 본전을 못 찾아요' : '본전까지 ' + r.be + '개월이에요';
+      $('beSub').textContent = '지금 수수료(' + state.feeRate + '%)로는 ' + curPart + '. 수수료가 면제되면 비용이 ' +
+        eokWon(r.waivedCost) + '으로 줄어 ' + (r.beWaived === 0 ? '바로 이득이 돼요' : r.beWaived + '개월째에 본전이 돼요') + '.';
+    } else {
+      $('beVal').textContent = '본전 찾기 어려워요';
+      $('beSub').textContent = r.saved <= 0
+        ? '갈아탈 금리가 지금보다 높거나 같아서 이자 절감이 없어요.'
+        : '수수료를 면제받아도 이자 절감(' + eokWon(r.saved) + ')이 비용(' + eokWon(r.waivedCost) + ')을 넘지 못해요.';
+    }
+
+    /* 월 상환액 */
+    var payNow = principal ? r.s0.firstPay : r.s0.monthly;
+    var payNew = principal ? r.s1.firstPay : r.s1.monthly;
+    var monthSave = payNow - payNew;
+    $('payNow').textContent = nf(payNow) + '원';
+    $('payNew').textContent = nf(payNew) + '원';
+    $('payNowK').textContent = principal ? '현재 첫 달 상환액' : '현재 월 상환액';
+    $('payNewK').textContent = principal ? '갈아탄 후 첫 달' : '갈아탄 후 월 상환액';
+    var saveEl = $('paySave');
+    if (monthSave > 0) {
+      saveEl.className = 'pay-save';
+      saveEl.textContent = (principal ? '첫 달 ' : '매월 ') + nf(monthSave) + '원 절약';
+    } else {
+      saveEl.className = 'pay-save muted';
+      saveEl.textContent = monthSave < 0
+        ? (principal ? '첫 달 ' : '매월 ') + nf(-monthSave) + '원 더 내요'
+        : '월 상환액 차이 없음';
+    }
+    $('payNote').textContent = principal
+      ? '원금균등은 원금을 똑같이 나눠 내서 매달 상환액이 조금씩 줄어요. 위 숫자는 첫 달 기준이에요.'
+      : '이자 절감액은 잔액이 줄면서 매달 조금씩 작아져요. 위 이자 절감은 첫 달 기준이에요.';
+
+    /* 통계 */
+    var firstIntSave = r.diffInts[0];
+    $('statInt').innerHTML = nf(firstIntSave) + '<small>원</small>';
+    $('statIntK').textContent = '월 이자 절감';
+    $('statTotal').textContent = manWon(r.saved);
+    $('statCost').textContent = manWon(r.cost);
+
+    /* 시점별 */
+    var marks = [];
+    [12, 36, 60, n].forEach(function (t) {
+      if (t <= n && marks.indexOf(t) === -1) marks.push(t);
+    });
+    marks.sort(function (a, b) { return a - b; });
+    var maxAbs = 1;
+    var mileData = marks.map(function (t) {
+      var cum = cumSaved(r.diffInts, t);
+      var nt = cum - r.cost;
+      if (Math.abs(nt) > maxAbs) maxAbs = Math.abs(nt);
+      return { t: t, cum: cum, net: nt };
+    });
+    $('miles').innerHTML = mileData.map(function (d) {
+      var label = d.t === n ? '만기 (' + termLabel(n) + ')' : d.t + '개월 (' + (d.t / 12) + '년)';
+      var w = Math.max(5, Math.abs(d.net) / maxAbs * 100);
+      var neg = d.net < 0;
+      return '<div class="row' + (neg ? ' neg' : '') + '">' +
+        '<div class="row-top">' +
+          '<span class="row-name">' + label + '</span>' +
+          '<span class="row-val' + (neg ? ' neg' : '') + '">' + eokWon(d.net) + '</span>' +
+        '</div>' +
+        '<div class="row-bar"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
+        '<div class="row-foot"><b>누적 이자 절감 ' + eokWon(d.cum) + '</b>' +
+          '<span style="margin-left:auto">' + (neg ? '비용 회수 전' : '비용 회수 완료') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    /* 스팟 */
+    var spot = $('spot');
+    spot.className = 'spot';
+    if (state.rateNew >= state.rateNow) {
+      spot.className = 'spot keep';
+      spot.innerHTML = '<b>갈아탈 금리가 더 높아요.</b> 금리를 다시 확인해 보세요. 금리가 같으면 수수료만 나가서 손해예요.';
+    } else if (r.verdict === 'good') {
+      if (r.be !== null && r.be <= 12) {
+        spot.innerHTML = '<b>1년 안에 본전을 찾아요.</b> 게다가 우대금리를 계속 받을 수 있는지, 3년 뒤 수수료 면제 조건은 어떤지 확인하면 더 유리해요.';
+      } else {
+        spot.innerHTML = '<b>' + r.be + '개월이면 본전이에요.</b> 그 전에 다시 갈아타거나 원금을 더 갚으면 수수료가 또 붙으니, 최소 ' + termLabel(r.be) + '은 유지할 생각인지 확인하세요.';
+      }
+    } else if (r.verdict === 'waive') {
+      spot.className = 'spot mid';
+      spot.innerHTML = '<b>수수료만 면제돼도 이야기가 달라져요.</b> 대출 3년 경과, 은행 앱 직접 상환, 일부 상품의 수수료 면제 조건을 먼저 확인해 보세요.';
+    } else {
+      spot.className = 'spot keep';
+      spot.innerHTML = '<b>지금은 옮겨도 남는 게 없어요.</b> 금리 차이가 0.2~0.3%p 안쪽이면 수수료와 인지세를 회수하기 어려워요. 금리를 더 기다려 보세요.';
+    }
+
+    /* 계산 내역 */
+    var bd = [
+      ['금리', state.rateNow.toFixed(2) + '%', state.rateNew.toFixed(2) + '%'],
+      [principal ? '첫 달 상환액' : '월 상환액', nf(payNow), nf(payNew)],
+      ['총 이자', nf(r.s0.totalInt), nf(r.s1.totalInt)],
+      ['총 상환액', nf(r.s0.totalPay), nf(r.s1.totalPay)]
+    ];
+    var html = bd.map(function (row) {
+      return '<tr><th>' + row[0] + '</th><td>' + row[1] + '</td><td>' + row[2] + '</td></tr>';
+    }).join('');
+    html += '<tr class="total"><th>이자 절감액</th><td colspan="2" class="minus">' + nf(r.saved) + '</td></tr>';
+    $('bdBody').innerHTML = html;
+
+    $('costBody').innerHTML =
+      '<tr><th>중도상환수수료 (' + state.feeRate + '%)</th><td>' + nf(r.fee) + '</td></tr>' +
+      '<tr><th>인지세 (고객 50%)</th><td>' + nf(r.stamp.amt) + '</td></tr>' +
+      '<tr><th>기타 부대비용</th><td>' + nf(state.otherCost) + '</td></tr>' +
+      '<tr class="total"><th>합계</th><td>' + nf(r.cost) + '</td></tr>';
+
+    /* 복사용 요약 */
+    state._summary = '🏠 주담대 갈아타기 손익분기\n' +
+      '잔액 ' + eokWon(state.balance) + ' · 남은 ' + termLabel(n) + ' · ' + (principal ? '원금균등' : '원리금균등') + '\n' +
+      '금리 ' + state.rateNow.toFixed(2) + '% → ' + state.rateNew.toFixed(2) + '% (' + diff.toFixed(2) + '%p↓)\n' +
+      '갈아타기 비용 ' + eokWon(r.cost) + ' (수수료 ' + eokWon(r.fee) + ' + 인지세 ' + eokWon(r.stamp.amt) + ' + 기타 ' + eokWon(state.otherCost) + ')\n' +
+      '판정: ' + (r.verdict === 'good' ? '갈아타는 게 이득' : r.verdict === 'waive' ? '수수료 면제 후 갈아타기 추천' : '유지 추천') + '\n' +
+      '손익분기: ' + (r.be === null ? '남은 기간 안에 회수 불가' : beText(r.be)) + '\n' +
+      (principal ? '첫 달 ' : '매월 ') + nf(monthSave) + '원 절약 · 만기까지 순이익 ' + eokWon(r.net) + '\n' +
+      'minitool-kr.github.io/mortgage/';
+  }
+
+  /* ---------- 공유 ---------- */
+  function showCopied() {
+    var n = $('copyNote');
+    n.hidden = false;
+    setTimeout(function () { n.hidden = true; }, 2600);
+  }
+  $('copyBtn').addEventListener('click', function () {
+    var text = state._summary || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  $('shareBtn').addEventListener('click', function () {
+    var text = state._summary || '';
+    if (navigator.share) {
+      navigator.share({ title: '주담대 갈아타기 손익분기', text: text }).catch(function () {});
+    } else {
+      $('copyBtn').click();
+    }
+  });
+
+  /* ---------- 초기화 ---------- */
+  buildChips($('balChips'), [
+    { label: '1억', val: 10000 },
+    { label: '2억', val: 20000 },
+    { label: '3억', val: 30000 },
+    { label: '5억', val: 50000 }
+  ], function (v) { setBalance(v * 10000); });
+
+  buildChips($('feeChips'), [
+    { label: '면제 0%', val: 0 },
+    { label: '0.6%', val: 0.6 },
+    { label: '0.7%', val: 0.7 },
+    { label: '1.0%', val: 1.0 },
+    { label: '1.2%', val: 1.2 }
+  ], function (v) { setFee(v); });
+
+  buildChips($('otherChips'), [
+    { label: '없음', val: 0 },
+    { label: '20만', val: 20 },
+    { label: '50만', val: 50 },
+    { label: '100만', val: 100 }
+  ], function (v) { setOther(v); });
+
+  fillRange($('rgBal'));
+  fillRange($('rgYears'));
+  fillRange($('rgRateNow'));
+  fillRange($('rgRateNew'));
+  fillRange($('rgFee'));
+  syncChips($('balChips'), 30000);
+  syncChips($('feeChips'), 0.7);
+  syncChips($('otherChips'), 0);
+
+  update();
+
+  window.__mortgage = { compute: compute, schedule: schedule, state: state, termMonths: termMonths };
+})();
+</script>
+</body>
+</html>
