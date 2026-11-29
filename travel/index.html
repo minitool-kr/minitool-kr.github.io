@@ -807,9 +807,10 @@
     }).join('');
     $('rows').innerHTML = rows;
 
-    $('statTravel').innerHTML = num2(r.perUnit * (1 + state.travel / 100)) + '<small>원</small>';
-    $('statGeneral').innerHTML = num2(r.perUnit * (1 + state.brand / 100 + (state.fixedBank ? 0 : state.bank / 100))) + '<small>원</small>';
-    $('statCash').innerHTML = num2(r.cashRate) + '<small>원</small>';
+    var up = r.perUnit * c.unitPer;
+    $('statTravel').innerHTML = num2(up * (1 + state.travel / 100)) + '<small>원</small>';
+    $('statGeneral').innerHTML = num2(up * (1 + state.brand / 100 + (state.fixedBank ? 0 : state.bank / 100))) + '<small>원</small>';
+    $('statCash').innerHTML = num2(r.cashRate * c.unitPer) + '<small>원</small>';
     var per = (c.unitPer === 100 ? '100' + c.short : '1' + c.short) + '당';
     $('statTravelLabel').textContent = '트래블카드 ' + per;
     $('statGeneralLabel').textContent = '일반카드 ' + per;
