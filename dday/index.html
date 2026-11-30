@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F0FF">
+<title>만 나이·음력 생일·기념일 D-day 계산기 | 미니툴</title>
+<meta name="description" content="생년월일을 넣으면 만 나이와 연 나이, 다음 생일까지 D-day를 계산합니다. 양력↔음력 생일을 변환하고 100일·200일·1주년·1000일 같은 기념일 날짜와 요일까지 표로 보여 줘요. 결과는 복사해서 바로 보낼 수 있습니다.">
+<meta name="keywords" content="만 나이 계산기, 음력 생일, 양력 음력 변환, D-day 계산기, 100일 계산, 1000일 계산, 기념일 계산, 띠 계산, 다음 생일">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="만 나이·음력 생일·기념일 D-day 계산기">
+<meta property="og:description" content="만 나이·연 나이, 다음 생일 D-day, 양력↔음력 변환, 100일·1주년·1000일 기념일 날짜를 한 번에 계산합니다.">
+<link rel="canonical" href="https://minitool.kr/dday/">
+<meta property="og:url" content="https://minitool.kr/dday/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 만 나이·음력 생일·기념일 D-day 계산기">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 만 나이·음력 생일·기념일 D-day 계산기">
+<meta name="twitter:title" content="만 나이·음력 생일·기념일 D-day 계산기">
+<meta name="twitter:description" content="만 나이와 음력 생일, 다음 생일 D-day, 100일·1000일 기념일을 계산하는 무료 도구.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "만 나이와 연 나이는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "만 나이는 태어난 날부터 실제로 지난 햇수를 세는 방식으로, 생일이 지나야 한 살이 됩니다. 연 나이는 현재 연도에서 태어난 연도를 뺀 값으로, 생일과 상관없이 1월 1일에 한 살이 됩니다. 2023년 6월 28일부터 법령상 나이는 만 나이로 통일됐습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력 생일은 양력으로 어떻게 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "음력은 달의 주기로 만든 달력이라 같은 음력 생일도 해마다 양력 날짜가 달라집니다. 이 계산기는 브라우저에 내장된 표준 음력(중국력) 변환으로 그해의 양력 날짜를 찾아 줍니다. 음력 12월 30일처럼 어떤 해에는 없는 날짜면 그 전날로 잡습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "100일은 태어난 날부터 100일째인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한국에서는 태어난 날(또는 만난 날)을 1일로 세는 것이 관례입니다. 그래서 100일째는 시작일로부터 99일 뒤이고, 1000일째는 999일 뒤입니다. 이 계산기도 같은 방식으로 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "윤달에 태어나면 생일은 언제로 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "음력 윤달은 2~3년에 한 번만 생기기 때문에, 윤달에 태어난 분은 윤달이 없는 해에는 같은 이름의 평달로 생일을 쇠는 것이 일반적입니다. 이 계산기는 입력한 음력 날짜의 평달을 기준으로 다음 생일을 찾습니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<style>
+  :root{--blue:#7C5CFC;--blue-d:#5B3FD6;--blue-soft:#F0EBFF;--bg:#F4F1FD}
+  .seg-credit{background:#7C5CFC}
+  .gauge-fill{background:linear-gradient(90deg,#B7A4FF,#7C5CFC)}
+  .sim-row.best{background:#F7F4FF}
+  .sim-row.best .k{color:var(--blue-d)}
+  .daylist{display:grid;gap:1px;margin-top:14px;background:var(--line);border-radius:14px;overflow:hidden}
+  .dayrow{background:#fff;display:flex;align-items:center;gap:10px;padding:12px 13px;font-size:12.5px}
+  .dayrow .k{font-weight:800;color:var(--ink);min-width:58px}
+  .dayrow .d{color:var(--sub);font-weight:600;font-size:12px}
+  .dayrow .v{margin-left:auto;text-align:right;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .dayrow .v em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--tert);margin-top:1px}
+  .dayrow.past{background:#FAFBFC}
+  .dayrow.past .k{color:var(--sub)}
+  .dayrow.today{background:var(--blue-soft)}
+  .dayrow.today .k{color:var(--blue-d)}
+  .kv{margin-top:14px;display:grid;gap:10px}
+  .kv .row{display:flex;align-items:baseline;gap:10px;font-size:13px}
+  .kv .row .k{color:var(--sub);font-weight:700;min-width:78px}
+  .kv .row .v{font-weight:800;letter-spacing:-.01em}
+  .kv .row .v em{font-style:normal;font-weight:700;color:var(--tert);font-size:11.5px;margin-left:5px}
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 만 나이·D-day</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">만 나이 · 음력 생일 · 기념일</span>
+    <h1>만 나이·음력 생일<br>기념일 D-day 계산기</h1>
+    <p>생일 하나로 만 나이와 다음 생일 D-day, 100일·1000일까지.<br>음력 생일은 그해 양력 날짜로 바꿔 드려요.</p>
+  </header>
+
+  <div class="layout">
+    <!-- ============ 입력 ============ -->
+    <div class="col col-left">
+      <section class="card" aria-labelledby="inTitle">
+        <h2 class="card-title" id="inTitle">무엇을 계산할까요</h2>
+
+        <div class="segmented" id="segMode" role="group" aria-label="계산 종류">
+          <button type="button" data-mode="birth" aria-pressed="true">생일</button>
+          <button type="button" data-mode="anniv" aria-pressed="false">기념일</button>
+        </div>
+
+        <!-- 생일 -->
+        <div id="panelBirth">
+          <div class="field">
+            <div class="field-head">
+              <label for="inBirth">생년월일</label>
+              <div class="datebox">
+                <input id="inBirth" type="date" value="1983-06-28" aria-label="생년월일">
+              </div>
+            </div>
+            <div class="segmented tight" id="segCal" role="group" aria-label="달력 종류">
+              <button type="button" data-cal="solar" aria-pressed="true">양력</button>
+              <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
+            </div>
+            <p class="fold-note">음력을 고르면 연도는 <b>태어난 음력 연도</b>로 넣어 주세요. 윤달 출생이면 평달 기준으로 계산합니다.</p>
+          </div>
+        </div>
+
+        <!-- 기념일 -->
+        <div id="panelAnniv" hidden>
+          <div class="field">
+            <div class="field-head">
+              <label for="inName">기념일 이름 <span class="hint">선택</span></label>
+              <div class="datebox">
+                <input id="inName" type="text" value="우리 기념일" aria-label="기념일 이름" maxlength="20">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="inAnniv">기념일 날짜</label>
+              <div class="datebox">
+                <input id="inAnniv" type="date" value="2026-01-01" aria-label="기념일 날짜">
+              </div>
+            </div>
+            <div class="segmented tight" id="segRepeat" role="group" aria-label="반복 여부">
+              <button type="button" data-repeat="year" aria-pressed="true">매년 반복</button>
+              <button type="button" data-repeat="once" aria-pressed="false">한 번만</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="border-bottom:0">
+          <div class="field-head">
+            <label for="inRef">기준 날짜 <span class="hint">D-day를 셀 날</span></label>
+            <div class="datebox">
+              <input id="inRef" type="date" value="2026-11-30" aria-label="기준 날짜">
+            </div>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" id="btnToday">오늘로</button>
+            <button type="button" class="chip" id="btnTomorrow">내일로</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 결과 ============ -->
+    <div class="col col-right">
+      <section class="card" aria-labelledby="resTitle">
+        <h2 class="visually-hidden" id="resTitle">계산 결과</h2>
+        <div class="badge" id="resBadge"><span class="dot"></span><span id="resBadgeText">만 나이로 계산했어요</span></div>
+
+        <div class="result-main">
+          <p class="result-label" id="resLabel">만 나이</p>
+          <p class="result-value"><b id="resMain" aria-live="polite" aria-atomic="true">43</b><span id="resUnit">세</span></p>
+          <p class="result-sub" id="resSub">다음 생일까지 <b>D-210</b> · 2027년 6월 28일 (월)</p>
+        </div>
+
+        <div class="statgrid" id="statBox">
+          <div class="stat"><p class="k" id="st1k">다음 생일</p><p class="v" id="st1">D-210</p></div>
+          <div class="stat"><p class="k" id="st2k">지난 생일로부터</p><p class="v" id="st2">D+155</p></div>
+          <div class="stat"><p class="k" id="st3k">띠</p><p class="v" id="st3">말띠</p></div>
+          <div class="stat accent"><p class="k" id="st4k">태어난 지</p><p class="v" id="st4">15,861<em>일</em></p></div>
+        </div>
+
+        <div class="copybar">
+          <button type="button" class="copybtn" id="btnCopy">📋 결과 복사</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="daysTitle">
+        <h2 class="card-title" id="daysTitle">주요 기념일</h2>
+        <p class="card-desc" id="daysDesc">시작한 날을 1일로 세는 한국식 계산이에요.</p>
+        <div class="daylist" id="dayList"></div>
+      </section>
+
+      <section class="card" aria-labelledby="convTitle">
+        <h2 class="card-title" id="convTitle">양력 · 음력 변환</h2>
+        <div class="kv" id="convBox"></div>
+        <p class="rate-note" style="margin-top:14px">음력은 달의 주기(29~30일)로 만든 달력이라 양력과 해마다 어긋납니다. 브라우저에 내장된 표준 음력 변환(Intl 중국력)을 쓰기 때문에, 1900년대 이전이나 아주 먼 미래 날짜는 지원되지 않을 수 있어요.</p>
+      </section>
+
+      <details class="card bd">
+        <summary><span>계산 내역 자세히 보기</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bd-body">
+          <table class="tbl">
+            <tbody>
+              <tr><th>양력 생일(또는 시작일)</th><td id="bdSolar">-</td></tr>
+              <tr><th>음력 날짜</th><td id="bdLunar">-</td></tr>
+              <tr><th>만 나이</th><td id="bdMan">-</td></tr>
+              <tr><th>연 나이</th><td id="bdYear">-</td></tr>
+              <tr><th>기준일까지 지난 날</th><td id="bdDays">-</td></tr>
+              <tr><th>다음 생일(또는 기념일)</th><td id="bdNext">-</td></tr>
+              <tr class="total"><th>다음까지 남은 날</th><td id="bdLeft">-</td></tr>
+            </tbody>
+          </table>
+          <div class="rate-note">
+            <b>이렇게 계산했어요</b><br>
+            만 나이는 생일이 지난 횟수로, 연 나이는 기준 연도 − 태어난 연도로 계산합니다. 100일·1000일은 시작일을 1일로 세어 99일·999일 뒤를 잡고, 1주년은 같은 월·일의 다음 해입니다(2월 29일은 2월 28일). 띠는 음력 연도 기준입니다.
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <div class="faq-wrap">
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">만 나이와 음력 생일, 헷갈리는 부분만 짧게 정리했어요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 만 나이와 연 나이는 어떻게 다른가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a"><b>만 나이</b>는 태어난 날부터 실제로 지난 햇수라 생일이 지나야 한 살이 됩니다. <b>연 나이</b>는 기준 연도에서 태어난 연도를 뺀 값이라 생일과 상관없이 1월 1일에 한 살이 되죠. 2023년 6월 28일부터 법령상 나이는 <b>만 나이로 통일</b>됐지만, 학교·병역·연령 기준에서는 연 나이를 쓰는 곳이 아직 있어요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 음력 생일은 왜 해마다 양력 날짜가 바뀌나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">음력은 달의 주기(29~30일)로 만든 달력이라 1년이 354일 안팎이고, 양력과 1년에 11일씩 어긋납니다. 그래서 2~3년에 한 번 <b>윤달</b>을 넣어 맞추고, 같은 음력 생일도 양력으로는 해마다 20~50일씩 움직여요. 부모님 음력 생일을 챙긴다면 이 계산기로 그해 양력 날짜를 미리 확인해 두면 편합니다.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 100일은 태어난 날부터 100일째인가요, 100일 뒤인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">한국에서는 <b>태어난 날(또는 만난 날)을 1일로</b> 세는 게 관례예요. 그래서 100일째는 시작일로부터 <b>99일 뒤</b>, 1000일째는 <b>999일 뒤</b>입니다. 이 계산기도 같은 방식으로 세니, 다른 앱의 숫자와 하루 차이가 나면 이 기준 때문이에요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 윤달에 태어났는데 생일은 어떻게 하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">음력 윤달은 2~3년에 한 번만 생기기 때문에, 윤달 출생자는 <b>윤달이 없는 해에는 같은 이름의 평달</b>로 생일을 쇠는 것이 일반적입니다. 이 계산기는 입력한 음력 날짜의 <b>평달</b>을 기준으로 다음 생일을 찾아요. 집안에서 윤달이 돌아올 때만 쇠는 방식이라면, 윤달이 있는 해를 따로 확인해야 합니다.</p>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <strong>꼭 확인해 주세요</strong>
+      음력 변환은 브라우저에 내장된 표준 음력(중국력) 계산을 사용합니다. 한국 음력과 같은 체계지만 <b>1900년 이전·2100년 이후</b> 날짜는 브라우저가 지원하지 않을 수 있고, 음력 12월 30일처럼 그해에 없는 날짜는 전날로 처리합니다. 윤달 여부, 지방·집안 관습에 따라 기념일 날짜가 달라질 수 있으니 중요한 일정은 한 번 더 확인하세요.
+    </div>
+    <p class="foot">만 나이 통일 2023.6.28 시행 · 음력 변환 Intl.DateTimeFormat (u-ca-chinese)<br>결과는 기기 안에서만 계산되고 서버로 전송되지 않습니다.</p>
+  </div>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">오늘의 추천 상품</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../car/">자동차세·유류비</a></li>
+      <li><a href="../salary/">연봉 실수령액</a></li>
+      <li><a href="../food/">배달 vs 포장 식비</a></li>
+      <li><a href="../pet/">반려동물 나이</a></li>
+      <li><a href="../nbbang/">N빵 정산</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="../about.html">미니툴 소개</a> · <a href="../contact.html">문의·제보</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== CORE START ==================== */
+  var DAY = 86400000;
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+
+  var LUNAR_KO = new Intl.DateTimeFormat('ko-KR-u-ca-chinese', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Seoul' });
+  var LUNAR_ZH = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', timeZone: 'Asia/Seoul' });
+
+  function ymd(y, m, d) { return new Date(y, m - 1, d, 12, 0, 0, 0); }
+  function parse(v) {
+    if (!v) return null;
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!(y > 0 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+    var dt = ymd(y, m, d);
+    if (dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function fmtISO(dt) {
+    if (!dt) return '';
+    var m = dt.getMonth() + 1, d = dt.getDate();
+    return dt.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+  }
+  function fmtKo(dt) {
+    if (!dt) return '-';
+    return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + WEEK[dt.getDay()] + ')';
+  }
+  function addDays(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n, 12); }
+  function diffDays(a, b) { return Math.round((b - a) / DAY); }
+
+  function ageAt(birth, ref) {
+    var a = ref.getFullYear() - birth.getFullYear();
+    var m = ref.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && ref.getDate() < birth.getDate())) a--;
+    return a;
+  }
+
+  function lunarOf(dt) {
+    var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12);
+    var parts = LUNAR_KO.formatToParts(d);
+    var y = null, m = null, day = null;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.type === 'relatedYear') y = parseInt(p.value, 10);
+      else if (p.type === 'year') { if (y === null) y = parseInt(p.value, 10); }
+      else if (p.type === 'month') m = parseInt(p.value, 10);
+      else if (p.type === 'day') day = parseInt(p.value, 10);
+    }
+    var leap = LUNAR_ZH.format(d).indexOf('闰') >= 0;
+    return { year: y, month: m, day: day, leap: leap };
+  }
+
+  // 음력 → 양력: ly년의 음력 lm월 ld일. 윤달 우선 여부 선택.
+  function solarFromLunar(ly, lm, ld, preferLeap) {
+    var first = null, matched = null;
+    for (var i = 0; i < 430; i++) {
+      var d = new Date(ly, 0, 1 + i, 12);
+      if (d.getFullYear() > ly + 1) break;
+      if (d.getFullYear() === ly + 1 && d.getMonth() >= 2) break;   // 3월부터는 다음 해로 넘어감
+      var L = lunarOf(d);
+      if (L.year === ly && L.month === lm && L.day === ld) {
+        if (!first) first = new Date(d);
+        if (L.leap === !!preferLeap) { matched = new Date(d); break; }
+      }
+    }
+    return matched || first;
+  }
+
+  // 다음 음력 생일 (기준일 포함 그날부터 탐색)
+  function nextLunarBirthday(from, lm, ld, bornLeap) {
+    var exact = null, anyLeap = null, prevDay = null;
+    for (var i = 0; i < 420; i++) {
+      var d = addDays(from, i);
+      var L = lunarOf(d);
+      if (L.month === lm && L.day === ld) {
+        if (L.leap === !!bornLeap) { exact = d; break; }
+        if (!anyLeap) anyLeap = d;
+      }
+      if (L.month === lm && L.day === ld - 1 && !prevDay) prevDay = addDays(d, 1);
+    }
+    return exact || anyLeap || prevDay;
+  }
+
+  function nextAnniversary(base, ref, yearly) {
+    var y = ref.getFullYear();
+    if (!yearly) return base;
+    var cand = safeYMD(y, base.getMonth() + 1, base.getDate());
+    if (diffDays(ref, cand) < 0) cand = safeYMD(y + 1, base.getMonth() + 1, base.getDate());
+    return cand;
+  }
+  // 기준일 이전(당일 포함)의 가장 최근 기념일
+  function prevAnniversary(base, ref) {
+    var cand = safeYMD(ref.getFullYear(), base.getMonth() + 1, base.getDate());
+    if (diffDays(cand, ref) < 0) cand = safeYMD(ref.getFullYear() - 1, base.getMonth() + 1, base.getDate());
+    return cand;
+  }
+  function safeYMD(y, m, d) {
+    var last = new Date(y, m, 0).getDate();
+    return new Date(y, m - 1, Math.min(d, last), 12);
+  }
+  function addYears(base, n) { return safeYMD(base.getFullYear() + n, base.getMonth() + 1, base.getDate()); }
+
+  function dLabel(days) {
+    if (days === 0) return 'D-day';
+    return days > 0 ? 'D-' + days : 'D+' + (-days);
+  }
+  /* ==================== CORE END ==================== */
+
+  function $(id) { return document.getElementById(id); }
+  function won(n) { return String(n); }
+
+  var state = {
+    mode: 'birth', birth: '1983-06-28', cal: 'solar',
+    name: '우리 기념일', anniv: '2026-01-01', repeat: 'year',
+    ref: fmtISO(new Date())
+  };
+
+  function todayISO() { return fmtISO(new Date()); }
+
+  /* ---------- 입력 ---------- */
+  $('segMode').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-mode]');
+    if (!b) return;
+    state.mode = b.getAttribute('data-mode');
+    Array.prototype.forEach.call($('segMode').querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    $('panelBirth').hidden = state.mode !== 'birth';
+    $('panelAnniv').hidden = state.mode !== 'anniv';
+    render();
+  });
+  $('segCal').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cal]');
+    if (!b) return;
+    state.cal = b.getAttribute('data-cal');
+    Array.prototype.forEach.call($('segCal').querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+  });
+  $('segRepeat').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-repeat]');
+    if (!b) return;
+    state.repeat = b.getAttribute('data-repeat');
+    Array.prototype.forEach.call($('segRepeat').querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+  });
+
+  $('inBirth').addEventListener('input', function () { state.birth = this.value; render(); });
+  $('inAnniv').addEventListener('input', function () { state.anniv = this.value; render(); });
+  $('inRef').addEventListener('input', function () { state.ref = this.value || todayISO(); render(); });
+  $('inName').addEventListener('input', function () { state.name = this.value.slice(0, 20); render(); });
+  $('btnToday').addEventListener('click', function () {
+    state.ref = todayISO();
+    $('inRef').value = state.ref;
+    render();
+  });
+  $('btnTomorrow').addEventListener('click', function () {
+    state.ref = fmtISO(addDays(parse(todayISO()), 1));
+    $('inRef').value = state.ref;
+    render();
+  });
+
+  /* ---------- 계산 ---------- */
+  function analyze() {
+    var ref = parse(state.ref) || parse(todayISO());
+    var out = { ref: ref, ok: false };
+
+    if (state.mode === 'birth') {
+      var input = parse(state.birth);
+      if (!input) return out;
+      var solar = input, lunarInput = null;
+      if (state.cal === 'lunar') {
+        lunarInput = { year: input.getFullYear(), month: input.getMonth() + 1, day: input.getDate() };
+        var conv = solarFromLunar(lunarInput.year, lunarInput.month, lunarInput.day, false);
+        if (!conv) return out;
+        solar = conv;
+      }
+      if (solar > ref) return out;
+
+      var L = lunarOf(solar);
+      var next;
+      if (state.cal === 'lunar') {
+        next = nextLunarBirthday(ref, lunarInput.month, lunarInput.day, L.leap);
+      } else {
+        next = nextAnniversary(solar, ref, true);
+      }
+      var prev;
+      if (state.cal === 'lunar') {
+        prev = new Date(next.getTime());
+        // 지난 생일: 다음 생일에서 1년(음력) 전을 정확히 구하기 어려우므로,
+        // 기준일 이전의 가장 가까운 음력 생일을 뒤로 탐색한다.
+        var back = null;
+        for (var i = 1; i <= 400; i++) {
+          var d = addDays(ref, -i);
+          var LL = lunarOf(d);
+          if (LL.month === lunarInput.month && LL.day === lunarInput.day && LL.leap === L.leap) { back = d; break; }
+          if (!back && LL.month === lunarInput.month && LL.day === lunarInput.day) back = d;
+        }
+        prev = back || safeYMD(next.getFullYear() - 1, next.getMonth() + 1, next.getDate());
+      } else {
+        prev = prevAnniversary(solar, ref);
+      }
+
+      out.ok = true;
+      out.kind = 'birth';
+      out.solar = solar;
+      out.lunar = L;
+      out.manAge = ageAt(solar, ref);
+      out.yearAge = ref.getFullYear() - solar.getFullYear();
+      out.next = next;
+      out.prev = prev;
+      out.nextDays = diffDays(ref, next);
+      out.prevDays = diffDays(prev, ref);
+      out.lived = diffDays(solar, ref) + 1;
+      out.zodiac = ZODIAC[((L.year - 4) % 12 + 12) % 12] + '띠';
+      out.base = solar;
+      return out;
+    }
+
+    // 기념일
+    var a = parse(state.anniv);
+    if (!a) return out;
+    var yearly = state.repeat === 'year';
+    var nextA = yearly ? nextAnniversary(a, ref, true) : a;
+    var daysA = diffDays(ref, nextA);
+    var L2 = lunarOf(a);
+    out.ok = true;
+    out.kind = 'anniv';
+    out.name = state.name || '기념일';
+    out.solar = a;
+    out.lunar = L2;
+    out.next = nextA;
+    out.nextDays = daysA;
+    out.base = a;
+    out.lived = diffDays(a, ref) + 1;
+    out.manAge = null;
+    return out;
+  }
+
+  function buildDays(base, ref) {
+    var items = [
+      { label: '100일', date: addDays(base, 99) },
+      { label: '200일', date: addDays(base, 199) },
+      { label: '300일', date: addDays(base, 299) },
+      { label: '1주년', date: addYears(base, 1) },
+      { label: '500일', date: addDays(base, 499) },
+      { label: '1000일', date: addDays(base, 999) }
+    ];
+    return items.map(function (it) {
+      it.days = diffDays(ref, it.date);
+      return it;
+    });
+  }
+
+  var lastCopy = '';
+
+  function render() {
+    var r = analyze();
+
+    if (!r.ok) {
+      $('resBadge').className = 'badge below';
+      $('resBadgeText').textContent = '날짜를 확인해 주세요';
+      $('resLabel').textContent = '—';
+      $('resMain').textContent = '0';
+      $('resUnit').textContent = '';
+      $('resSub').textContent = '생년월일(또는 기념일)과 기준 날짜를 넣어 주세요.';
+      $('dayList').innerHTML = '';
+      $('convBox').innerHTML = '';
+      lastCopy = '';
+      return;
+    }
+
+    if (r.kind === 'birth') {
+      $('resLabel').textContent = '만 나이';
+      $('resMain').textContent = String(r.manAge);
+      $('resUnit').textContent = '세';
+      $('resBadge').className = 'badge ' + (r.nextDays === 0 ? 'capped' : '');
+      $('resBadgeText').textContent = r.nextDays === 0
+        ? '오늘 생일이에요 🎂'
+        : '연 나이 ' + r.yearAge + '세 · ' + (state.cal === 'lunar' ? '음력 생일 기준' : '양력 생일 기준');
+      $('resSub').innerHTML = r.nextDays === 0
+        ? '<b>오늘</b>이 생일이에요 · ' + fmtKo(r.next)
+        : '다음 생일까지 <b>' + dLabel(r.nextDays) + '</b> · ' + fmtKo(r.next);
+
+      $('st1k').textContent = '다음 생일까지';
+      $('st1').textContent = dLabel(r.nextDays);
+      $('st2k').textContent = '지난 생일로부터';
+      $('st2').textContent = dLabel(-r.prevDays);
+      $('st3k').textContent = '띠';
+      $('st3').textContent = r.zodiac;
+      $('st4k').textContent = '태어난 지';
+      $('st4').innerHTML = r.lived.toLocaleString('ko-KR') + '<em>일</em>';
+      $('daysTitle').textContent = '주요 기념일';
+      $('daysDesc').textContent = '태어난 날을 1일로 세는 한국식 계산이에요.';
+    } else {
+      $('resLabel').textContent = r.name + '까지';
+      $('resMain').textContent = r.nextDays === 0 ? '오늘' : String(Math.abs(r.nextDays));
+      $('resUnit').textContent = r.nextDays === 0 ? '' : '일';
+      $('resBadge').className = 'badge ' + (r.nextDays === 0 ? 'capped' : r.nextDays > 0 ? '' : 'below');
+      $('resBadgeText').textContent = r.nextDays === 0
+        ? '오늘이 기념일이에요 🎉'
+        : r.nextDays > 0 ? '앞으로 ' + r.nextDays + '일 남았어요' : '이미 ' + (-r.nextDays) + '일 지났어요';
+      $('resSub').innerHTML = '다음 기념일 <b>' + dLabel(r.nextDays) + '</b> · ' + fmtKo(r.next) + (state.repeat === 'year' ? ' · 매년 반복' : ' · 한 번만');
+
+      $('st1k').textContent = 'D-day';
+      $('st1').textContent = dLabel(r.nextDays);
+      $('st2k').textContent = '시작일부터';
+      $('st2').textContent = r.lived.toLocaleString('ko-KR') + '일째';
+      $('st3k').textContent = '시작한 요일';
+      $('st3').textContent = WEEK[r.solar.getDay()] + '요일';
+      $('st4k').textContent = '다음 기념일';
+      $('st4').innerHTML = (r.next.getMonth() + 1) + '/' + r.next.getDate() + '<em>' + (r.next.getFullYear()) + '</em>';
+      $('daysTitle').textContent = '주요 기념일';
+      $('daysDesc').textContent = '기념일을 1일로 세는 한국식 계산이에요.';
+    }
+
+    /* 기념일 리스트 */
+    var list = buildDays(r.base, r.ref);
+    $('dayList').innerHTML = list.map(function (it) {
+      var cls = it.days === 0 ? 'today' : it.days < 0 ? 'past' : '';
+      return '<div class="dayrow ' + cls + '">' +
+        '<span class="k">' + it.label + '</span>' +
+        '<span class="d">' + fmtKo(it.date) + '</span>' +
+        '<span class="v">' + dLabel(it.days) + '<em>' + (it.days === 0 ? '오늘' : it.days > 0 ? it.days + '일 남음' : -it.days + '일 지남') + '</em></span>' +
+        '</div>';
+    }).join('');
+
+    /* 양력·음력 변환 */
+    var L = r.lunar;
+    var rows = [];
+    rows.push('<div class="row"><span class="k">양력</span><span class="v">' + fmtKo(r.solar) + '</span></div>');
+    rows.push('<div class="row"><span class="k">음력</span><span class="v">' + L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일' + '<em>' + (L.leap ? '윤달' : '') + '</em></span></div>');
+    if (r.kind === 'birth') {
+      rows.push('<div class="row"><span class="k">다음 생일</span><span class="v">' + fmtKo(r.next) + '<em>' + dLabel(r.nextDays) + '</em></span></div>');
+      rows.push('<div class="row"><span class="k">태어난 지</span><span class="v">' + r.lived.toLocaleString('ko-KR') + '일<em>만 ' + r.manAge + '세</em></span></div>');
+    } else {
+      rows.push('<div class="row"><span class="k">시작한 날</span><span class="v">' + fmtKo(r.solar) + '</span></div>');
+      rows.push('<div class="row"><span class="k">오늘까지</span><span class="v">' + r.lived.toLocaleString('ko-KR') + '일째</span></div>');
+    }
+    $('convBox').innerHTML = rows.join('');
+
+    /* 계산 내역 */
+    $('bdSolar').textContent = fmtKo(r.solar);
+    $('bdLunar').textContent = L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일';
+    $('bdMan').textContent = r.manAge === null ? '-' : '만 ' + r.manAge + '세';
+    $('bdYear').textContent = r.manAge === null ? '-' : (r.ref.getFullYear() - r.solar.getFullYear()) + '세';
+    $('bdDays').textContent = r.lived.toLocaleString('ko-KR') + '일';
+    $('bdNext').textContent = fmtKo(r.next);
+    $('bdLeft').textContent = dLabel(r.nextDays) + ' (' + r.nextDays + '일)';
+
+    /* 복사용 텍스트 */
+    var lines = [];
+    if (r.kind === 'birth') {
+      lines.push('만 나이 ' + r.manAge + '세 · 연 나이 ' + r.yearAge + '세 (' + r.zodiac + ')');
+      lines.push('생일: 양력 ' + fmtKo(r.solar) + ' / 음력 ' + L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일');
+      lines.push('다음 생일: ' + fmtKo(r.next) + ' (' + dLabel(r.nextDays) + ')');
+      lines.push('태어난 지 ' + r.lived.toLocaleString('ko-KR') + '일');
+    } else {
+      lines.push(r.name + ': ' + fmtKo(r.solar));
+      lines.push('다음 기념일: ' + fmtKo(r.next) + ' (' + dLabel(r.nextDays) + ')');
+      lines.push('시작일부터 ' + r.lived.toLocaleString('ko-KR') + '일째');
+    }
+    lines.push('');
+    lines.push('주요 기념일');
+    list.forEach(function (it) {
+      lines.push('· ' + it.label + ': ' + fmtKo(it.date) + ' (' + dLabel(it.days) + ')');
+    });
+    lines.push('');
+    lines.push('기준일 ' + fmtKo(r.ref) + ' · 미니툴 D-day 계산기 https://minitool.kr/dday/');
+    lastCopy = lines.join('\n');
+  }
+
+  /* ---------- 복사 ---------- */
+  $('btnCopy').addEventListener('click', function () {
+    var btn = this;
+    if (!lastCopy) return;
+    function done() {
+      btn.classList.add('done');
+      btn.textContent = '✓ 복사했어요';
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.textContent = '📋 결과 복사';
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopy).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = lastCopy;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { alert('복사가 안 되면 결과를 길게 눌러 선택해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 초기값: 오늘 기준
+  $('inRef').value = state.ref;
+  render();
+
+  window.__ddayCalc = { analyze: analyze, lunarOf: lunarOf, solarFromLunar: solarFromLunar, buildDays: buildDays, state: state, ageAt: ageAt };
+})();
+</script>
+
+</body>
+</html>

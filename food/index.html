@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF4EC">
+<title>배달 vs 포장 한 달 식비 계산기 · 배달 줄이면 얼마 아낄까 | 미니툴</title>
+<meta name="description" content="주간 배달·포장·집밥 횟수와 1회 메뉴 가격, 배달팁을 넣으면 한 달·1년 총 식비와 배달앱 지출 비중을 계산합니다. 배달 몇 회를 포장이나 집밥으로 바꾸면 한 달·1년에 얼마 아끼는지 바로 비교해 보세요.">
+<meta name="keywords" content="배달비 계산기, 식비 계산기, 배달팁, 포장 할인, 한 달 식비, 배달 vs 집밥, 생활비 절약, 1인 가구 식비, 자취 식비">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="배달 vs 포장 한 달 식비 계산기 | 배달 줄이면 얼마 아낄까">
+<meta property="og:description" content="한 달·1년 식비와 배달앱 지출 비중을 계산하고, 배달을 포장·집밥으로 바꿨을 때의 절약액을 시뮬레이션합니다.">
+<link rel="canonical" href="https://minitool.kr/food/">
+<meta property="og:url" content="https://minitool.kr/food/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 배달 vs 포장 한 달 식비 비교 계산기">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 배달 vs 포장 한 달 식비 비교 계산기">
+<meta name="twitter:title" content="배달 vs 포장 한 달 식비 계산기">
+<meta name="twitter:description" content="배달을 포장·집밥으로 바꾸면 한 달에 얼마 아끼는지 계산하는 무료 도구.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "배달과 포장은 실제로 얼마나 차이가 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 메뉴라면 보통 배달팁 2,000~4,000원과 포장 할인(1,000~3,000원) 차이만큼 벌어집니다. 1회 3,000~5,000원 차이라면 주 4회 배달하는 사람은 한 달에 5만~8만원, 1년에 60만~100만원 차이가 납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "집밥이 항상 싼가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1인 가구는 재료를 사면 남아서 버리는 양이 많아 집밥 1회 비용이 생각보다 높아집니다. 1회 재료비가 4,000~5,000원을 넘고 배달 메뉴가 1만원 초반이라면, 집밥을 자주 해 먹을 때만 유리합니다. 이 계산기에서 내 재료비를 넣어 비교해 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한 달은 몇 주로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "365일 기준 한 달 평균 4.345주(52주 ÷ 12개월)로 계산합니다. 주 4회 배달이면 한 달 17.4회가 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배달팁 말고 더 나가는 돈이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주문 수수료나 소액 주문 추가금, 포장비, 앱 멤버십 월회비도 있습니다. 멤버십은 배달팁을 깎아 주지만 월회비가 고정으로 나가므로, 월 배달 횟수가 적으면 오히려 손해일 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<style>
+  :root{--blue:#E9711C;--blue-d:#B24E0C;--blue-soft:#FFF2E6;--bg:#FDF4EE}
+  .seg-credit{background:#E9711C}
+  .gauge-fill{background:linear-gradient(90deg,#FFB077,#E9711C)}
+  .sim-row.best{background:#FFF7F0}
+  .sim-row.best .k{color:var(--blue-d)}
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 배달 vs 포장 식비</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">한 달 식비 · 배달앱 지출</span>
+    <h1>배달 vs 포장<br>한 달 식비 계산기</h1>
+    <p>주 몇 번 배달시키고, 한 번에 얼마 쓰는지 넣어 보세요.<br>한 달·1년 식비와 배달을 줄였을 때 아끼는 돈까지.</p>
+  </header>
+
+  <div class="layout">
+    <!-- ============ 입력 ============ -->
+    <div class="col col-left">
+      <section class="card" aria-labelledby="patternTitle">
+        <h2 class="card-title" id="patternTitle">일주일 식사 패턴</h2>
+        <p class="card-desc">일주일에 몇 번 먹는지로 넣으면 계산이 쉬워요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inDeli">배달 <span class="hint">주</span></label>
+            <div class="amount">
+              <input id="inDeli" type="number" inputmode="numeric" min="0" max="40" step="1" value="4" aria-describedby="deliUnit">
+              <span class="unit" id="deliUnit">회</span>
+            </div>
+          </div>
+          <input id="rgDeli" type="range" min="0" max="21" step="1" value="4" aria-label="주간 배달 횟수">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inPack">포장 <span class="hint">주</span></label>
+            <div class="amount">
+              <input id="inPack" type="number" inputmode="numeric" min="0" max="40" step="1" value="2" aria-describedby="packUnit">
+              <span class="unit" id="packUnit">회</span>
+            </div>
+          </div>
+          <input id="rgPack" type="range" min="0" max="21" step="1" value="2" aria-label="주간 포장 횟수">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inHome">직접 요리 <span class="hint">주</span></label>
+            <div class="amount">
+              <input id="inHome" type="number" inputmode="numeric" min="0" max="40" step="1" value="7" aria-describedby="homeUnit">
+              <span class="unit" id="homeUnit">회</span>
+            </div>
+          </div>
+          <input id="rgHome" type="range" min="0" max="21" step="1" value="7" aria-label="주간 직접 요리 횟수">
+        </div>
+        <p class="fold-note">한 달은 365일 기준 <b>4.345주</b>로 계산해요. 회사 점심처럼 어쩔 수 없는 끼니는 빼고, 내가 고를 수 있는 끼니만 넣으면 비교가 정확해져요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="priceTitle">
+        <h2 class="card-title" id="priceTitle">1회 비용</h2>
+        <p class="card-desc">배달앱 결제 내역에서 최근 3번을 평균 내 보세요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inMenu">배달 메뉴 가격 <span class="hint">1인분</span></label>
+            <div class="amount">
+              <input id="inMenu" type="number" inputmode="numeric" min="0" max="200000" step="500" value="13000" aria-describedby="menuUnit">
+              <span class="unit" id="menuUnit">원</span>
+            </div>
+          </div>
+          <input id="rgMenu" type="range" min="3000" max="60000" step="500" value="13000" aria-label="배달 메뉴 가격">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inTip">배달팁 <span class="hint">1회</span></label>
+            <div class="amount">
+              <input id="inTip" type="number" inputmode="numeric" min="0" max="20000" step="100" value="3000" aria-describedby="tipUnit">
+              <span class="unit" id="tipUnit">원</span>
+            </div>
+          </div>
+          <input id="rgTip" type="range" min="0" max="8000" step="100" value="3000" aria-label="배달팁">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inPackPrice">포장 메뉴 가격 <span class="hint">포장 할인 반영</span></label>
+            <div class="amount">
+              <input id="inPackPrice" type="number" inputmode="numeric" min="0" max="200000" step="500" value="11000" aria-describedby="packPriceUnit">
+              <span class="unit" id="packPriceUnit">원</span>
+            </div>
+          </div>
+          <input id="rgPackPrice" type="range" min="3000" max="60000" step="500" value="11000" aria-label="포장 메뉴 가격">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inMat">직접 요리 재료비 <span class="hint">1회</span></label>
+            <div class="amount">
+              <input id="inMat" type="number" inputmode="numeric" min="0" max="100000" step="500" value="4500" aria-describedby="matUnit">
+              <span class="unit" id="matUnit">원</span>
+            </div>
+          </div>
+          <input id="rgMat" type="range" min="1000" max="30000" step="500" value="4500" aria-label="직접 요리 재료비">
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 결과 ============ -->
+    <div class="col col-right">
+      <section class="card" aria-labelledby="resTitle">
+        <h2 class="visually-hidden" id="resTitle">한 달 식비 계산 결과</h2>
+        <div class="badge" id="resBadge"><span class="dot"></span><span id="resBadgeText">배달이 식비의 절반을 넘어요</span></div>
+
+        <div class="result-main">
+          <p class="result-label">한 달 식비</p>
+          <p class="result-value"><b id="resMain" aria-live="polite" aria-atomic="true">510,538</b><span>원</span></p>
+          <p class="result-sub" id="resSub">1년이면 <b>6,126,456원</b> · 1끼 평균 <b>9,219원</b></p>
+        </div>
+
+        <div class="statgrid">
+          <div class="stat"><p class="k">배달앱 지출 비중</p><p class="v" id="stShare">54.5<em>%</em></p></div>
+          <div class="stat"><p class="k">배달팁만 (월)</p><p class="v" id="stTip">52,140<em>원</em></p></div>
+          <div class="stat"><p class="k">배달 1회 비용</p><p class="v" id="stOnce">16,000<em>원</em></p></div>
+          <div class="stat accent"><p class="k">배달팁만 (연)</p><p class="v" id="stTipYear">625,680<em>원</em></p></div>
+        </div>
+
+        <div class="split">
+          <p class="split-title">어디에 얼마씩 쓰나요 (월)</p>
+          <div class="bars" id="catBars"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="simTitle">
+        <h2 class="card-title" id="simTitle">배달을 줄이면 얼마 아끼나요</h2>
+        <p class="card-desc">주 몇 회를 다른 방식으로 바꿀지 정해 보세요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inSwap">바꿀 횟수 <span class="hint">주</span></label>
+            <div class="amount">
+              <input id="inSwap" type="number" inputmode="numeric" min="0" max="40" step="1" value="2" aria-describedby="swapUnit">
+              <span class="unit" id="swapUnit">회</span>
+            </div>
+          </div>
+          <input id="rgSwap" type="range" min="0" max="21" step="1" value="2" aria-label="바꿀 횟수">
+        </div>
+
+        <div class="segmented" id="segTarget" role="group" aria-label="바꿀 방식">
+          <button type="button" data-target="pack" aria-pressed="true">포장으로</button>
+          <button type="button" data-target="home" aria-pressed="false">집밥으로</button>
+        </div>
+
+        <p class="sim-headline" id="simHead"></p>
+        <div class="sim-rows" id="simRows"></div>
+      </section>
+
+      <details class="card bd">
+        <summary><span>계산 내역 자세히 보기</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bd-body">
+          <table class="tbl">
+            <tbody>
+              <tr><th>배달 (주 <span id="bdDeliN">-</span>회)</th><td id="bdDeli">-</td></tr>
+              <tr><th>포장 (주 <span id="bdPackN">-</span>회)</th><td id="bdPack">-</td></tr>
+              <tr><th>직접 요리 (주 <span id="bdHomeN">-</span>회)</th><td id="bdHome">-</td></tr>
+              <tr><th>한 주 합계</th><td id="bdWeek">-</td></tr>
+              <tr><th>한 달 (×4.345주)</th><td id="bdMonth">-</td></tr>
+              <tr class="total"><th>1년 (×12개월)</th><td id="bdYear">-</td></tr>
+            </tbody>
+          </table>
+          <div class="rate-note">
+            <b>이렇게 계산했어요</b><br>
+            배달 1회 = 메뉴 가격 + 배달팁, 포장 1회 = 포장 메뉴 가격, 집밥 1회 = 재료비. 한 달은 365일 기준 4.345주예요. 배달팁은 앱·거리·시간대에 따라 달라지고, 소액 주문 추가금·포장비·멤버십 월회비는 넣지 않았습니다.
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <div class="faq-wrap">
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">배달과 포장, 어디서 차이가 나는지 짧게 정리했어요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 배달과 포장은 실제로 얼마나 차이 나나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">같은 메뉴라면 <b>배달팁 2,000~4,000원</b>과 <b>포장 할인 1,000~3,000원</b> 차이만큼 벌어져요. 1회 3,000~5,000원 차이라면 주 4회 배달하는 사람은 한 달 <b>5만~8만원</b>, 1년이면 <b>60만~100만원</b> 차이가 납니다. 다만 포장은 직접 가져와야 하니, 시간과 교통비도 함께 생각해야 해요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 집밥이 항상 싼가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">1인 가구는 재료를 사면 남아서 버리는 양이 많아 <b>1회 재료비가 생각보다 높아요</b>. 1회 재료비가 4,000~5,000원을 넘고 배달 메뉴가 1만원 초반이라면 차이가 크지 않습니다. 반대로 여러 끼를 한 번에 만들어 나눠 먹으면 1회 비용이 2,000~3,000원까지 떨어져요. 이 계산기에 내 재료비를 넣어 보면 바로 비교됩니다.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 배달팁만 1년에 얼마나 나가나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">주 4회, 1회 3,000원이면 한 달 <b>5만 2천원</b>, 1년 <b>62만원</b> 정도예요. 여기에 소액 주문 추가금이나 포장비가 붙으면 더 늘어납니다. 이 돈이 아깝다면 <b>포장 가능한 가게를 즐겨찾기</b> 해 두고, 배달은 정말 나가기 싫은 날로 몰아 쓰는 게 효과가 커요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 배달 멤버십은 가입하는 게 이득인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">월회비(3,000~5,000원)를 배달팁 절감으로 뽑으려면 보통 <b>월 5~8회 이상</b> 배달해야 해요. 이 계산기에서 주 배달 횟수 × 4.345를 해 보세요. 그보다 적으면 멤버십 없이 포장·집밥을 섞는 편이 낫습니다.</p>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <strong>꼭 확인해 주세요</strong>
+      이 계산기는 입력하신 횟수와 금액만으로 계산한 <b>참고용 추정치</b>입니다. 실제 배달팁은 앱·거리·날씨·시간대·주문 금액에 따라 달라지고, 소액 주문 추가금, 포장비, 앱 멤버십 월회비, 쿠폰·할인은 반영하지 않았습니다. 장보기·외식·카페 지출은 포함되지 않으니, 한 달 전체 식비와는 차이가 있을 수 있어요.
+    </div>
+    <p class="foot">한 달 = 365일 기준 4.345주 · 쿠폰·멤버십·추가금 미반영<br>배달팁과 포장 할인은 앱과 가게마다 다릅니다.</p>
+  </div>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">오늘의 추천 상품</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../car/">자동차세·유류비</a></li>
+      <li><a href="../salary/">연봉 실수령액</a></li>
+      <li><a href="../dday/">만 나이·D-day</a></li>
+      <li><a href="../electric/">겨울 전기요금</a></li>
+      <li><a href="../tax/">연말정산 카드</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="../about.html">미니툴 소개</a> · <a href="../contact.html">문의·제보</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== CORE START ==================== */
+  var WEEKS = 365 / 7 / 12;   // 4.3452…
+
+  function compute(s) {
+    var deliN = Math.max(0, s.deli || 0);
+    var packN = Math.max(0, s.pack || 0);
+    var homeN = Math.max(0, s.home || 0);
+    var deliOnce = Math.max(0, s.menu || 0) + Math.max(0, s.tip || 0);
+    var packOnce = Math.max(0, s.packPrice || 0);
+    var homeOnce = Math.max(0, s.mat || 0);
+
+    var week = deliN * deliOnce + packN * packOnce + homeN * homeOnce;
+    var month = week * WEEKS;
+    var year = month * 12;
+
+    var deliMonth = deliN * deliOnce * WEEKS;
+    var packMonth = packN * packOnce * WEEKS;
+    var homeMonth = homeN * homeOnce * WEEKS;
+
+    var meals = (deliN + packN + homeN) * WEEKS;
+    var perMeal = meals > 0 ? month / meals : 0;
+
+    return {
+      deliN: deliN, packN: packN, homeN: homeN,
+      deliOnce: deliOnce, packOnce: packOnce, homeOnce: homeOnce,
+      week: week, month: month, year: year,
+      deliMonth: deliMonth, packMonth: packMonth, homeMonth: homeMonth,
+      deliShare: month > 0 ? deliMonth / month : 0,
+      tipMonth: deliN * Math.max(0, s.tip || 0) * WEEKS,
+      tipYear: deliN * Math.max(0, s.tip || 0) * WEEKS * 12,
+      meals: meals, perMeal: perMeal
+    };
+  }
+
+  // 배달 n회를 target(포장/집밥)으로 바꿨을 때의 월·연 절약액
+  function simulate(s, r, swapN, target) {
+    var n = Math.min(Math.max(0, swapN), r.deliN);
+    var delta = target === 'pack' ? (r.deliOnce - r.packOnce) : (r.deliOnce - r.homeOnce);
+    var month = n * delta * WEEKS;
+    var afterMonth = Math.max(0, r.month - month);
+    return {
+      n: n, target: target, delta: delta,
+      month: month, year: month * 12,
+      afterMonth: afterMonth,
+      afterDeliN: Math.max(0, r.deliN - n),
+      newShare: afterMonth > 0 ? (Math.max(0, r.deliMonth - n * r.deliOnce * WEEKS)) / afterMonth : 0
+    };
+  }
+  /* ==================== CORE END ==================== */
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function man1(n) { return (Math.round(n / 1000) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+  function $(id) { return document.getElementById(id); }
+  function setRangeFill(el) {
+    var min = parseFloat(el.min) || 0, max = parseFloat(el.max) || 100;
+    var v = Math.min(Math.max(parseFloat(el.value) || 0, min), max);
+    var p = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--p', p.toFixed(2) + '%');
+  }
+
+  var state = { deli: 4, pack: 2, home: 7, menu: 13000, tip: 3000, packPrice: 11000, mat: 4500, swap: 2, target: 'pack' };
+
+  function bind(key, inputId, rangeId) {
+    var inp = $(inputId), rg = $(rangeId);
+    inp.addEventListener('input', function () {
+      var v = parseFloat(inp.value);
+      state[key] = isFinite(v) && v >= 0 ? v : 0;
+      rg.value = Math.min(Math.max(state[key], parseFloat(rg.min)), parseFloat(rg.max));
+      setRangeFill(rg);
+      render();
+    });
+    inp.addEventListener('blur', function () {
+      var v = parseFloat(inp.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      inp.value = String(Math.round(v));
+      state[key] = Math.round(v);
+      rg.value = Math.min(Math.max(state[key], parseFloat(rg.min)), parseFloat(rg.max));
+      setRangeFill(rg);
+      render();
+    });
+    rg.addEventListener('input', function () {
+      state[key] = parseFloat(rg.value) || 0;
+      inp.value = String(state[key]);
+      setRangeFill(rg);
+      render();
+    });
+    setRangeFill(rg);
+  }
+  bind('deli', 'inDeli', 'rgDeli');
+  bind('pack', 'inPack', 'rgPack');
+  bind('home', 'inHome', 'rgHome');
+  bind('menu', 'inMenu', 'rgMenu');
+  bind('tip', 'inTip', 'rgTip');
+  bind('packPrice', 'inPackPrice', 'rgPackPrice');
+  bind('mat', 'inMat', 'rgMat');
+  bind('swap', 'inSwap', 'rgSwap');
+
+  $('segTarget').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-target]');
+    if (!b) return;
+    state.target = b.getAttribute('data-target');
+    Array.prototype.forEach.call($('segTarget').querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+  });
+
+  function render() {
+    var r = compute(state);
+    var sim = simulate(state, r, state.swap, state.target);
+
+    /* 배지 */
+    var badge = $('resBadge');
+    var share = r.deliShare;
+    if (r.month <= 0) {
+      badge.className = 'badge below';
+      $('resBadgeText').textContent = '횟수와 금액을 넣어 주세요';
+    } else if (share >= 0.5) {
+      badge.className = 'badge below';
+      $('resBadgeText').textContent = '배달이 식비의 절반을 넘어요';
+    } else if (share >= 0.3) {
+      badge.className = 'badge gold';
+      $('resBadgeText').textContent = '배달 비중 ' + Math.round(share * 100) + '% — 조금만 줄여도 커요';
+    } else {
+      badge.className = 'badge capped';
+      $('resBadgeText').textContent = '배달 비중 ' + Math.round(share * 100) + '% — 잘 하고 있어요';
+    }
+
+    /* 큰 숫자 */
+    $('resMain').textContent = won(r.month);
+    $('resSub').innerHTML = '1년이면 <b>' + won(r.year) + '원</b> · 1끼 평균 <b>' + won(r.perMeal) + '원</b>';
+
+    $('stShare').innerHTML = Math.round(share * 100) + '<em>%</em>';
+    $('stTip').innerHTML = won(r.tipMonth) + '<em>원</em>';
+    $('stOnce').innerHTML = won(r.deliOnce) + '<em>원</em>';
+    $('stTipYear').innerHTML = won(r.tipYear) + '<em>원</em>';
+
+    /* 카테고리 막대 */
+    var maxM = Math.max(r.deliMonth, r.packMonth, r.homeMonth, 1);
+    var rows = [
+      { name: '배달', n: r.deliN, once: r.deliOnce, m: r.deliMonth, cls: '' },
+      { name: '포장', n: r.packN, once: r.packOnce, m: r.packMonth, cls: 'b2' },
+      { name: '집밥', n: r.homeN, once: r.homeOnce, m: r.homeMonth, cls: 'b3' }
+    ];
+    $('catBars').innerHTML = rows.map(function (x) {
+      var w = (x.m / maxM) * 100;
+      var sh = r.month > 0 ? Math.round((x.m / r.month) * 100) : 0;
+      return '<div class="bar-row">' +
+        '<div class="bar-head"><span class="k">' + x.name + ' <em>주 ' + x.n + '회 · 1회 ' + won(x.once) + '원</em></span>' +
+        '<span class="v">' + won(x.m) + '원 <em style="font-style:normal;font-size:11px;color:var(--tert);font-weight:600">' + sh + '%</em></span></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + x.cls + '" style="width:' + Math.max(2, w).toFixed(1) + '%"></div></div>' +
+        '</div>';
+    }).join('');
+
+    /* 시뮬레이션 */
+    var targetName = sim.target === 'pack' ? '포장' : '집밥';
+    if (sim.n === 0 || sim.delta <= 0) {
+      $('simHead').innerHTML = sim.delta <= 0
+        ? '배달보다 ' + targetName + '이 더 비싸게 입력돼 있어요. 금액을 다시 확인해 보세요.'
+        : '바꿀 횟수를 정하면 <b>한 달·1년 절약액</b>을 계산해 드려요.';
+    } else {
+      $('simHead').innerHTML = '배달 <b>' + sim.n + '회</b>를 ' + targetName + '으로 바꾸면 한 달 <b>' + won(sim.month) + '원</b>, 1년 <b>' + won(sim.year) + '원</b> 아껴요.';
+    }
+
+    $('simRows').innerHTML =
+      '<div class="sim-row"><span class="k">1회 차이</span><span class="v">' + (sim.delta >= 0 ? '−' : '+') + won(Math.abs(sim.delta)) + '원<em>배달 ' + won(r.deliOnce) + ' → ' + targetName + ' ' + won(sim.target === 'pack' ? r.packOnce : r.homeOnce) + '</em></span></div>' +
+      '<div class="sim-row best"><span class="k">바꾼 뒤 한 달 식비</span><span class="v">' + won(sim.afterMonth) + '원<em>지금보다 ' + won(Math.max(0, sim.month)) + '원 적음</em></span></div>' +
+      '<div class="sim-row"><span class="k">바꾼 뒤 배달 비중</span><span class="v">' + Math.round(sim.newShare * 100) + '%<em>지금 ' + Math.round(share * 100) + '%</em></span></div>' +
+      '<div class="sim-row"><span class="k">1년 모으면</span><span class="v">' + won(Math.max(0, sim.year)) + '원<em>월 ' + won(Math.max(0, sim.month)) + '원씩</em></span></div>';
+
+    /* 계산 내역 */
+    $('bdDeliN').textContent = r.deliN;
+    $('bdPackN').textContent = r.packN;
+    $('bdHomeN').textContent = r.homeN;
+    $('bdDeli').textContent = won(r.deliN * r.deliOnce) + '원';
+    $('bdPack').textContent = won(r.packN * r.packOnce) + '원';
+    $('bdHome').textContent = won(r.homeN * r.homeOnce) + '원';
+    $('bdWeek').textContent = won(r.week) + '원';
+    $('bdMonth').textContent = won(r.month) + '원';
+    $('bdYear').textContent = won(r.year) + '원';
+  }
+
+  render();
+
+  window.__foodCalc = { compute: compute, simulate: simulate, state: state, WEEKS: WEEKS };
+})();
+</script>
+
+</body>
+</html>

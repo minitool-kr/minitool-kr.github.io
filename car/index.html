@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF4FF">
+<title>자동차세 연납 할인 &amp; 유류비 계산기 · 1월에 내면 얼마 아낄까 | 미니툴</title>
+<meta name="description" content="배기량과 차령으로 1년 자동차세(지방교육세 포함)를 계산하고, 1월·3월·6월·9월 연납 신청 시 할인액과 실제 납부액을 비교합니다. 월 주행거리·연비·유종으로 월간·연간 유류비와 1km당 기름값까지 한 번에 확인하세요.">
+<meta name="keywords" content="자동차세 계산기, 자동차세 연납, 연납 할인, 차령 경감, 자동차세 1월, 유류비 계산기, 기름값 계산, 전기차 유류비, 배기량 세금">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="자동차세 연납 할인 &amp; 유류비 계산기 | 1월에 내면 얼마 아낄까">
+<meta property="og:description" content="배기량·차령으로 자동차세를 계산하고 1월·3월·6월·9월 연납 할인액을 비교합니다. 주행거리·연비로 월 유류비까지.">
+<link rel="canonical" href="https://minitool.kr/car/">
+<meta property="og:url" content="https://minitool.kr/car/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 자동차세 연납 할인 &amp; 유류비 계산기">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 자동차세 연납 할인 &amp; 유류비 계산기">
+<meta name="twitter:title" content="자동차세 연납 할인 &amp; 유류비 계산기">
+<meta name="twitter:description" content="1월 연납으로 얼마 아끼는지, 한 달 기름값이 얼마인지 바로 계산하는 무료 계산기.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "자동차세 연납은 1월에 하면 정확히 몇 % 할인인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공제 이자율은 연 5%이고, 남은 기간에 대해서만 적용합니다. 1월에 내면 2월 1일부터 12월 31일까지 334일분이라 실제 할인은 연세액의 약 4.58%입니다. 3월은 약 3.77%, 6월은 하반기분의 5%(연세액 기준 약 2.5%), 9월은 하반기분의 약 2.5%(연세액 기준 약 1.25%)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차령이 오래되면 자동차세가 얼마나 줄어드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "차령 3년차부터 해마다 5%씩, 12년차 이상은 최대 50%까지 줄어듭니다(지방세법 제127조). 차령은 최초 등록한 해를 1년차로 셉니다. 지방교육세는 경감된 자동차세의 30%로 함께 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 자동차세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전기·수소차는 배기량이 없어 승용차 기준 연 10만원 정액에 지방교육세 30%(3만원)가 붙어 13만원입니다. 차령 경감은 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연납하면 지방교육세도 같이 할인되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 연납 공제로 자동차세 본세가 줄면, 그 줄어든 본세의 30%로 지방교육세가 다시 계산됩니다. 그래서 실제 절약액은 본세 할인액의 1.3배 안팎이 됩니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<style>
+  :root{--blue:#3182F6;--blue-d:#1B64DA;--blue-soft:#E8F3FF;--bg:#EEF2F7}
+  .mt-ad-slot{min-height:0}
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 자동차세·유류비</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">2026년 기준 · 비영업용 승용차</span>
+    <h1>자동차세 연납 할인<br>&amp; 유류비 계산기</h1>
+    <p>배기량·차령으로 1년 자동차세를, 주행거리·연비로 기름값을.<br>1월에 내면 얼마 아끼는지까지 한 번에.</p>
+  </header>
+
+  <div class="layout">
+    <!-- ============ 입력 ============ -->
+    <div class="col col-left">
+      <section class="card" aria-labelledby="carTitle">
+        <h2 class="card-title" id="carTitle">내 차 정보</h2>
+        <p class="card-desc">자동차등록증의 배기량과 최초 등록 연도를 보면 정확해요.</p>
+
+        <div class="segmented tight" id="segPreset" role="group" aria-label="차종 프리셋">
+          <button type="button" data-preset="998" aria-pressed="false">경차</button>
+          <button type="button" data-preset="1598" aria-pressed="false">준중형</button>
+          <button type="button" data-preset="1999" aria-pressed="true">중형</button>
+          <button type="button" data-preset="3470" aria-pressed="false">대형</button>
+          <button type="button" data-preset="ev" aria-pressed="false">전기차</button>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inCc">배기량 <span class="hint" id="ccHint">1,600cc 초과 200원/cc</span></label>
+            <div class="amount">
+              <input id="inCc" type="number" inputmode="numeric" min="0" max="8000" step="1" value="1999" aria-describedby="ccUnit">
+              <span class="unit" id="ccUnit">cc</span>
+            </div>
+          </div>
+          <input id="rgCc" type="range" min="600" max="5000" step="1" value="1999" aria-label="배기량 조절">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inAge">차령 <span class="hint" id="ageHint">3년차부터 5%씩</span></label>
+            <div class="amount">
+              <input id="inAge" type="number" inputmode="numeric" min="1" max="30" step="1" value="3" aria-describedby="ageUnit">
+              <span class="unit" id="ageUnit">년차</span>
+            </div>
+          </div>
+          <input id="rgAge" type="range" min="1" max="20" step="1" value="3" aria-label="차령 조절">
+        </div>
+
+        <div class="field" style="border-bottom:0">
+          <div class="field-head">
+            <label>연납 신청 시기</label>
+          </div>
+          <div class="segmented tight" id="segPrepay" role="group" aria-label="연납 신청 시기">
+            <button type="button" data-month="1" aria-pressed="true">1월</button>
+            <button type="button" data-month="3" aria-pressed="false">3월</button>
+            <button type="button" data-month="6" aria-pressed="false">6월</button>
+            <button type="button" data-month="9" aria-pressed="false">9월</button>
+            <button type="button" data-month="0" aria-pressed="false">정기</button>
+          </div>
+          <p class="fold-note">1월 16일~31일에 위택스에서 신청하고 그달 안에 내면 됩니다. 한 번 신청하면 다음 해부터 고지서가 자동으로 나와요.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fuelTitle">
+        <h2 class="card-title" id="fuelTitle">주행·유류 정보</h2>
+        <p class="card-desc">유가는 오늘 전국 평균(오피넷)을 기본값으로 넣었어요. 우리 동네 값으로 고쳐 보세요.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inKm">월 주행거리 <span class="hint">하루 약 <span id="perDay">40</span>km</span></label>
+            <div class="amount">
+              <input id="inKm" type="number" inputmode="numeric" min="0" max="20000" step="50" value="1200" aria-describedby="kmUnit">
+              <span class="unit" id="kmUnit">km</span>
+            </div>
+          </div>
+          <input id="rgKm" type="range" min="100" max="6000" step="50" value="1200" aria-label="월 주행거리 조절">
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label>유종</label></div>
+          <div class="segmented tight" id="segFuel" role="group" aria-label="유종">
+            <button type="button" data-fuel="gasoline" aria-pressed="true">휘발유</button>
+            <button type="button" data-fuel="diesel" aria-pressed="false">경유</button>
+            <button type="button" data-fuel="lpg" aria-pressed="false">LPG</button>
+            <button type="button" data-fuel="ev" aria-pressed="false">전기</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inEff"><span id="effLabel">연비</span> <span class="hint" id="effHint">복합연비 기준</span></label>
+            <div class="amount">
+              <input id="inEff" type="number" inputmode="decimal" min="0" max="60" step="0.1" value="12" aria-describedby="effUnit">
+              <span class="unit" id="effUnit">km/L</span>
+            </div>
+          </div>
+          <input id="rgEff" type="range" min="3" max="30" step="0.1" value="12" aria-label="연비 조절">
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inPrice"><span id="priceLabel">기름값</span> <span class="hint" id="priceHint">2026-11-30 전국 평균</span></label>
+            <div class="amount">
+              <input id="inPrice" type="number" inputmode="numeric" min="0" max="5000" step="1" value="1854" aria-describedby="priceUnit">
+              <span class="unit" id="priceUnit">원/L</span>
+            </div>
+          </div>
+          <input id="rgPrice" type="range" min="600" max="2600" step="1" value="1854" aria-label="유가 조절">
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 결과 ============ -->
+    <div class="col col-right">
+      <section class="card" aria-labelledby="taxResultTitle">
+        <h2 class="visually-hidden" id="taxResultTitle">자동차세 계산 결과</h2>
+        <div class="badge" id="taxBadge"><span class="dot"></span><span id="taxBadgeText">1월 연납이 가장 유리해요</span></div>
+
+        <div class="result-main">
+          <p class="result-label" id="taxMainLabel">1월 연납 시 납부액</p>
+          <p class="result-value"><b id="taxMain" aria-live="polite" aria-atomic="true">471,000</b><span>원</span></p>
+          <p class="result-sub" id="taxSub">정기 납부 493,750원보다 <b>22,780원</b> 적어요</p>
+        </div>
+
+        <div class="statgrid">
+          <div class="stat"><p class="k">자동차세 본세 (경감 후)</p><p class="v" id="stBase">379,810<em>원</em></p></div>
+          <div class="stat"><p class="k">지방교육세 30%</p><p class="v" id="stEdu">113,943<em>원</em></p></div>
+          <div class="stat"><p class="k">차령 경감</p><p class="v" id="stAge">5<em>% · 19,990원</em></p></div>
+          <div class="stat accent"><p class="k">정기 납부 합계</p><p class="v" id="stYear">493,753<em>원</em></p></div>
+        </div>
+
+        <div class="split">
+          <p class="split-title">언제 낼 때 가장 싼가요</p>
+          <div class="bars" id="prepayBars"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fuelResultTitle">
+        <h2 class="card-title" id="fuelResultTitle">유류비</h2>
+        <p class="card-desc">입력한 주행거리·연비·유가 기준이에요.</p>
+        <div class="result-main">
+          <p class="result-label">한 달 기름값</p>
+          <p class="result-value"><b id="fuelMonth" aria-live="polite" aria-atomic="true">185,400</b><span>원</span></p>
+          <p class="result-sub" id="fuelSub">1년이면 <b>2,224,800원</b> · 1km당 <b>154.5원</b></p>
+        </div>
+        <div class="statgrid">
+          <div class="stat"><p class="k">월 주유량</p><p class="v" id="stLiter">100<em>L</em></p></div>
+          <div class="stat"><p class="k">하루 기름값</p><p class="v" id="stDay">6,180<em>원</em></p></div>
+          <div class="stat"><p class="k">자동차세 + 유류비 (연)</p><p class="v" id="stAll">2,718,553<em>원</em></p></div>
+          <div class="stat"><p class="k">월 환산 유지비</p><p class="v" id="stAllMonth">226,546<em>원</em></p></div>
+        </div>
+
+        <div class="split">
+          <p class="split-title">같은 거리를 유종만 바꾸면 (월)</p>
+          <div class="bars" id="fuelBars"></div>
+          <p class="rate-note" style="margin-top:12px">비교는 유종별 <b>평균 연비</b>(휘발유 12km/L · 경유 15km/L · LPG 9km/L · 전기 5.5km/kWh)와 오늘 전국 평균가로 계산한 어림값이에요. 차급과 운전 습관에 따라 차이가 큽니다.</p>
+        </div>
+      </section>
+
+      <details class="card bd">
+        <summary><span>계산 내역 자세히 보기</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bd-body">
+          <table class="tbl">
+            <tbody>
+              <tr><th>배기량 × cc당 세액</th><td id="bdRaw">-</td></tr>
+              <tr><th>차령 경감</th><td id="bdAge">-</td></tr>
+              <tr><th>연간 자동차세(본세)</th><td id="bdBase">-</td></tr>
+              <tr><th>지방교육세(본세의 30%)</th><td id="bdEdu">-</td></tr>
+              <tr><th>1월 연납 공제 (334/365 × 5%)</th><td id="bdP1">-</td></tr>
+              <tr><th>3월 연납 공제 (275/365 × 5%)</th><td id="bdP3">-</td></tr>
+              <tr><th>6월 연납 공제 (2기분 5%)</th><td id="bdP6">-</td></tr>
+              <tr><th>9월 연납 공제 (2기분 92/184 × 5%)</th><td id="bdP9">-</td></tr>
+              <tr><th>월 주유량</th><td id="bdLiter">-</td></tr>
+              <tr class="total"><th>월 유류비</th><td id="bdFuel">-</td></tr>
+            </tbody>
+          </table>
+          <div class="rate-note">
+            <b>2026년 기준</b><br>
+            지방세법 제127조 세율(비영업용 승용 cc당 1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원), 같은 조 차령 경감(3년차부터 5%씩 최대 50%), 제151조 지방교육세 30%, 제128조·시행령 제125조 연납 공제(연 5%)를 적용했어요. 지자체 조례로 세율을 올린 경우 고지서와 차이가 날 수 있습니다.
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <div class="faq-wrap">
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">연납과 차령 경감, 헷갈리는 부분만 짧게 정리했어요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 1월 연납이 정확히 몇 % 할인인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">공제 이자율은 <b>연 5%</b>이고 남은 기간에만 적용해요. 1월에 내면 2월 1일~12월 31일 <b>334일분</b>이라 실제 할인은 연세액의 약 <b>4.58%</b>예요. 3월은 약 3.77%, 6월은 하반기분의 5%(연세액 기준 약 2.5%), 9월은 하반기분의 약 2.5%(연세액 기준 약 1.25%)로 갈수록 줄어요. 금액이 클수록 1월에 내는 게 유리하지만, 그만큼 목돈이 먼저 나간다는 점도 함께 보세요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 차령 경감은 어떻게 세나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">최초 등록한 해가 <b>1년차</b>이고, <b>3년차부터 매년 5%p</b>씩 올라 <b>12년차에 50%</b>에서 멈춰요. 1~6월 등록 차는 그해가 1년차, 7~12월 등록 차는 다음 해 상반기(1기분)까지 1년차로 봅니다. 지방교육세는 경감된 본세의 30%라서 함께 줄어요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 전기차는 세금이 왜 싼가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">전기·수소차는 배기량이 없어 승용차 기준 <b>연 10만원 정액</b>이고, 여기에 지방교육세 30%가 붙어 <b>13만원</b>이에요. 2,000cc 휘발유차(연 52만원 안팎)와 비교하면 세금만 연 39만원 정도 차이가 나고, 기름값 대신 충전비가 들어갑니다. 다만 충전 요금은 완속(가정)·급속·구독형에 따라 2~4배 차이가 나니, 이 계산기의 전기 단가를 실제 쓰는 값으로 바꿔 보세요.</p>
+      </details>
+      <details class="q">
+        <summary><span><span class="qm">Q.</span> 6월·9월 연납은 왜 할인이 작나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">6월과 9월 연납은 이미 지난 상반기분을 뺀 <b>하반기(2기분) 세액에만</b> 공제가 붙어요. 6월은 7~12월분 전액에 5%, 9월은 10~12월분(92/184일)에만 5%가 적용돼서 연세액 기준으로는 각각 2.5%·1.25% 수준이에요. 6월에 1기분을 이미 냈다면 그 금액은 돌려받지 못합니다.</p>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <strong>꼭 확인해 주세요</strong>
+      이 계산기는 비영업용 승용차(개인) 기준의 추정치입니다. 영업용·승합·화물차, 경차·장애인·국가유공자·다자녀 감면, 연도 중 등록·이전·말소에 따른 일할 계산, 지자체 조례에 따른 세율 조정과 단수 처리(10원 미만 버림)는 반영하지 않았습니다. 유류비는 입력한 연비·유가 기준이고 실제 주행 환경(시내·고속·에어컨)에 따라 달라집니다. 정확한 고지액은 위택스(etax.go.kr)나 관할 시·군·구청 고지서로 확인하세요.
+    </div>
+    <p class="foot">2026년 기준 · 지방세법 제127조·제128조·제151조, 시행령 제122조·제125조<br>세율과 공제율은 해마다 바뀔 수 있습니다.</p>
+  </div>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">오늘의 추천 상품</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../salary/">연봉 실수령액</a></li>
+      <li><a href="../food/">배달 vs 포장 식비</a></li>
+      <li><a href="../dday/">만 나이·D-day</a></li>
+      <li><a href="../tax/">연말정산 카드</a></li>
+      <li><a href="../electric/">겨울 전기요금</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="../about.html">미니툴 소개</a> · <a href="../contact.html">문의·제보</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== CORE START ==================== */
+  var RATE = [80, 140, 200];           // 비영업용 승용 cc당 세액
+  var EDU = 0.30;                      // 지방교육세
+  var EV_BASE = 100000;                // 전기·수소 승용 정액
+  var PREPAY_DAYS = { 1: 334, 3: 275 }; // 연납 공제 대상 일수 (2026년, 평년)
+  var PREPAY_TAIL_DAYS = 92;            // 9월 연납: 10.1~12.31
+  var PREPAY_HALF_DAYS = 184;           // 하반기 일수
+
+  function ccRate(cc) {
+    if (cc <= 1000) return RATE[0];
+    if (cc <= 1600) return RATE[1];
+    return RATE[2];
+  }
+  // 차령(년차) → 경감률. 3년차 5% ~ 12년차 50%
+  function ageRate(age) {
+    var a = Math.round(age || 0);
+    if (a <= 2) return 0;
+    return Math.min(0.5, (a - 2) * 0.05);
+  }
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  function carTax(s) {
+    var cc = Math.max(0, Math.round(s.cc || 0));
+    var age = Math.max(1, Math.round(s.age || 1));
+    var ev = !!s.ev;
+    var raw = ev ? EV_BASE : cc * ccRate(cc);
+    var rate = ev ? 0 : ageRate(age);
+    var cut = raw * rate;
+    var base = floor10(raw - cut);       // 연간 본세(경감 후)
+    var edu = floor10(base * EDU);
+    return {
+      cc: cc, age: age, ev: ev, rate: rate, cut: cut,
+      rawBase: raw, base: base, edu: edu, total: base + edu,
+      ccRate: ev ? 0 : ccRate(cc)
+    };
+  }
+
+  // month: 1,3,6,9,0(정기)
+  function prepay(tax, month, leap) {
+    var base = tax.base;
+    var d334 = leap ? 335 : 334;
+    var disc = 0;
+    if (month === 1) disc = base * (d334 / 365) * 0.05;
+    else if (month === 3) disc = base * (PREPAY_DAYS[3] / 365) * 0.05;
+    else if (month === 6) disc = (base / 2) * 0.05;
+    else if (month === 9) disc = (base / 2) * (PREPAY_TAIL_DAYS / PREPAY_HALF_DAYS) * 0.05;
+    var paidBase = floor10(base - disc);
+    var paidEdu = floor10(paidBase * EDU);
+    var total = paidBase + paidEdu;
+    return {
+      month: month, disc: base - paidBase, paidBase: paidBase, paidEdu: paidEdu,
+      total: total, save: tax.total - total,
+      rate: tax.total > 0 ? (tax.total - total) / tax.total : 0
+    };
+  }
+
+  var FUEL_STD = {
+    gasoline: { eff: 12, price: 1854, unit: 'km/L', vol: 'L' },
+    diesel:   { eff: 15, price: 1841, unit: 'km/L', vol: 'L' },
+    lpg:      { eff: 9,  price: 1178, unit: 'km/L', vol: 'L' },
+    ev:       { eff: 5.5, price: 300, unit: 'km/kWh', vol: 'kWh' }
+  };
+
+  function fuelCost(km, eff, price) {
+    var e = eff > 0 ? eff : 0;
+    var vol = e > 0 ? km / e : 0;
+    var month = vol * price;
+    return { vol: vol, month: month, year: month * 12, perKm: km > 0 ? month / km : 0, day: month / 30 };
+  }
+  /* ==================== CORE END ==================== */
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won1(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+  function $(id) { return document.getElementById(id); }
+  function setRangeFill(el) {
+    var min = parseFloat(el.min) || 0, max = parseFloat(el.max) || 100;
+    var v = Math.min(Math.max(parseFloat(el.value) || 0, min), max);
+    var p = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--p', p.toFixed(2) + '%');
+  }
+
+  var state = { cc: 1999, age: 3, ev: false, month: 1, km: 1200, fuel: 'gasoline', eff: 12, price: 1854 };
+
+  var PRESET_CC = { '998': 998, '1598': 1598, '1999': 1999, '3470': 3470 };
+
+  function bindField(key, inputId, rangeId, onChange) {
+    var inp = $(inputId), rg = $(rangeId);
+    inp.addEventListener('input', function () {
+      var v = parseFloat(inp.value);
+      state[key] = isFinite(v) && v > 0 ? v : 0;
+      rg.value = Math.min(Math.max(state[key], parseFloat(rg.min)), parseFloat(rg.max));
+      setRangeFill(rg);
+      if (onChange) onChange(null);
+      render();
+    });
+    inp.addEventListener('blur', function () {
+      var v = parseFloat(inp.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      inp.value = String(Math.round(v * 10) / 10);
+      state[key] = Math.round(v * 10) / 10;
+      rg.value = Math.min(Math.max(state[key], parseFloat(rg.min)), parseFloat(rg.max));
+      setRangeFill(rg);
+      render();
+    });
+    rg.addEventListener('input', function () {
+      state[key] = parseFloat(rg.value) || 0;
+      inp.value = String(state[key]);
+      setRangeFill(rg);
+      if (onChange) onChange(null);
+      render();
+    });
+    setRangeFill(rg);
+  }
+
+  function paintSeg(box, attr, value) {
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-' + attr) === String(value)));
+    });
+  }
+
+  // 배기량: 직접 입력하면 프리셋 표시를 지운다
+  bindField('cc', 'inCc', 'rgCc', function () {
+    state.ev = false;
+    paintSeg($('segPreset'), 'preset', String(state.cc));
+  });
+  bindField('age', 'inAge', 'rgAge');
+  bindField('km', 'inKm', 'rgKm');
+  bindField('eff', 'inEff', 'rgEff');
+  bindField('price', 'inPrice', 'rgPrice');
+
+  $('segPreset').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-preset]');
+    if (!btn) return;
+    var v = btn.getAttribute('data-preset');
+    if (v === 'ev') {
+      state.ev = true;
+      state.fuel = 'ev';
+      $('inCc').value = '0';
+      $('rgCc').value = '600';
+    } else {
+      state.ev = false;
+      state.cc = PRESET_CC[v];
+      $('inCc').value = String(state.cc);
+      $('rgCc').value = String(state.cc);
+      if (state.fuel === 'ev') state.fuel = 'gasoline';
+    }
+    paintSeg($('segFuel'), 'fuel', state.fuel);
+    bindFuelDefaults();
+    paintSeg($('segPreset'), 'preset', v);
+    setRangeFill($('rgCc'));
+    render();
+  });
+
+  $('segPrepay').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-month]');
+    if (!btn) return;
+    state.month = parseInt(btn.getAttribute('data-month'), 10);
+    paintSeg($('segPrepay'), 'month', state.month);
+    render();
+  });
+
+  // 유종을 바꾸면 기본 연비·단가를 채운다
+  function bindFuelDefaults() {
+    var f = FUEL_STD[state.fuel];
+    state.eff = f.eff;
+    state.price = f.price;
+    $('inEff').value = String(f.eff);
+    $('rgEff').value = String(f.eff);
+    $('inPrice').value = String(f.price);
+    $('rgPrice').value = String(f.price);
+    $('effUnit').textContent = f.unit;
+    $('priceUnit').textContent = state.fuel === 'ev' ? '원/kWh' : '원/L';
+    $('effLabel').textContent = state.fuel === 'ev' ? '전비' : '연비';
+    setRangeFill($('rgEff'));
+    setRangeFill($('rgPrice'));
+  }
+
+  $('segFuel').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-fuel]');
+    if (!btn) return;
+    state.fuel = btn.getAttribute('data-fuel');
+    paintSeg($('segFuel'), 'fuel', state.fuel);
+    bindFuelDefaults();
+    // 전기 유종을 고르면 자동차세도 전기차로 본다
+    if (state.fuel === 'ev') {
+      state.ev = true;
+      $('inCc').value = '0';
+      paintSeg($('segPreset'), 'preset', 'ev');
+    }
+    render();
+  });
+
+  function render() {
+    var tax = carTax(state);
+    var chosen = prepay(tax, state.month, false);
+    var regular = prepay(tax, 0, false);
+
+    /* 배지 */
+    var badge = $('taxBadge');
+    var badgeText = $('taxBadgeText');
+    if (state.month === 0) {
+      badge.className = 'badge below';
+      badgeText.textContent = '정기 납부(6월·12월)로 계산했어요';
+    } else {
+      badge.className = 'badge ' + (state.month === 1 ? 'capped' : 'gold');
+      badgeText.textContent = state.month + '월 연납으로 ' + won(chosen.save) + '원 아껴요';
+    }
+
+    /* 본문 숫자 */
+    var isRegular = state.month === 0;
+    $('taxMainLabel').textContent = isRegular ? '정기 납부 합계 (6월 + 12월)' : state.month + '월 연납 시 납부액';
+    $('taxMain').textContent = won(chosen.total);
+    if (isRegular) {
+      $('taxSub').innerHTML = '1월에 연납하면 <b>' + won(prepay(tax, 1, false).save) + '원</b> 아낄 수 있어요';
+    } else {
+      $('taxSub').innerHTML = '정기 납부 ' + won(regular.total) + '원보다 <b>' + won(chosen.save) + '원</b> 적어요 · ' + (chosen.rate * 100).toFixed(2) + '% 절약';
+    }
+
+    $('stBase').innerHTML = won(tax.base) + '<em>원</em>';
+    $('stEdu').innerHTML = won(tax.edu) + '<em>원</em>';
+    $('stAge').innerHTML = tax.ev
+      ? '없음<em> · 정액</em>'
+      : Math.round(tax.rate * 100) + '<em>% · ' + won(tax.cut) + '원</em>';
+    $('stYear').innerHTML = won(tax.total) + '<em>원</em>';
+
+    /* cc 단가 안내 */
+    $('ccHint').textContent = state.ev ? '전기차 정액 10만원' : 'cc당 ' + tax.ccRate + '원';
+    $('ageHint').textContent = state.ev ? '전기차는 경감 없음' : '3년차부터 5%씩 최대 50%';
+    $('inCc').disabled = state.ev;
+    $('rgCc').disabled = state.ev;
+    $('inAge').disabled = state.ev;
+    $('rgAge').disabled = state.ev;
+    $('inCc').style.opacity = state.ev ? .45 : 1;
+    $('inAge').style.opacity = state.ev ? .45 : 1;
+
+    /* 연납 비교 막대 */
+    var months = [1, 3, 6, 9, 0];
+    var rows = months.map(function (m) { return { m: m, p: prepay(tax, m, false) }; });
+    var maxTotal = Math.max.apply(null, rows.map(function (r) { return r.p.total; }));
+    $('prepayBars').innerHTML = rows.map(function (r) {
+      var label = r.m === 0 ? '정기 (6·12월)' : r.m + '월 연납';
+      var isBest = r.m === 1;
+      var w = maxTotal > 0 ? (r.p.total / maxTotal) * 100 : 0;
+      var cls = r.m === 0 ? 'b4' : isBest ? '' : 'b3';
+      return '<div class="bar-row">' +
+        '<div class="bar-head"><span class="k">' + label + (isBest ? ' <span class="tag">추천</span>' : '') + '</span>' +
+        '<span class="v">' + won(r.p.total) + '원' + (r.m === 0 ? '' : ' <em style="font-style:normal;font-size:11px;color:var(--tert)">−' + won(r.p.save) + '</em>') + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + Math.max(2, w).toFixed(1) + '%"></div></div>' +
+        '</div>';
+    }).join('');
+
+    /* 유류비 */
+    var fc = fuelCost(state.km, state.eff, state.price);
+    var volUnit = state.fuel === 'ev' ? 'kWh' : 'L';
+    $('fuelMonth').textContent = won(fc.month);
+    $('fuelSub').innerHTML = '1년이면 <b>' + won(fc.year) + '원</b> · 1km당 <b>' + won1(fc.perKm) + '원</b>';
+    $('stLiter').innerHTML = won1(fc.vol) + '<em>' + volUnit + '</em>';
+    $('stDay').innerHTML = won(fc.day) + '<em>원</em>';
+    $('stAll').innerHTML = won(tax.total + fc.year) + '<em>원</em>';
+    $('stAllMonth').innerHTML = won((tax.total + fc.year) / 12) + '<em>원</em>';
+    $('perDay').textContent = Math.round(state.km / 30).toLocaleString('ko-KR');
+
+    /* 유종 비교 */
+    var order = ['gasoline', 'diesel', 'lpg', 'ev'];
+    var comp = order.map(function (f) {
+      var std = FUEL_STD[f];
+      return { f: f, c: fuelCost(state.km, std.eff, std.price), std: std };
+    });
+    var maxC = Math.max.apply(null, comp.map(function (x) { return x.c.month; }));
+    var nameOf = { gasoline: '휘발유', diesel: '경유', lpg: 'LPG', ev: '전기' };
+    $('fuelBars').innerHTML = comp.map(function (x) {
+      var isCur = x.f === state.fuel;
+      var w = maxC > 0 ? (x.c.month / maxC) * 100 : 0;
+      var cls = isCur ? '' : 'b4';
+      return '<div class="bar-row">' +
+        '<div class="bar-head"><span class="k">' + nameOf[x.f] +
+        (isCur ? ' <span class="tag">내 차</span>' : '') +
+        ' <em>' + x.std.eff + x.std.unit.replace('km/', 'km/') + '</em></span>' +
+        '<span class="v">' + won(x.c.month) + '원</span></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + Math.max(2, w).toFixed(1) + '%"></div></div>' +
+        '</div>';
+    }).join('');
+
+    /* 계산 내역 */
+    $('bdRaw').textContent = tax.ev
+      ? '정액 100,000원'
+      : won(tax.cc) + 'cc × ' + tax.ccRate + '원 = ' + won(tax.rawBase) + '원';
+    $('bdAge').textContent = tax.ev
+      ? '해당 없음'
+      : Math.round(tax.rate * 100) + '% (−' + won(tax.cut) + '원)';
+    $('bdBase').textContent = won(tax.base) + '원';
+    $('bdEdu').textContent = won(tax.edu) + '원';
+    $('bdP1').textContent = '−' + won(prepay(tax, 1, false).disc) + '원';
+    $('bdP3').textContent = '−' + won(prepay(tax, 3, false).disc) + '원';
+    $('bdP6').textContent = '−' + won(prepay(tax, 6, false).disc) + '원';
+    $('bdP9').textContent = '−' + won(prepay(tax, 9, false).disc) + '원';
+    $('bdLiter').textContent = won1(fc.vol) + ' ' + volUnit;
+    $('bdFuel').textContent = won(fc.month) + '원';
+  }
+
+  // 초기 표시값 맞추기
+  bindFuelDefaults();
+  paintSeg($('segPreset'), 'preset', '1999');
+  paintSeg($('segFuel'), 'fuel', 'gasoline');
+  render();
+
+  window.__carCalc = { carTax: carTax, prepay: prepay, fuelCost: fuelCost, state: state, ageRate: ageRate };
+})();
+</script>
+
+</body>
+</html>
