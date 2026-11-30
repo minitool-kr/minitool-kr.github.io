@@ -1645,10 +1645,10 @@
     c.width = 1024; c.height = 640;
     const g = c.getContext('2d');
     const grd = g.createLinearGradient(0, 0, 0, 640);
-    grd.addColorStop(0, '#060b1c');
-    grd.addColorStop(0.45, '#122343');
-    grd.addColorStop(0.72, '#27395c');
-    grd.addColorStop(1, '#3a3a49');
+    grd.addColorStop(0, '#0a1030');
+    grd.addColorStop(0.45, '#1a2d55');
+    grd.addColorStop(0.72, '#33496f');
+    grd.addColorStop(1, '#5c4a56');
     g.fillStyle = grd; g.fillRect(0, 0, 1024, 640);
     for (let i = 0; i < 420; i++) {
       const a = Math.random() * 0.85 + 0.08;
@@ -1665,7 +1665,7 @@
     // 도시의 불빛 안개
     const haze = g.createLinearGradient(0, 420, 0, 640);
     haze.addColorStop(0, 'rgba(255,178,110,0)');
-    haze.addColorStop(1, 'rgba(255,186,120,.22)');
+    haze.addColorStop(1, 'rgba(255,186,120,.30)');
     g.fillStyle = haze; g.fillRect(0, 420, 1024, 220);
     let x = -20;
     while (x < 1044) {
@@ -2761,7 +2761,7 @@
       const t = rainTexture();
       t.repeat.set(3 + i, 2 + i);
       const mat = new THREE.MeshBasicMaterial({
-        map: t, transparent: true, opacity: 0.5 - i * 0.1, blending: THREE.AdditiveBlending,
+        map: t, transparent: true, opacity: 0.62 - i * 0.12, blending: THREE.AdditiveBlending,
         depthWrite: false, side: THREE.DoubleSide
       });
       const p = plane(winW + 4, 11, mat, 0, 6, -hd - 2.5 - i * 2.2, g);
