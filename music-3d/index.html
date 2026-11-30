@@ -2059,18 +2059,22 @@
     const cap = sph(0.43, hair, 0, 0.19, -0.02, head, 24, 18);
     cap.scale.set(1, 0.86, 1);
     // 앞머리
-    [-0.2, 0.0, 0.2].forEach((x, i) => {
-      const bang = sph(0.135, hair, x, 0.355 + (i === 1 ? 0.015 : 0), 0.215, head, 12, 10);
-      bang.scale.set(1.15, 0.62, 0.85);
-    });
+    if (!opt.simple) {
+      [-0.2, 0.0, 0.2].forEach((x, i) => {
+        const bang = sph(0.135, hair, x, 0.355 + (i === 1 ? 0.015 : 0), 0.215, head, 12, 10);
+        bang.scale.set(1.15, 0.62, 0.85);
+      });
+    }
     // 눈
     [-1, 1].forEach((s) => {
       const eye = sph(0.072, eyeM, 0.145 * s, 0.15, 0.365, head, 14, 12);
       eye.scale.set(1, 1.12, 0.6);
-      const shine = sph(0.026, shineM, 0.145 * s + 0.022 * s, 0.182, 0.408, head, 8, 8);
-      shine.scale.set(1, 1, 0.6);
-      const shine2 = sph(0.014, shineM, 0.145 * s - 0.022 * s, 0.122, 0.402, head, 8, 8);
-      shine2.scale.set(1, 1, 0.6);
+      if (!opt.simple) {
+        const shine = sph(0.026, shineM, 0.145 * s + 0.022 * s, 0.182, 0.408, head, 8, 8);
+        shine.scale.set(1, 1, 0.6);
+        const shine2 = sph(0.014, shineM, 0.145 * s - 0.022 * s, 0.122, 0.402, head, 8, 8);
+        shine2.scale.set(1, 1, 0.6);
+      }
     });
     // 볼터치
     [-1, 1].forEach((s) => {
@@ -2078,8 +2082,10 @@
       b.scale.set(1, 0.72, 0.24);
     });
     // 입
-    const mouth = mesh(new THREE.TorusGeometry(0.045, 0.012, 6, 12, Math.PI), eyeM, 0, 0.045, 0.4, head);
-    mouth.rotation.z = Math.PI;
+    if (!opt.simple) {
+      const mouth = mesh(new THREE.TorusGeometry(0.045, 0.012, 6, 12, Math.PI), eyeM, 0, 0.045, 0.4, head);
+      mouth.rotation.z = Math.PI;
+    }
 
     /* 베레모 */
     const beret = new THREE.Group();
@@ -2098,19 +2104,23 @@
     }
 
     /* 손등불 */
-    const lamp = new THREE.Group();
-    lamp.position.set(0.42, 0.55, 0.2);
-    body.add(lamp);
-    cyl(0.045, 0.05, 0.03, M.brass, 0, 0.11, 0, lamp, 12);
-    sph(0.095, new THREE.MeshStandardMaterial({
-      color: 0xfff3df, emissive: 0xffb066, emissiveIntensity: 2.6, roughness: 0.3, transparent: true, opacity: 0.95
-    }), 0, 0, 0, lamp, 14, 12);
-    const ring = mesh(new THREE.TorusGeometry(0.105, 0.016, 6, 16), M.brass, 0, -0.09, 0, lamp);
-    ring.rotation.x = Math.PI / 2;
-    const haloSp = haloSprite(0xffbe86, 1.5, 0, 0, 0, lamp, 0.5);
-    if (opt.light) {
-      const pl = new THREE.PointLight(0xffb877, 26, 16, 2);
-      lamp.add(pl);
+    let lampArm = null, lampOrb = null, lampHalo = null;
+    if (!opt.simple) {
+      const lamp = new THREE.Group();
+      lamp.position.set(0.42, 0.55, 0.2);
+      body.add(lamp);
+      cyl(0.045, 0.05, 0.03, M.brass, 0, 0.11, 0, lamp, 12);
+      lampOrb = sph(0.095, new THREE.MeshStandardMaterial({
+        color: 0xfff3df, emissive: 0xffb066, emissiveIntensity: 2.6, roughness: 0.3, transparent: true, opacity: 0.95
+      }), 0, 0, 0, lamp, 14, 12);
+      const ring = mesh(new THREE.TorusGeometry(0.105, 0.016, 6, 16), M.brass, 0, -0.09, 0, lamp);
+      ring.rotation.x = Math.PI / 2;
+      lampHalo = haloSprite(0xffbe86, 1.5, 0, 0, 0, lamp, 0.5);
+      if (opt.light) {
+        const pl = new THREE.PointLight(0xffb877, 26, 16, 2);
+        lamp.add(pl);
+      }
+      lampArm = lamp;
     }
 
     /* 바닥 그림자 */
@@ -2121,7 +2131,7 @@
     sh.position.y = 0.02;
     g.add(sh);
 
-    g.userData = { root, body, head, legs, arms, lamp, orb: lamp.children[1], haloSp, phase: Math.random() * 6.28, speed: 0, bob: 0 };
+    g.userData = { root, body, head, legs, arms, lamp: lampArm, orb: lampOrb, haloSp: lampHalo, phase: Math.random() * 6.28, speed: 0, bob: 0 };
     return g;
   }
 
@@ -2403,9 +2413,8 @@
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
         const lx = Math.cos(a) * rr, lz = Math.sin(a) * rr;
-        const st = cyl(0.012, 0.012, 0.3, M.brassDim, lx, yy + 0.16, lz, g, 4);
         glowSphere(0.17, 0xffbe80, 2.4, lx, yy - 0.06, lz, g, 10);
-        haloSprite(0xffc287, 1.5, lx, yy - 0.06, lz, g, 0.4);
+        if (ri === 2) haloSprite(0xffc287, 1.6, lx, yy - 0.06, lz, g, 0.42);
       }
       rings.push({ g, spd, yy, phase: ri });
     });
@@ -3634,10 +3643,9 @@
   const guests = [];
   (function buildGuests() {
     const styles = [
-      { coat: 0x8a6f8c, coat2: 0xe0c3a0, scarf: 0xe8cfae, hat: 0x6f8090, hair: 0x2a1f1a },
-      { coat: 0x6f8a7c, coat2: 0xd9b58c, scarf: 0xf0dcc0, hat: 0xb08a5a, hair: 0x3a2a20 },
-      { coat: 0x9a7f6a, coat2: 0xc9d2e0, scarf: 0xffe9cf, hat: 0x8a6a76, hair: 0x241a16 },
-      { coat: 0x7a88a8, coat2: 0xe6cfae, scarf: 0xf6e3c8, hat: 0xa87f6a, hair: 0x2e231c }
+      { coat: 0x8a6f8c, coat2: 0xe0c3a0, scarf: 0xe8cfae, hat: 0x6f8090, hair: 0x2a1f1a, simple: true },
+      { coat: 0x6f8a7c, coat2: 0xd9b58c, scarf: 0xf0dcc0, hat: 0xb08a5a, hair: 0x3a2a20, simple: true },
+      { coat: 0x9a7f6a, coat2: 0xc9d2e0, scarf: 0xffe9cf, hat: 0x8a6a76, hair: 0x241a16, simple: true }
     ];
     const start = [-0.9, 2.4, 2.6];
     styles.forEach((st, i) => {
