@@ -582,16 +582,16 @@
     /* 연납 비교 막대 */
     var months = [1, 3, 6, 9, 0];
     var rows = months.map(function (m) { return { m: m, p: prepay(tax, m, false) }; });
-    var maxTotal = Math.max.apply(null, rows.map(function (r) { return r.p.total; }));
+    var maxSave = Math.max.apply(null, rows.map(function (r) { return r.p.save; }));
     $('prepayBars').innerHTML = rows.map(function (r) {
       var label = r.m === 0 ? '정기 (6·12월)' : r.m + '월 연납';
       var isBest = r.m === 1;
-      var w = maxTotal > 0 ? (r.p.total / maxTotal) * 100 : 0;
+      var w = maxSave > 0 ? (r.p.save / maxSave) * 100 : 0;
       var cls = r.m === 0 ? 'b4' : isBest ? '' : 'b3';
       return '<div class="bar-row">' +
         '<div class="bar-head"><span class="k">' + label + (isBest ? ' <span class="tag">추천</span>' : '') + '</span>' +
         '<span class="v">' + won(r.p.total) + '원' + (r.m === 0 ? '' : ' <em style="font-style:normal;font-size:11px;color:var(--tert)">−' + won(r.p.save) + '</em>') + '</span></div>' +
-        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + Math.max(2, w).toFixed(1) + '%"></div></div>' +
+        '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + Math.max(1.5, w).toFixed(1) + '%"></div></div>' +
         '</div>';
     }).join('');
 
