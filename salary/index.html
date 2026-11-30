@@ -383,7 +383,9 @@
     var monthlyGross = gross / 12;
 
     // 4대보험 (월)
-    var pBasis = Math.min(R.pensionMax, Math.max(R.pensionMin, Math.floor(monthlyGross / 1000) * 1000));
+    var pBasis = monthlyGross > 0
+      ? Math.min(R.pensionMax, Math.max(R.pensionMin, Math.floor(monthlyGross / 1000) * 1000))
+      : 0;
     var pension = Math.floor(pBasis * R.pension);
     var health = Math.floor(monthlyGross * R.health);
     var care = Math.floor(health * 0.1314);

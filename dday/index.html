@@ -132,6 +132,7 @@
               <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
             </div>
             <p class="fold-note">음력을 고르면 연도는 <b>태어난 음력 연도</b>로 넣어 주세요. 윤달 출생이면 평달 기준으로 계산합니다.</p>
+            <p class="fold-note" id="lunarNote" hidden style="color:var(--blue-d);font-weight:700"></p>
           </div>
         </div>
 
@@ -419,7 +420,7 @@
 
   function dLabel(days) {
     if (days === 0) return 'D-day';
-    return days > 0 ? 'D-' + days : 'D+' + (-days);
+    return days > 0 ? 'D-' + days.toLocaleString('ko-KR') : 'D+' + (-days).toLocaleString('ko-KR');
   }
   /* ==================== CORE END ==================== */
 
@@ -621,7 +622,6 @@
         ? '오늘이 기념일이에요 🎉'
         : r.nextDays > 0 ? '앞으로 ' + r.nextDays + '일 남았어요' : '이미 ' + (-r.nextDays) + '일 지났어요';
       $('resSub').innerHTML = '다음 기념일 <b>' + dLabel(r.nextDays) + '</b> · ' + fmtKo(r.next) + (state.repeat === 'year' ? ' · 매년 반복' : ' · 한 번만');
-
       $('st1k').textContent = 'D-day';
       $('st1').textContent = dLabel(r.nextDays);
       $('st2k').textContent = '시작일부터';
@@ -649,7 +649,7 @@
     var L = r.lunar;
     var rows = [];
     rows.push('<div class="row"><span class="k">양력</span><span class="v">' + fmtKo(r.solar) + '</span></div>');
-    rows.push('<div class="row"><span class="k">음력</span><span class="v">' + L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일' + '<em>' + (L.leap ? '윤달' : '') + '</em></span></div>');
+    rows.push('<div class="row"><span class="k">음력</span><span class="v">' + L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일' + (L.leap ? '<em>윤달</em>' : '') + '</span></div>');
     if (r.kind === 'birth') {
       rows.push('<div class="row"><span class="k">다음 생일</span><span class="v">' + fmtKo(r.next) + '<em>' + dLabel(r.nextDays) + '</em></span></div>');
       rows.push('<div class="row"><span class="k">태어난 지</span><span class="v">' + r.lived.toLocaleString('ko-KR') + '일<em>만 ' + r.manAge + '세</em></span></div>');
@@ -660,6 +660,15 @@
     $('convBox').innerHTML = rows.join('');
 
     /* 계산 내역 */
+    var note = $('lunarNote');
+    if (r.kind === 'birth' && state.cal === 'lunar') {
+      note.hidden = false;
+      note.innerHTML = '음력 ' + r.lunar.year + '년 ' + (r.lunar.leap ? '윤' : '') + r.lunar.month + '월 ' + r.lunar.day + '일 → 양력 ' + fmtKo(r.solar) + ' 출생으로 계산했어요.';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+
     $('bdSolar').textContent = fmtKo(r.solar);
     $('bdLunar').textContent = L.year + '년 ' + (L.leap ? '윤' : '') + L.month + '월 ' + L.day + '일';
     $('bdMan').textContent = r.manAge === null ? '-' : '만 ' + r.manAge + '세';
