@@ -3340,6 +3340,22 @@
     haloSprite(0xff9a4a, 11, 0, 1.5, 1.1, fp, 0.55);
     addRoomRect(id, -4.6, 4.6, -hd, -hd + 1.9);
 
+    /* --- 'JAZZ' 네온 사인 --- */
+    {
+      const ng = new THREE.Group();
+      ng.position.set(-hw + 0.38, 7.0, 4.6);
+      ng.rotation.y = Math.PI / 2;
+      g.add(ng);
+      const ntex = textTexture('JAZZ', { w: 640, h: 220, size: 132, weight: 800, color: '#ffd9a8', bg: 'rgba(0,0,0,0)', border: 'rgba(0,0,0,0)' });
+      const neon = plane(5.0, 1.7, new THREE.MeshBasicMaterial({
+        map: ntex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+      }), 0, 0, 0.06, ng);
+      haloSprite(0xffa461, 8.0, 0, 0, 0.12, ng, 0.32);
+      animators.push((dt, t) => { neon.material.opacity = 0.78 + Math.sin(t * 2.1) * 0.18; });
+      glowSphere(0.1, 0xffb877, 2.0, -2.4, 0, 0.2, ng, 8);
+      glowSphere(0.1, 0xffb877, 2.0, 2.4, 0, 0.2, ng, 8);
+    }
+
     /* --- 바 카운터 --- */
     const bar = new THREE.Group();
     bar.position.set(hw - 1.6, 0, 1.0);
