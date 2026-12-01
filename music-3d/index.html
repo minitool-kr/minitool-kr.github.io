@@ -4431,6 +4431,452 @@
       addCollider(x, z, 1.5);
     })();
   })();
+
+  /* =======================================================================
+     🎄 v7 — 12월 크리스마스 시즌 데코레이션 (로비 전용)
+     기존 7개 방 · 정령 · 덤보 산책 · 가구 배치는 그대로 두고 더하기만 한다.
+     ======================================================================= */
+  const XMAS = {
+    tree: { x: 10.3, z: -12.9 },   // 소파·기둥·램프·정령 동선을 비켜선 로비 바닥
+    snowman: { x: 7.2, z: -11.2 }
+  };
+  const xmasG = new THREE.Group();
+  lobbyG.add(xmasG);
+
+  /* --- 황금 별 모양 (평면 별) --- */
+  function xmasStarGeo(outer, inner, points) {
+    const sh = new THREE.Shape();
+    for (let i = 0; i < points * 2; i++) {
+      const rr = i % 2 ? inner : outer;
+      const a = (i / (points * 2)) * Math.PI * 2 - Math.PI / 2;
+      if (i === 0) sh.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      else sh.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    sh.closePath();
+    return new THREE.ShapeGeometry(sh);
+  }
+
+  /* --- 작은 산타 모자 (덤보 · 정령에게 씌운다) --- */
+  function xmasSantaHat(parent, opt) {
+    opt = opt || {};
+    const g = new THREE.Group();
+    g.position.set(opt.x || 0, opt.y || 0, opt.z || 0);
+    g.rotation.set(opt.rx || 0, opt.ry || 0, opt.rz || 0);
+    if (opt.s) g.scale.setScalar(opt.s);
+    parent.add(g);
+    const red = new THREE.MeshStandardMaterial({ color: opt.color || 0xd0303e, roughness: 0.9 });
+    const fur = new THREE.MeshStandardMaterial({ color: 0xfffaf2, roughness: 1 });
+    const brim = mesh(new THREE.TorusGeometry(0.225, 0.066, 8, 20), fur, 0, 0, 0, g);
+    brim.rotation.x = Math.PI / 2;
+    const tilt = new THREE.Group();
+    tilt.rotation.z = opt.lean === undefined ? 0.30 : opt.lean;
+    tilt.rotation.x = opt.leanX || 0;
+    g.add(tilt);
+    mesh(new THREE.ConeGeometry(0.215, 0.46, 16), red, 0, 0.232, 0, tilt);
+    mesh(new THREE.SphereGeometry(0.082, 10, 8), fur, 0, 0.462, 0, tilt);
+    return g;
+  }
+
+  /* --- 대형 크리스마스 트리 + 선물 상자 --- */
+  (function christmasTree() {
+    const g = new THREE.Group();
+    g.position.set(XMAS.tree.x, 0, XMAS.tree.z);
+    g.rotation.y = Math.atan2(-XMAS.tree.x, -XMAS.tree.z);   // 앞면(+z)이 로비 중앙을 향한다
+    xmasG.add(g);
+
+    const greens = [
+      std({ color: 0x1b4c32, roughness: 0.95 }),
+      std({ color: 0x22593b, roughness: 0.95 }),
+      std({ color: 0x1e5340, roughness: 0.96 })
+    ];
+    const redVelvet = std({ color: 0x9e2430, roughness: 0.98 });
+
+    /* 나무 스커트 + 금색 테 + 줄기 */
+    cyl(2.32, 2.46, 0.16, redVelvet, 0, 0.08, 0, g, 34);
+    const trim = mesh(new THREE.TorusGeometry(2.35, 0.055, 8, 48), M.brass, 0, 0.16, 0, g);
+    trim.rotation.x = Math.PI / 2;
+    cyl(0.22, 0.30, 1.0, M.walnutDark, 0, 0.55, 0, g, 12);
+
+    /* 층진 초록 가지 6단 */
+    const tiers = [
+      [2.02, 2.10, 0.42], [1.76, 2.00, 1.34], [1.48, 1.90, 2.24],
+      [1.20, 1.76, 3.12], [0.92, 1.62, 3.96], [0.64, 1.48, 4.76]
+    ];
+    tiers.forEach((t, i) => {
+      const cone = mesh(new THREE.ConeGeometry(t[0], t[1], 18), greens[i % 3], 0, t[2] + t[1] / 2, 0, g);
+      cone.rotation.y = i * 0.32;
+    });
+    /* 그 높이에서 바깥으로 보이는 가지 반지름 */
+    function branchRadius(y) {
+      let r = 0.06;
+      for (let i = 0; i < tiers.length; i++) {
+        const t = tiers[i];
+        const u = (y - t[2]) / t[1];
+        if (u >= 0 && u <= 1) r = Math.max(r, t[0] * (1 - u));
+      }
+      return r;
+    }
+
+    /* 가지 끝에 앉은 눈 + 눈 얹힌 잎 (인스턴스 1회) */
+    const dummy = new THREE.Object3D();
+    const snowIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6),
+      std({ color: 0xecf5ff, roughness: 0.6 }), 108);
+    let si = 0;
+    tiers.forEach((t, i) => {
+      for (let k = 0; k < 18; k++) {
+        const a = (k / 18) * Math.PI * 2 + i * 0.5;
+        const rr = t[0] * (0.99 - (k % 3) * 0.02);
+        dummy.position.set(Math.cos(a) * rr, t[2] + 0.04 + (k % 4) * 0.06, Math.sin(a) * rr);
+        const sc = 0.85 + ((k * 37) % 10) / 22;
+        dummy.scale.set(sc, sc * 0.58, sc);
+        dummy.rotation.set(0, 0, 0);
+        dummy.updateMatrix();
+        snowIM.setMatrixAt(si++, dummy.matrix);
+      }
+    });
+    snowIM.count = si;
+    g.add(snowIM);
+
+    /* 반짝이는 오너먼트 (인스턴스 + 색） */
+    const ORN = 72;
+    const ornIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.135, 12, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.24, metalness: 0.4, emissive: 0x241a10, emissiveIntensity: 0.5 }), ORN);
+    const ornCols = [0xd8323f, 0xf0c05a, 0xb3202c, 0xbfd9c6, 0xe58fa6, 0xf0c05a, 0x2f7a54];
+    const cTmp = new THREE.Color();
+    let oi = 0;
+    for (let i = 0; i < tiers.length; i++) {
+      const t = tiers[i];
+      for (let k = 0; k < 12; k++) {
+        const u = 0.16 + ((k * 13) % 10) / 16;
+        const a = (k / 12) * Math.PI * 2 + i * 0.42;
+        const rr = t[0] * (1 - u) + 0.10;
+        dummy.position.set(Math.cos(a) * rr, t[2] + u * t[1], Math.sin(a) * rr);
+        dummy.scale.setScalar(0.78 + ((k + i) % 4) * 0.10);
+        dummy.rotation.set(0, 0, 0);
+        dummy.updateMatrix();
+        ornIM.setMatrixAt(oi, dummy.matrix);
+        ornIM.setColorAt(oi, cTmp.setHex(ornCols[(k + i * 2) % ornCols.length]));
+        oi++;
+      }
+    }
+    ornIM.count = oi;
+    if (ornIM.instanceColor) ornIM.instanceColor.needsUpdate = true;
+    g.add(ornIM);
+
+    /* 나선으로 감긴 전구 (가벼운 Points 1회) */
+    const bulbs = [];
+    for (let i = 0; i < 150; i++) {
+      const t = i / 150;
+      const y = 0.55 + t * 5.65;
+      const rr = branchRadius(y) * 1.03 + 0.03;
+      const a = t * Math.PI * 2 * 5.6 + (i % 2) * 0.28;
+      bulbs.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr));
+    }
+    buildFairyPoints(g, bulbs, 0.30, 0xffe3ae);
+
+    /* 꼭대기 황금 별 */
+    const starY = 6.36;
+    const starMat = new THREE.MeshStandardMaterial({
+      color: 0xffd76a, emissive: 0xffb027, emissiveIntensity: 1.5, roughness: 0.3, metalness: 0.45, side: THREE.DoubleSide
+    });
+    const sGeo = xmasStarGeo(0.68, 0.28, 5);
+    const s1 = new THREE.Mesh(sGeo, starMat);
+    s1.position.set(0, starY, 0);
+    g.add(s1);
+    const s2 = new THREE.Mesh(sGeo, starMat);
+    s2.position.set(0, starY, 0);
+    s2.rotation.y = Math.PI / 2;
+    g.add(s2);
+    haloSprite(0xffd28a, 4.6, 0, starY, 0, g, 0.46);
+    const glow = new THREE.PointLight(0xffc98a, 24, 17, 2);
+    glow.position.set(0, 3.6, 0);
+    g.add(glow);
+    animators.push((dt, t) => {
+      s1.rotation.y += dt * 0.35;
+      s2.rotation.y += dt * 0.35;
+      starMat.emissiveIntensity = 1.28 + Math.sin(t * 1.4) * 0.26;
+      glow.intensity = 21 + Math.sin(t * 1.1) * 4;
+    });
+
+    /* 트리 아래 리본 달린 선물 상자 */
+    const gBody = [
+      std({ color: 0xc22f3c, roughness: 0.86 }), std({ color: 0x2c6b4d, roughness: 0.88 }),
+      std({ color: 0xf4e3c4, roughness: 0.9 }), std({ color: 0xd8a24a, roughness: 0.42, metalness: 0.35 }),
+      std({ color: 0x9bc2d8, roughness: 0.9 }), std({ color: 0xe6a0b4, roughness: 0.9 })
+    ];
+    const gRib = [
+      std({ color: 0xf7e7c4, roughness: 0.55 }), std({ color: 0xe8bc55, roughness: 0.4, metalness: 0.3 }),
+      std({ color: 0xc22f3c, roughness: 0.85 }), std({ color: 0x2c6b4d, roughness: 0.85 })
+    ];
+    const gifts = [
+      [ 4, 2.62, 0.98, 0.86, 0.92, 0, 1], [ 38, 2.78, 0.78, 0.62, 0.80, 1, 0],
+      [-34, 2.72, 0.86, 0.54, 0.70, 2, 2], [ 74, 2.44, 0.62, 0.52, 0.62, 3, 3],
+      [-68, 2.50, 0.70, 0.74, 0.64, 4, 0], [ 20, 3.06, 0.54, 0.92, 0.52, 5, 1],
+      [-14, 3.00, 0.66, 0.44, 0.60, 1, 3], [106, 2.42, 0.58, 0.48, 0.58, 0, 2],
+      [-104, 2.46, 0.64, 0.40, 0.60, 2, 3]
+    ];
+    gifts.forEach((q, i) => {
+      const [deg, dist, w, h, d, bi, ri] = q;
+      const a = (deg * Math.PI) / 180;
+      const pg = new THREE.Group();
+      pg.position.set(Math.sin(a) * dist, 0, Math.cos(a) * dist);
+      pg.rotation.y = a + ((i % 3) - 1) * 0.22;
+      g.add(pg);
+      box(w, h, d, gBody[bi], 0, h / 2 + 0.02, 0, pg);
+      box(w * 0.17, h * 1.02, d * 1.03, gRib[ri], 0, h / 2 + 0.02, 0, pg);
+      box(w * 1.03, h * 1.02, d * 0.17, gRib[ri], 0, h / 2 + 0.02, 0, pg);
+      const bow = mesh(new THREE.TorusGeometry(0.10, 0.036, 6, 12), gRib[ri], 0, h + 0.06, 0, pg);
+      bow.rotation.x = Math.PI / 2;
+      bow.scale.set(1, 1, 0.8);
+      shadowPlane(1.5, 1.4, 0, 0, pg, 0.3);
+    });
+    shadowPlane(5.6, 5.2, 0, 0, g, 0.34);
+    addCollider(XMAS.tree.x, XMAS.tree.z, 2.42);
+  })();
+
+  /* --- 리스 + 빨강·초록·금빛 가랜드 (일곱 아치 문) --- */
+  (function doorGarlands() {
+    const beadGeo = new THREE.SphereGeometry(0.115, 8, 6);
+    const berryGeo = new THREE.SphereGeometry(0.082, 8, 6);
+    const goldGeo = new THREE.IcosahedronGeometry(0.085, 0);
+    const beadIM = new THREE.InstancedMesh(beadGeo, std({ color: 0x2a6b46, roughness: 0.9 }), 7 * 26);
+    const berryIM = new THREE.InstancedMesh(berryGeo, new THREE.MeshStandardMaterial({
+      color: 0xd8323f, roughness: 0.35, emissive: 0x5a1118, emissiveIntensity: 0.8
+    }), 7 * 10);
+    const goldIM = new THREE.InstancedMesh(goldGeo, new THREE.MeshStandardMaterial({
+      color: 0xf0c05a, roughness: 0.3, metalness: 0.6, emissive: 0x6b4a10, emissiveIntensity: 0.6
+    }), 7 * 7);
+    const dummy = new THREE.Object3D();
+    const UPV = new THREE.Vector3(0, 1, 0);
+    const leafIM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.10, 0.30, 5),
+      std({ color: 0x2a6b46, roughness: 0.95 }), 7 * 7);
+    const wreathBerryIM = new THREE.InstancedMesh(new THREE.SphereGeometry(0.088, 8, 6),
+      new THREE.MeshStandardMaterial({ color: 0xd8323f, roughness: 0.35, emissive: 0x651018, emissiveIntensity: 0.9 }), 7 * 4);
+    let bi = 0, ri = 0, gi = 0, li = 0, wri = 0;
+    ROOM_IDS.forEach((id, k) => {
+      const d = DIRS[id];
+      const ang = Math.atan2(d[0], d[1]);
+      const tanx = Math.cos(ang), tanz = -Math.sin(ang);
+      const ax = 5.30, ay = 5.10, ar = 4.46;         // 문 아치(안쪽 링) 반지름
+      const RAD = 25.32;
+      const at = (th) => ({
+        x: d[0] * RAD + tanx * (ax * Math.cos(th)),
+        y: ay + ar * Math.sin(th),
+        z: d[1] * RAD + tanz * (ax * Math.cos(th))
+      });
+
+      /* 아치를 따라 늘어진 솔잎·열매·금빛 구슬 */
+      const N = 26;
+      for (let i = 0; i < N; i++) {
+        const th = 0.075 * Math.PI + (i / (N - 1)) * 0.85 * Math.PI;
+        const q = at(th);
+        dummy.position.set(q.x, q.y, q.z);
+        dummy.scale.setScalar(0.92 + ((i * 7) % 5) * 0.13);
+        dummy.rotation.set(i * 0.7, i * 1.3, 0);
+        dummy.updateMatrix();
+        beadIM.setMatrixAt(bi++, dummy.matrix);
+        if (i % 5 === 2) {
+          dummy.position.set(q.x, q.y - 0.10, q.z);
+          dummy.scale.setScalar(1);
+          dummy.updateMatrix();
+          berryIM.setMatrixAt(ri++, dummy.matrix);
+        }
+        if (i % 7 === 3) {
+          dummy.position.set(q.x, q.y + 0.13, q.z);
+          dummy.scale.setScalar(1.05);
+          dummy.updateMatrix();
+          goldIM.setMatrixAt(gi++, dummy.matrix);
+        }
+      }
+
+      /* 아치 꼭대기에 매달린 리스 */
+      const w = new THREE.Group();
+      const topY = ay + ar - 0.62;
+      const cx = d[0] * 25.42, cz = d[1] * 25.42;
+      w.position.set(cx, topY, cz);
+      w.rotation.y = Math.atan2(-d[0], -d[1]);
+      xmasG.add(w);
+      const ring = mesh(new THREE.TorusGeometry(0.80, 0.165, 8, 26), std({ color: 0x27674a, roughness: 0.92 }), 0, 0, 0, w);
+      ring.scale.set(1, 1, 0.72);
+      haloSprite(0xffd9a0, 2.9, 0, 0, -0.10, w, 0.20);
+      /* 리스 잎 · 열매는 인스턴스로 그린다 (그리기 호출 절약) */
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2 + 0.2 + k * 0.4;
+        dummy.position.set(cx + tanx * Math.cos(a) * 0.76, topY + Math.sin(a) * 0.76, cz + tanz * Math.cos(a) * 0.76);
+        dummy.position.x -= d[0] * 0.02;
+        dummy.position.z -= d[1] * 0.02;
+        dummy.scale.set(1, 1, 1);
+        dummy.quaternion.setFromUnitVectors(UPV,
+          new THREE.Vector3(tanx * Math.cos(a), Math.sin(a), tanz * Math.cos(a)).normalize());
+        dummy.updateMatrix();
+        leafIM.setMatrixAt(li++, dummy.matrix);
+      }
+      for (let i = 0; i < 4; i++) {
+        const a = i * 1.57 + 0.62 + k * 0.3;
+        dummy.position.set(cx + tanx * Math.cos(a) * 0.62 - d[0] * 0.10, topY + Math.sin(a) * 0.62, cz + tanz * Math.cos(a) * 0.62 - d[1] * 0.10);
+        dummy.scale.setScalar(1);
+        dummy.quaternion.identity();
+        dummy.updateMatrix();
+        wreathBerryIM.setMatrixAt(wri++, dummy.matrix);
+      }
+      /* 아래쪽 리본 */
+      [-1, 1].forEach((s) => {
+        const bow = box(0.26, 0.16, 0.10, std({ color: 0xc22f3c, roughness: 0.85 }), s * 0.24, -0.86, 0.06, w);
+        bow.rotation.z = s * 0.5;
+      });
+      box(0.10, 0.30, 0.09, std({ color: 0xc22f3c, roughness: 0.85 }), 0, -0.98, 0.06, w);
+      /* 리스 위 작은 금빛 방울 */
+      sph(0.10, new THREE.MeshStandardMaterial({ color: 0xf0c05a, roughness: 0.28, metalness: 0.65, emissive: 0x6b4a10, emissiveIntensity: 0.5 }),
+        0, 0.12, 0.14, w, 10, 8);
+      /* 매다는 줄 */
+      cyl(0.012, 0.012, 0.62, M.brassDim, 0, 1.02, 0.02, w, 5);
+    });
+    beadIM.count = bi;
+    berryIM.count = ri;
+    goldIM.count = gi;
+    leafIM.count = li;
+    wreathBerryIM.count = wri;
+    xmasG.add(beadIM);
+    xmasG.add(berryIM);
+    xmasG.add(goldIM);
+    xmasG.add(leafIM);
+    xmasG.add(wreathBerryIM);
+  })();
+
+  /* --- 벽을 따라 흐르는 홀리데이 조명 (빨강·금·초록) --- */
+  (function holidayLights() {
+    const N = 168;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const pal = [[1.0, 0.34, 0.36], [1.0, 0.82, 0.44], [0.52, 0.95, 0.62]];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const r = 25.82 - (i % 2) * 0.22;
+      pos[i * 3] = Math.sin(a) * r;
+      pos[i * 3 + 1] = 10.02 + Math.sin(a * 9) * 0.24;
+      pos[i * 3 + 2] = Math.cos(a) * r;
+      const c = pal[i % 3];
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({
+      size: 0.40, map: halo, vertexColors: true, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    const pts = new THREE.Points(geo, mat);
+    xmasG.add(pts);
+    animators.push((dt, t) => { mat.opacity = 0.72 + Math.sin(t * 1.6) * 0.18; });
+  })();
+
+  /* --- 로비 한쪽 미니 눈사람 --- */
+  (function miniSnowman() {
+    const g = new THREE.Group();
+    g.position.set(XMAS.snowman.x, 0, XMAS.snowman.z);
+    g.rotation.y = Math.atan2(-XMAS.snowman.x, -XMAS.snowman.z) + 0.35;
+    xmasG.add(g);
+    const snow = std({ color: 0xfdfdff, roughness: 0.62 });
+    const coal = std({ color: 0x272226, roughness: 0.5 });
+    const body = sph(0.62, snow, 0, 0.60, 0, g, 22, 16);
+    body.scale.set(1.02, 0.98, 1.0);
+    const mid = sph(0.45, snow, 0, 1.34, 0, g, 20, 14);
+    const head = sph(0.34, snow, 0, 1.86, 0, g, 20, 14);
+    /* 눈 · 코 · 단추 */
+    [-1, 1].forEach((s) => sph(0.045, coal, 0.115 * s, 1.93, 0.30, g, 8, 6));
+    const nose = mesh(new THREE.ConeGeometry(0.062, 0.30, 8), std({ color: 0xf08a3c, roughness: 0.8 }), 0, 1.83, 0.40, g);
+    nose.rotation.x = Math.PI / 2;
+    [1.45, 1.28, 1.11].forEach((y) => sph(0.052, coal, 0, y, 0.42, g, 8, 6));
+    /* 나뭇가지 팔 */
+    [-1, 1].forEach((s) => {
+      const arm = cyl(0.026, 0.020, 0.52, std({ color: 0x6b4a2c, roughness: 0.9 }), 0.46 * s, 1.42, 0, g, 5);
+      arm.rotation.z = s * 1.05;
+      const twig = cyl(0.018, 0.014, 0.22, std({ color: 0x6b4a2c, roughness: 0.9 }), 0.60 * s, 1.62, 0.02, g, 5);
+      twig.rotation.z = s * 0.55;
+    });
+    /* 빨간 목도리 */
+    const scarfM = std({ color: 0xc22f3c, roughness: 0.94 });
+    const sc = mesh(new THREE.TorusGeometry(0.36, 0.095, 8, 22), scarfM, 0, 1.66, 0, g);
+    sc.rotation.x = Math.PI / 2;
+    box(0.16, 0.40, 0.10, scarfM, 0.20, 1.44, 0.26, g).rotation.z = 0.16;
+    /* 작은 모자 + 홀리 */
+    cyl(0.30, 0.30, 0.035, coal, 0, 2.14, 0, g, 18);
+    cyl(0.19, 0.20, 0.22, coal, 0, 2.26, 0, g, 18);
+    cyl(0.205, 0.205, 0.045, std({ color: 0xc22f3c, roughness: 0.9 }), 0, 2.19, 0, g, 18);
+    [[0.12, 0.04], [-0.06, -0.10], [0.02, -0.02]].forEach((q) => {
+      sph(0.052, std({ color: 0x2f7248, roughness: 0.95 }), q[0], 2.20 + q[1] * 0.2, 0.24, g, 8, 6);
+    });
+    shadowPlane(1.8, 1.7, 0, 0, g, 0.3);
+    addCollider(XMAS.snowman.x, XMAS.snowman.z, 0.62);
+  })();
+
+  /* --- 은은하게 내리는 눈송이 (가벼운 Points 파티클) --- */
+  const SNOW = (function snowfall() {
+    const n = MOBILE ? 240 : 560;
+    const geo = new THREE.BufferGeometry();
+    const arr = new Float32Array(n * 3);
+    const vel = new Float32Array(n * 2);
+    const seed = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = Math.sqrt(Math.random()) * 24.2;
+      const a = Math.random() * Math.PI * 2;
+      arr[i * 3] = Math.sin(a) * r;
+      arr[i * 3 + 1] = 0.4 + Math.random() * 11.2;
+      arr[i * 3 + 2] = Math.cos(a) * r;
+      vel[i * 2] = 0.42 + Math.random() * 0.55;          // 낙하 속도
+      vel[i * 2 + 1] = (Math.random() - 0.5) * 0.5;       // 좌우 흔들림 폭
+      seed[i] = Math.random() * 6.28;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    /* 눈송이 텍스처 */
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const x = c.getContext('2d');
+    const grd = x.createRadialGradient(32, 32, 0, 32, 32, 30);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.45, 'rgba(255,255,255,.85)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = grd;
+    x.fillRect(0, 0, 64, 64);
+    x.strokeStyle = 'rgba(255,255,255,.95)';
+    x.lineWidth = 2.4;
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      x.beginPath();
+      x.moveTo(32, 32);
+      x.lineTo(32 + Math.cos(a) * 21, 32 + Math.sin(a) * 21);
+      x.stroke();
+    }
+    const flakeTex = new THREE.CanvasTexture(c);
+    flakeTex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.PointsMaterial({
+      size: 0.30, map: flakeTex, color: 0xffffff, transparent: true, opacity: 0.9,
+      depthWrite: false, sizeAttenuation: true, fog: true
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    lobbyG.add(pts);
+    animators.push((dt, t) => {
+      const p = geo.attributes.position.array;
+      for (let i = 0; i < n; i++) {
+        const iy = i * 3 + 1;
+        p[iy] -= dt * vel[i * 2];
+        p[i * 3] += Math.sin(t * 0.7 + seed[i]) * dt * vel[i * 2 + 1];
+        p[i * 3 + 2] += Math.cos(t * 0.55 + seed[i] * 1.3) * dt * vel[i * 2 + 1] * 0.9;
+        if (p[iy] < 0.25) {
+          const r = Math.sqrt(Math.random()) * 24.2;
+          const a = Math.random() * Math.PI * 2;
+          p[iy] = 10.6 + Math.random() * 1.4;
+          p[i * 3] = Math.sin(a) * r;
+          p[i * 3 + 2] = Math.cos(a) * r;
+          seed[i] = Math.random() * 6.28;
+        }
+      }
+      geo.attributes.position.needsUpdate = true;
+    });
+    return { pts: pts, mat: mat };
+  })();
+
   // 반딧불이 · 별빛 입자
   const dustCount = MOBILE ? 260 : 460;
   const dustGeo = new THREE.BufferGeometry();
@@ -7256,6 +7702,25 @@
       id: 'strings', lx: -13.6, lz: 9.4, yaw: 0.9, speed: 1.5, emoteY: 1.0,
       patrol: [{ x: -13.4, z: 9.6 }, { x: -10.6, z: 11.6 }, { x: -13.8, z: 12.8 }, { x: -16.0, z: 10.2 }]
     });
+
+  /* 🎄 크리스마스 포인트 — 덤보에게 작은 산타 모자 */
+  (function petXmasHats() {
+    for (let i = 0; i < pets.length; i++) {
+      const p = pets[i];
+      const u = p.obj && p.obj.userData;
+      if (!u || !u.head) continue;
+      if (p.kind === 'elephant') {
+        xmasSantaHat(u.head, { y: 0.30, z: -0.02, s: 1.45, lean: 0.34, leanX: -0.18, rx: -0.06 });
+      } else if (p.kind === 'corgi') {
+        /* 강아지 — 빨간 목도리 한 줄 (산책해도 같이 흔들리도록 몸에 붙인다) */
+        const scarfM = new THREE.MeshStandardMaterial({ color: 0xc22f3c, roughness: 0.95 });
+        const sc = mesh(new THREE.TorusGeometry(0.20, 0.055, 8, 18), scarfM, 0, 0.34, -0.02, p.obj);
+        sc.rotation.x = Math.PI / 2 - 0.06;
+        const tail = box(0.10, 0.22, 0.05, scarfM, 0.11, 0.22, 0.16, p.obj);
+        tail.rotation.z = 0.18;
+      }
+    }
+  })();
   /* =======================================================================
      걷기 · 시점
      ======================================================================= */
@@ -9223,6 +9688,17 @@
     placeSpirit('bangul', '방울이', '💧', { id: 'lobby', lx: -4.38, lz: 8.99, yaw: -1.1, speed: 0.95, halo: 0x9fdcff, nameY: 1.12 });
     placeSpirit('byeori', '별이', '⭐', { id: 'lobby', lx: -10.52, lz: -8.46, yaw: 0.7, speed: 1.2, halo: 0xd8c8ff, nameY: 1.30 });
     placeSpirit('saessak', '새싹이', '🌿', { id: 'lobby', lx: 10.59, lz: -8.37, yaw: -2.1, speed: 0.9, halo: 0xb8e88a, nameY: 1.34 });
+
+    /* 🎄 크리스마스 포인트 — 로비 정령 둘에게 작은 산타 모자 */
+    (function spiritXmasHats() {
+      const hatFor = { chirit: { y: 0.15, s: 0.92, lean: 0.22, leanX: -0.30, rx: -0.34 }, byeori: { y: 0.13, s: 0.86, lean: 0.18, leanX: -0.30, rx: -0.34 } };
+      spiritList.forEach((s) => {
+        const o = hatFor[s.kind];
+        if (!o) return;
+        const head = s.obj && s.obj.userData && s.obj.userData.head;
+        if (head) xmasSantaHat(head, o);
+      });
+    })();
 
     /* 가구와 벽을 피해 갈 수 있는 자리인지 */
     function floorGapAt(x, z) {
