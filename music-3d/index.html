@@ -4349,6 +4349,7 @@
     }
 
     /* --- 기차역 벤치 --- */
+    rugFloor(g, 27, 21, tex(areaRugTexture('#1c2946', '#8fb6e8', 'rgba(222,234,255,.45)'), 1, 1), 0, 1.0, 0.022);
     const bench = new THREE.Group();
     bench.position.set(0, 0, -5.4);
     g.add(bench);
@@ -4361,6 +4362,15 @@
     });
     shadowPlane(8.8, 2.4, 0, 0, bench, 0.42);
     addRoomRect(id, -4.2, 4.2, -6.2, -4.6);
+
+    /* --- 바닥 쿠션 두 개 --- */
+    [[-6.6, 0.6], [6.8, -1.2]].forEach(([cx, cz], i) => {
+      const c = box(2.0, 0.3, 1.9, [M.cushionCream, std({ color: 0x5b7099, roughness: 1 })][i], cx, 0.15, cz, g);
+      c.rotation.y = i ? -0.3 : 0.25;
+      const top = box(1.7, 0.14, 1.6, [std({ color: 0xe7c8d8, roughness: 1 }), M.cushionCream][i], cx, 0.32, cz, g);
+      top.rotation.y = c.rotation.y;
+      addCollider(localToWorld(id, cx, cz).x, localToWorld(id, cx, cz).z, 1.15);
+    });
 
     /* --- 레코드 스피커 --- */
     const spk = new THREE.Group();
@@ -4549,6 +4559,7 @@
   let camYaw = Math.PI, camPitch = 0.32, camDist = PORTRAIT ? 10.4 : 11.2, orbit = 0, actualDist = camDist;
   let walkPath = [], walking = false;
   let goalDist = Infinity;
+  let pendingFace = null;
   let keyState = {};
   let joyX = 0, joyY = 0, joyActive = false;
   let entered = false;
@@ -4689,6 +4700,7 @@
     const free = clampWalkable(dest.x, dest.z);
     // 가구·기둥 안쪽을 눌렀으면 가장 가까운 빈 자리로 걸어간다
     const d = resolvePos(free.x, free.z);
+    pendingFace = null;
     walkPath = pathBetween({ x: player.position.x, z: player.position.z }, d);
     walking = walkPath.length > 0;
     stuckTime = 0;
@@ -4699,6 +4711,7 @@
   function walkToRoom(id) {
     const a = ANCHOR[id];
     walkTo({ x: a.x, z: a.z }, (id === 'lobby' ? LOBBY_META.name : ROOMS[id].name) + ' 쪽으로 걸어갑니다');
+    pendingFace = id === 'lobby' ? null : id;
     $$('.chip').forEach((c) => c.classList.toggle('walking', c.dataset.room === id));
   }
   function stopWalk() {
@@ -5002,6 +5015,12 @@
           walking = false;
           $('walkNote').classList.remove('show');
           $$('.chip').forEach((c) => c.classList.remove('walking'));
+          // 방에 도착하면 방 안쪽을 바라본다
+          if (pendingFace && ROOMS[pendingFace]) {
+            const def = ROOMS[pendingFace];
+            heading = Math.atan2(-Math.sin(def.rot), -Math.cos(def.rot));
+            pendingFace = null;
+          }
           setHint('도착했어요');
         }
       } else {
@@ -5189,6 +5208,11 @@
     setTimeout(() => {
       player.position.set(dest.x, 0, dest.z);
       stopWalk();
+      if (pendingFace && ROOMS[pendingFace]) {
+        const def = ROOMS[pendingFace];
+        heading = Math.atan2(-Math.sin(def.rot), -Math.cos(def.rot));
+      }
+      pendingFace = null;
       const nowRegion = regionOf(player.position, region);
       if (nowRegion !== region) setRegion(nowRegion);
       snapCamera();
