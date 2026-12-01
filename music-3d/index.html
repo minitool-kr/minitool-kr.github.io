@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a14">
 <title>밤의 음악당 — 걸어 다니는 3D 음악당 | 미니툴</title>
-<meta name="description" content="브라우저가 그 자리에서 만드는 소리로 듣는 3D 음악당. 중앙 홀에서 캐릭터로 걸어 다니며 빗소리 창가·재즈 라운지·피아노 룸·클래식 홀·현악 실내악실·이루마 방·일본 애니 OST 홀 일곱 개의 방을 직접 방문하고, 방마다 다른 음악과 환경음을 고르세요.">
+<meta name="description" content="브라우저가 그 자리에서 만드는 소리로 듣는 3D 음악당. 중앙 홀에서 캐릭터로 걸어 다니며 빗소리 창가·재즈 라운지·피아노 룸·클래식 홀·현악 실내악실·이루마 방·지브리 애니 OST 홀 일곱 개의 방을 직접 방문하고, 방마다 다른 음악과 환경음을 고르세요.">
 <meta name="robots" content="noindex, nofollow" />
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -279,33 +279,54 @@
   .guide-note{margin-top:16px;font-size:12px;color:var(--dim);line-height:1.7;border-top:1px solid var(--line-soft);padding-top:13px}
   .guide-note a{color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(169,194,255,.3)}
 
-  /* ---------- 유튜브 미니 플레이어 ---------- */
+  /* ---------- 유튜브 미니 플레이어 — 기본은 화면을 가리지 않는 미니 바 ---------- */
   .ytcard{
     position:fixed;right:14px;bottom:calc(var(--dock-h) + 74px + var(--sab));z-index:9;
-    width:min(316px,calc(100vw - 28px));border-radius:20px;padding:9px;
+    width:min(268px,calc(100vw - 28px));border-radius:16px;padding:8px;
     background:linear-gradient(160deg,rgba(24,20,34,.93),rgba(12,12,22,.94));
     border:1px solid rgba(255,214,230,.20);
     box-shadow:0 18px 50px -18px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.08);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     transform:translateY(14px) scale(.98);opacity:0;pointer-events:none;
-    transition:opacity .32s ease, transform .32s cubic-bezier(.22,.72,.28,1)
+    transition:opacity .32s ease, transform .32s cubic-bezier(.22,.72,.28,1), width .2s ease
   }
   .ytcard.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-  .yt-head{display:flex;align-items:center;gap:8px;padding:2px 3px 8px}
+  .ytcard.min{width:min(210px,calc(100vw - 24px));padding:6px 7px;border-radius:14px}
+  .yt-head{display:flex;align-items:center;gap:7px;padding:1px 1px 7px}
+  .ytcard.min .yt-head{padding:0}
   .yt-disc{
     width:22px;height:22px;border-radius:50%;flex:0 0 auto;
     background:radial-gradient(circle at 50% 50%, #ffd7e8 0 18%, #4a3552 18% 30%, #231a2b 30% 100%);
     box-shadow:0 0 10px 1px rgba(255,180,220,.35);animation:spin 6s linear infinite
   }
+  .ytcard.min .yt-disc{width:18px;height:18px}
   @keyframes spin{to{transform:rotate(360deg)}}
   .yt-meta{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
   .yt-meta b{font-size:11px;font-weight:700;letter-spacing:.02em;color:#ffd0e4}
   .yt-meta span{font-size:12.5px;font-weight:650;color:#f4eeff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .yt-sub{font-size:10.5px;color:var(--dim);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .ytcard.min .yt-meta b,.ytcard.min .yt-sub{display:none}
+  .ytcard.min .yt-meta span{font-size:11.5px}
   .yt-x{
     appearance:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#c9c2da;
     width:24px;height:24px;border-radius:8px;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto
   }
+  .ytcard.min .yt-x{width:22px;height:22px;font-size:11px}
+  .yt-size{
+    appearance:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#c9c2da;
+    width:24px;height:24px;border-radius:8px;font-size:11px;line-height:1;cursor:pointer;flex:0 0 auto
+  }
+  .ytcard.min .yt-size{width:22px;height:22px;font-size:10.5px}
+  .yt-mini-play{display:none}
+  .ytcard.min .yt-mini-play{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    appearance:none;border:none;width:23px;height:23px;border-radius:50%;padding:0;
+    background:linear-gradient(135deg,#ffd9ec,#f0aecb);color:#3a1226;
+    font-family:inherit;font-size:9px;font-weight:800;line-height:1;cursor:pointer
+  }
+  .yt-body{display:block}
+  /* 접힌 상태에서도 재생이 끊기지 않도록 영상 영역은 화면 밖으로 빼지 않고 2px로 유지 */
+  .ytcard.min .yt-body{position:absolute;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}
   .yt-screen{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#05060b;border:1px solid rgba(255,255,255,.07)}
   #ytFrame,#ytFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
   .yt-poster{
@@ -332,6 +353,11 @@
     background:linear-gradient(to top,rgba(8,6,12,.92),rgba(8,6,12,0));pointer-events:none;opacity:0;transition:opacity .3s
   }
   .yt-note.show{opacity:1}
+  .ytcard.min .yt-note{
+    position:fixed;left:auto;right:14px;bottom:calc(var(--dock-h) + 120px + var(--sab));
+    width:min(210px,calc(100vw - 24px));border-radius:10px;padding:6px 8px;
+    background:rgba(10,8,16,.94);border:1px solid rgba(255,214,160,.22);font-size:10px
+  }
   .yt-bar{display:flex;align-items:center;gap:6px;padding:8px 2px 1px}
   .yt-btn{
     appearance:none;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);color:#ded7ee;
@@ -349,13 +375,15 @@
   }
   .yt-reopen[hidden]{display:none}
   @media (max-width:420px){
-    .ytcard{width:min(246px,calc(100vw - 24px));right:12px;bottom:calc(var(--dock-h) + 58px + var(--sab));padding:8px}
+    .ytcard{width:min(216px,calc(100vw - 24px));right:12px;bottom:calc(var(--dock-h) + 58px + var(--sab));padding:7px}
+    .ytcard.min{width:min(190px,calc(100vw - 24px));padding:6px}
     .yt-meta span{font-size:11.5px}
     .yt-sub{font-size:10px}
     .yt-bar{padding-top:6px}
     .yt-btn{height:26px;min-width:30px;font-size:10.5px}
     .yt-btn.main{min-width:46px}
     .yt-reopen{right:12px;bottom:calc(var(--dock-h) + 58px + var(--sab))}
+    .ytcard.min .yt-note{right:12px;bottom:calc(var(--dock-h) + 104px + var(--sab));width:min(196px,calc(100vw - 24px))}
   }
 
   /* ---------- 로딩 / 폴백 ---------- */
@@ -438,10 +466,10 @@
   <button class="chip" type="button" data-room="hall"><span class="em">🎻</span>클래식 홀</button>
   <button class="chip" type="button" data-room="strings"><span class="em">🎼</span>현악 실내악</button>
   <button class="chip" type="button" data-room="yiruma"><span class="em">🌙</span>이루마</button>
-  <button class="chip" type="button" data-room="anime"><span class="em">🌌</span>애니 OST</button>
+  <button class="chip" type="button" data-room="anime"><span class="em">🌌</span>지브리 OST</button>
 </nav>
 
-<div class="ytcard" id="ytCard" aria-label="유튜브 미니 플레이어" aria-live="polite">
+<div class="ytcard min" id="ytCard" aria-label="유튜브 미니 플레이어" aria-live="polite">
   <div class="yt-head">
     <span class="yt-disc" aria-hidden="true"></span>
     <div class="yt-meta">
@@ -449,18 +477,22 @@
       <span id="ytTrackName">River Flows in You</span>
       <span class="yt-sub" id="ytTrackSub">그랜드 피아노</span>
     </div>
+    <button class="yt-mini-play" id="ytMiniPlay" type="button" aria-label="재생 또는 일시정지">▶</button>
+    <button class="yt-size" id="ytSize" type="button" aria-label="플레이어 접기 또는 펼치기" aria-expanded="false" title="접기/펼치기">⤢</button>
     <button class="yt-x" id="ytClose" type="button" aria-label="플레이어 닫기">✕</button>
   </div>
-  <div class="yt-screen">
-    <div id="ytFrame"></div>
-    <div class="yt-poster" id="ytPoster" role="button" tabindex="0" aria-label="영상 재생"><span class="pl"></span></div>
-    <div class="yt-note" id="ytNote"></div>
-  </div>
-  <div class="yt-bar">
-    <button class="yt-btn" id="ytPrev" type="button" aria-label="이전 곡">◀◀</button>
-    <button class="yt-btn main" id="ytToggle" type="button" aria-label="재생 또는 일시정지">▶ 재생</button>
-    <button class="yt-btn" id="ytNext" type="button" aria-label="다음 곡">▶▶</button>
-    <span class="yt-count" id="ytCount">1 / 4</span>
+  <div class="yt-body">
+    <div class="yt-screen">
+      <div id="ytFrame"></div>
+      <div class="yt-poster" id="ytPoster" role="button" tabindex="0" aria-label="영상 재생"><span class="pl"></span></div>
+      <div class="yt-note" id="ytNote"></div>
+    </div>
+    <div class="yt-bar">
+      <button class="yt-btn" id="ytPrev" type="button" aria-label="이전 곡">◀◀</button>
+      <button class="yt-btn main" id="ytToggle" type="button" aria-label="재생 또는 일시정지">▶ 재생</button>
+      <button class="yt-btn" id="ytNext" type="button" aria-label="다음 곡">▶▶</button>
+      <span class="yt-count" id="ytCount">1 / 4</span>
+    </div>
   </div>
 </div>
 <button class="yt-reopen" id="ytReopen" type="button" hidden>🌙 유튜브 다시 켜기</button>
@@ -536,13 +568,13 @@
   <div class="grab"></div>
   <button class="close" type="button" data-close aria-label="닫기">✕</button>
   <h3>이 음악당 걷는 법</h3>
-  <p class="desc">다섯 방은 브라우저가 그 자리에서 소리를 만들고, 이루마·애니 OST 방은 유튜브로 재생합니다.</p>
+  <p class="desc">다섯 방은 브라우저가 그 자리에서 소리를 만들고, 이루마·지브리 OST 방은 유튜브로 재생합니다.</p>
   <ul class="guide-list">
     <li><span class="n">1</span><b>걷기</b> — 바닥을 톡 누르면 그 자리로 막힘 없이 걸어갑니다. PC는 <b>W A S D</b>·방향키(Shift로 빨리), 모바일은 왼쪽 <b>조이스틱</b>도 됩니다.</li>
     <li><span class="n">2</span><b>방 방문</b> — 아래 방 이름을 누르면 문 앞까지 알아서 걸어가고, 문 안으로 들어서면 그 방의 음악으로 <b>2.6초 크로스페이드</b>됩니다. 급하면 <b>바로 이동</b>을 누르세요.</li>
     <li><span class="n">3</span><b>둘러보기</b> — 화면을 끌면 시점이 돌아갑니다. 위아래로 끌면 높낮이가 바뀝니다.</li>
     <li><span class="n">4</span><b>마음</b> — 방마다 한 줄을 남기면 그 자리에 작은 등불이 떠오릅니다. 이 브라우저에만 저장됩니다.</li>
-    <li><span class="n">5</span><b>유튜브 방</b> — 이루마·애니 OST 방에 들어서면 아래에 작은 유튜브 플레이어가 떠요. 곡 전환·닫기가 되고, 방을 나서면 자동으로 멈춥니다.</li>
+    <li><span class="n">5</span><b>유튜브 방</b> — 이루마·지브리 OST 방에 들어서면 오른쪽 아래에 작은 미니 플레이어가 떠요. ⤢ 버튼으로 접고 펼칠 수 있고, 곡 전환·닫기가 되며, 방을 나서면 자동으로 멈춥니다.</li>
     <li><span class="n">6</span><b>잠들기</b> — 믹서에서 15·30·60분 타이머를 걸면 소리가 서서히 줄며 멈춥니다.</li>
   </ul>
   <div class="row" style="margin-top:18px"><b>내 이름</b><span class="v" id="nameState">아바타 머리 위에 표시</span></div>
@@ -1706,10 +1738,10 @@
       { id: '32Q-09b2i40', title: 'Maybe', sub: 'Continuity' }
     ],
     anime: [
-      { id: '-6LPEWKXUkY', title: '인생의 회전목마', sub: '하울의 움직이는 성 · Animenz 편곡' },
-      { id: 'D3tY_b0lbWY', title: '언제나 몇 번이라도', sub: '센과 치히로의 행방불명' },
-      { id: '-J9FuvPmMoI', title: '스파클 (Sparkle)', sub: '너의 이름은. · RADWIMPS' },
-      { id: 'Xs0Lxif1u9E', title: '스즈메', sub: '스즈메의 문단속 · RADWIMPS' }
+      { id: '5u5oCjrIu60', title: '인생의 회전목마', sub: '하울의 움직이는 성 · 피아노' },
+      { id: '7VzMIw--sQQ', title: '언제나 몇 번이라도', sub: '센과 치히로의 행방불명 · 피아노' },
+      { id: 'ZmCZV3yn1A0', title: '바람이 지나가는 길', sub: '이웃집 토토로 · 피아노' },
+      { id: 'S27lTdYA1QI', title: '바다가 보이는 마을', sub: '마녀 배달부 키키 · 피아노' }
     ]
   };
 
@@ -1720,7 +1752,7 @@
     { id: 'hall',    name: '클래식 홀', icon: '🎻', desc: '무대 위의 현악이 천천히 울립니다', tint: 0x35202a, accent: 0xff9bb0, kind: 'synth' },
     { id: 'strings', name: '현악 실내악실', icon: '🎼', desc: '바이올린과 첼로가 주고받는 선율', tint: 0x2c3b34, accent: 0x9fe3c2, kind: 'synth' },
     { id: 'yiruma',  name: '이루마 피아노 룸', icon: '🌙', desc: '달빛과 벚꽃, 유튜브로 듣는 이루마', tint: 0x3a3050, accent: 0xffc4e0, kind: 'yt', videos: YT.yiruma },
-    { id: 'anime',   name: '일본 애니 OST 홀', icon: '🌌', desc: '지브리와 신카이 마코토의 밤', tint: 0x1e2b4a, accent: 0x9ec8ff, kind: 'yt', videos: YT.anime }
+    { id: 'anime',   name: '지브리 애니 OST 홀', icon: '🌌', desc: '지브리 애니메이션의 밤', tint: 0x1e2b4a, accent: 0x9ec8ff, kind: 'yt', videos: YT.anime }
   ];
 
   const ROOMS = {};
@@ -5641,7 +5673,7 @@
   })();
 
   /* =======================================================================
-     🌌 일본 애니 OST 홀 — 유튜브 연결
+     🌌 지브리 애니 OST 홀 — 유튜브 연결
      ======================================================================= */
   (function buildAnime() {
     const id = 'anime';
@@ -6078,7 +6110,7 @@
       addRoomCollider('yiruma', hw - 2.6, 6.0, 0.55);
     })();
 
-    /* 일본 애니 OST 홀 — 별 지도 액자 & 등불 */
+    /* 지브리 애니 OST 홀 — 별 지도 액자 & 등불 */
     (function animeExtra() {
       const g = roomGroups['anime'];
       if (!g) return;
@@ -6168,7 +6200,7 @@
   function rebuildAllLanterns() { Object.keys(lanternGroups).forEach(buildLanterns); }
 
   /* =======================================================================
-     손님 · 동물 친구 — 서로 다른 스타일의 사람 NPC 7명 + 동물 6마리
+     손님 · 동물 친구 — 서로 다른 스타일의 사람 NPC 7명 + 동물 7마리
      ======================================================================= */
   const guests = [];
   const pets = [];
@@ -6327,7 +6359,7 @@
   GUEST_SPECS.forEach(placeGuest);
 
   /* =======================================================================
-     동물 친구 — 낮은 도형으로 만든 아기 고양이·강아지·토끼·부엉이·병아리
+     동물 친구 — 낮은 도형으로 만든 아기 고양이·강아지·토끼·부엉이·병아리·아기 코끼리
      ======================================================================= */
   function makePet(kind, opt) {
     opt = opt || {};
@@ -6344,7 +6376,7 @@
     const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const u = {
       kind: kind, root: root, phase: Math.random() * 6.28,
-      ears: [], eyes: [], legs: [], tail: null, head: null, wings: []
+      ears: [], eyes: [], legs: [], tail: null, head: null, wings: [], cheeks: [], trunk: null
     };
 
     if (kind === 'cat') {
@@ -6615,6 +6647,136 @@
         const dot = sph(0.028, fur2, (i - 1) * 0.07, 0.36 - i * 0.06, 0.24, root, 8, 6);
         dot.scale.set(1, 1, 0.4);
       }
+    } else if (kind === 'elephant') {
+      /* 아기 코끼리 '덤보' — 파스텔블루 통통 몸통 · 커다란 팔랑귀 · 말린 코 · 서커스 모자 */
+      const m = new THREE.Group();
+      m.scale.setScalar(0.86);
+      root.add(m);
+      const cheekM = std({ color: opt.cheek || 0xf7aec2, roughness: 0.95 });
+      const ivory = std({ color: 0xfdf6e4, roughness: 0.62 });
+      const hatM = std({ color: 0xc9bce8, roughness: 0.82 });
+      const hatM2 = std({ color: 0xf6c9d8, roughness: 0.88 });
+      const goldM = std({ color: 0xe8c887, roughness: 0.4, metalness: 0.3 });
+
+      // 몸통 — 통통한 타원
+      sph(0.36, fur, 0, 0.66, 0, m, 22, 18).scale.set(1.02, 1.06, 1.16);
+      sph(0.27, belly, 0, 0.60, 0.15, m, 18, 14).scale.set(0.86, 0.92, 0.74);
+      [-1, 1].forEach((s) => {
+        sph(0.19, fur, 0.20 * s, 0.58, -0.22, m, 14, 12).scale.set(0.9, 0.95, 1.0);
+      });
+      // 짧고 통통한 다리 4개 + 발톱
+      [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sz]) => {
+        const leg = new THREE.Group();
+        leg.position.set(0.185 * sx, 0.34, 0.23 * sz);
+        cyl(0.115, 0.128, 0.30, fur, 0, -0.15, 0, leg, 12);
+        sph(0.128, fur2, 0, -0.30, 0.012, leg, 12, 10).scale.set(1.02, 0.6, 1.16);
+        [-1, 0, 1].forEach((i) => {
+          sph(0.021, belly, i * 0.055, -0.352, 0.115, leg, 6, 6).scale.set(1, 0.7, 1.1);
+        });
+        m.add(leg);
+        u.legs.push(leg);
+      });
+      // 꼬리
+      const tail = new THREE.Group();
+      tail.position.set(0, 0.72, -0.44);
+      m.add(tail);
+      cyl(0.026, 0.020, 0.32, fur2, 0, -0.16, -0.03, tail, 6);
+      sph(0.062, pink, 0, -0.33, -0.05, tail, 10, 8).scale.set(1, 1.3, 1);
+      u.tail = tail;
+      // 머리
+      const head = new THREE.Group();
+      head.position.set(0, 1.06, 0.06);
+      m.add(head);
+      u.head = head;
+      sph(0.30, fur, 0, 0, 0, head, 22, 18).scale.set(1.06, 1.0, 0.98);
+      sph(0.20, fur, 0, 0.13, 0.10, head, 16, 12).scale.set(1.15, 0.8, 0.75);
+      // 커다란 팔랑귀 (분홍 안감)
+      [-1, 1].forEach((s) => {
+        const ear = new THREE.Group();
+        ear.position.set(0.268 * s, 0.005, -0.035);
+        ear.rotation.z = -0.16 * s;
+        ear.rotation.y = -0.22 * s;
+        head.add(ear);
+        sph(0.24, fur, 0.15 * s, 0.02, 0, ear, 18, 14).scale.set(0.52, 1.10, 1.02);
+        sph(0.19, pink, 0.15 * s, 0.02, 0.142, ear, 16, 12).scale.set(0.50, 0.90, 0.56);
+        u.ears.push(ear);
+      });
+      // 반짝이는 눈 — 하이라이트 2개씩
+      [-1, 1].forEach((s) => {
+        const wrap = new THREE.Group();
+        wrap.position.set(0.132 * s, 0.055, 0.263);
+        head.add(wrap);
+        sph(0.052, dark, 0, 0, 0, wrap, 14, 12).scale.set(1, 1.12, 0.62);
+        sph(0.019, white, 0.017 * s, 0.021, 0.030, wrap, 8, 8);
+        sph(0.010, white, -0.015 * s, -0.014, 0.030, wrap, 6, 6);
+        u.eyes.push(wrap);
+      });
+      // 볼터치
+      [-1, 1].forEach((s) => {
+        const b = sph(0.060, cheekM, 0.205 * s, -0.03, 0.205, head, 12, 10);
+        b.scale.set(0.95, 0.62, 0.34);
+        u.cheeks.push(b);
+      });
+      // 말린 코 — 곡선을 따라 가늘어지는 매끈한 관
+      const trunk = new THREE.Group();
+      trunk.position.set(0, 0.02, 0.27);
+      head.add(trunk);
+      const trunkCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.010, 0.010),
+        new THREE.Vector3(0, -0.140, 0.046),
+        new THREE.Vector3(0, -0.252, 0.104),
+        new THREE.Vector3(0, -0.328, 0.184),
+        new THREE.Vector3(0, -0.322, 0.262),
+        new THREE.Vector3(0, -0.276, 0.306)
+      ]);
+      const TSEG = 26, RSEG = 12;
+      const trunkGeo = new THREE.TubeGeometry(trunkCurve, TSEG, 0.116, RSEG, false);
+      (function taperTrunk() {
+        const pos = trunkGeo.attributes.position;
+        const ctr = new THREE.Vector3();
+        for (let i = 0; i <= TSEG; i++) {
+          const u = i / TSEG;
+          trunkCurve.getPointAt(u, ctr);
+          const k = 1 - 0.63 * u;
+          for (let j = 0; j <= RSEG; j++) {
+            const idx = i * (RSEG + 1) + j;
+            pos.setXYZ(idx,
+              ctr.x + (pos.getX(idx) - ctr.x) * k,
+              ctr.y + (pos.getY(idx) - ctr.y) * k,
+              ctr.z + (pos.getZ(idx) - ctr.z) * k);
+          }
+        }
+        trunkGeo.computeVertexNormals();
+      })();
+      trunk.add(new THREE.Mesh(trunkGeo, fur2));
+      sph(0.040, pink, 0, -0.272, 0.312, trunk, 10, 8);
+      u.trunk = trunk;
+      // 작은 상아
+      [-1, 1].forEach((s) => {
+        const tusk = new THREE.Mesh(new THREE.ConeGeometry(0.030, 0.105, 8), ivory);
+        tusk.position.set(0.105 * s, -0.135, 0.235);
+        tusk.rotation.x = Math.PI * 0.96;
+        tusk.rotation.z = 0.28 * s;
+        head.add(tusk);
+      });
+      // 파스텔 민트 목도리 — 목 아래로 또아리처럼
+      const scarfM = std({ color: 0xc6e2d2, roughness: 0.9 });
+      const scarf = mesh(new THREE.TorusGeometry(0.342, 0.070, 8, 26), scarfM, 0, 0.885, 0.01, m);
+      scarf.rotation.x = Math.PI / 2 - 0.06;
+      scarf.scale.set(0.96, 1, 1.08);
+      sph(0.070, scarfM, 0.30, 0.775, 0.215, m, 10, 8).scale.set(1.15, 0.95, 0.75);
+      box(0.095, 0.215, 0.036, scarfM, 0.315, 0.665, 0.225, m).rotation.z = 0.20;
+      box(0.075, 0.150, 0.032, scarfM, 0.395, 0.625, 0.185, m).rotation.z = -0.16;
+      // 작은 서커스풍 모자
+      const hat = new THREE.Group();
+      hat.position.set(0.025, 0.295, -0.015);
+      hat.rotation.z = -0.17;
+      hat.rotation.x = -0.06;
+      head.add(hat);
+      cyl(0.175, 0.185, 0.034, hatM, 0, 0.012, 0, hat, 20);
+      cyl(0.104, 0.135, 0.145, hatM2, 0, 0.098, 0, hat, 18);
+      cyl(0.112, 0.129, 0.030, goldM, 0, 0.058, 0, hat, 18);
+      sph(0.046, hatM, 0, 0.190, 0, hat, 10, 8);
     } else { // bird (병아리)
       const b = sph(0.17, fur, 0, 0.20, 0, root, 18, 14);
       b.scale.set(0.98, 1.05, 1.02);
@@ -6712,6 +6874,31 @@
       if (moving) u.root.position.y = Math.abs(Math.sin(u.phase * 1.6)) * 0.16;
       else u.root.position.y = Math.max(0, Math.sin(t * 2.6)) * 0.03;
       if (u.tail) u.tail.scale.setScalar(1 + Math.sin(t * 6) * 0.05);
+    } else if (k === 'elephant') {
+      // 큰 귀 팔랑팔랑 · 코 살짝 흔들림
+      const flap = Math.sin(t * (moving ? 6.4 : 2.2) + u.phase * 0.45);
+      if (u.ears[0]) { u.ears[0].rotation.z = 0.16 + flap * 0.26; u.ears[0].rotation.y = 0.22 + flap * 0.12; }
+      if (u.ears[1]) { u.ears[1].rotation.z = -0.16 - flap * 0.26; u.ears[1].rotation.y = -0.22 - flap * 0.12; }
+      if (u.trunk) {
+        u.trunk.rotation.x = Math.sin(t * 1.6 + 0.6) * 0.12 + (moving ? Math.sin(u.phase * 2) * 0.07 : 0);
+        u.trunk.rotation.z = Math.sin(t * 1.15 + u.phase * 0.2) * 0.16;
+      }
+      if (u.head) {
+        u.head.rotation.z = Math.sin(t * 1.15) * 0.05;
+        u.head.rotation.x = Math.sin(t * 0.85) * 0.045 + (moving ? 0.03 : 0);
+      }
+      if (u.tail) {
+        u.tail.rotation.y = Math.sin(t * 3.1) * 0.38;
+        u.tail.rotation.x = Math.sin(t * 2.3) * 0.14;
+      }
+      if (moving) {
+        u.legs.forEach((l, i) => { l.rotation.x = Math.sin(u.phase + (i % 2 ? Math.PI : 0)) * 0.50; });
+        u.root.position.y = Math.abs(Math.sin(u.phase * 2)) * 0.045;
+      } else {
+        u.legs.forEach((l) => { l.rotation.x *= 0.86; });
+        u.root.position.y = Math.sin(t * 1.7) * 0.014;
+      }
+      u.root.scale.set(1 + Math.sin(t * 1.9) * 0.008, 1 - Math.sin(t * 1.9) * 0.012, 1);
     } else if (k === 'owl') {
       if (u.head) u.head.rotation.y = Math.sin(t * 0.55) * 0.35;
       if (u.wings[0]) u.wings[0].rotation.z = 0.1 + Math.sin(t * 1.1) * 0.06;
@@ -6728,6 +6915,70 @@
     }
   }
 
+  /* ---------- 동물 이름표 — 캐릭터 이름표와 같은 파스텔 필 배지 ---------- */
+  const PET_TAG_TEX = {};
+  function petNameTexture(text) {
+    const key = String(text || '');
+    if (PET_TAG_TEX[key]) return PET_TAG_TEX[key];
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 128;
+    const g = c.getContext('2d');
+    const W = c.width, H = c.height;
+    const label = key.slice(0, 8);
+    const font = (px) => '800 ' + px + 'px "Apple SD Gothic Neo", Pretendard, "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif';
+    g.clearRect(0, 0, W, H);
+    let fs = 76;
+    g.font = font(fs);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const maxTextW = W - 120;
+    let tw = g.measureText(label).width;
+    if (tw > maxTextW) {
+      fs = Math.max(40, Math.floor(fs * maxTextW / tw));
+      g.font = font(fs);
+      tw = g.measureText(label).width;
+    }
+    const bh = fs + 34;
+    const bw = Math.min(W - 12, Math.max(bh + 26, tw + 78));
+    const x = (W - bw) / 2, y = (H - bh) / 2, r = bh / 2;
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,.6)';
+    g.shadowBlur = 16; g.shadowOffsetY = 5;
+    g.fillStyle = 'rgba(12,11,16,.78)';
+    roundRect(g, x, y, bw, bh, r);
+    g.fill();
+    g.restore();
+    const grd = g.createLinearGradient(0, y, 0, y + bh);
+    grd.addColorStop(0, 'rgba(255,240,218,.80)');
+    grd.addColorStop(0.55, 'rgba(255,206,160,.46)');
+    grd.addColorStop(1, 'rgba(255,190,130,.34)');
+    g.strokeStyle = grd;
+    g.lineWidth = 5;
+    roundRect(g, x + 3, y + 3, bw - 6, bh - 6, (bh - 6) / 2);
+    g.stroke();
+    g.fillStyle = '#fff5e6';
+    g.shadowColor = 'rgba(0,0,0,.45)';
+    g.shadowBlur = 8;
+    g.fillText(label, W / 2, H / 2 + 2, bw - 62);
+    g.shadowBlur = 0;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    t.minFilter = THREE.LinearFilter;
+    PET_TAG_TEX[key] = t;
+    return t;
+  }
+  function petNameTag(text, y, w) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: petNameTexture(text), transparent: true, depthWrite: false, depthTest: true, opacity: 1
+    }));
+    const width = w || 1.7;
+    sp.scale.set(width, width / 4, 1);
+    sp.position.set(0, y, 0);
+    sp.renderOrder = 8;
+    return sp;
+  }
+
   function placePet(kind, opt, where) {
     const p = makePet(kind, opt);
     scene.add(p);
@@ -6738,11 +6989,22 @@
       obj: p, kind: kind, home: where.id, yaw: p.rotation.y,
       path: [], pause: 1.5 + Math.random() * 4, speed: where.speed || 1.6,
       patrol: where.patrol || null, patrolI: 0, nextPatrol: 2 + Math.random() * 5,
-      phase: Math.random() * 6.28, seated: !!where.seated
+      phase: Math.random() * 6.28, seated: !!where.seated, continuous: !!where.continuous,
+      emoteSyms: where.emote || null, emoteCols: where.emoteColor || null
     };
     pet.em = makeEmote(p, where.emoteY || 1.35);
+    if (where.name) p.add(petNameTag(where.name, where.nameY || 1.9, where.nameW));
     pets.push(pet);
-    if (where.solid !== false) addCollider(w.x, w.z, where.r || 0.42);
+    if (where.solid !== false) {
+      if (where.follow) {
+        // 산책하는 동물이므로 충돌체도 같이 움직인다
+        const col = { x: w.x, z: w.z, r: where.r || 0.42 };
+        colliders.push(col);
+        pet.col = col;
+      } else {
+        addCollider(w.x, w.z, where.r || 0.42);
+      }
+    }
     return pet;
   }
 
@@ -6753,6 +7015,19 @@
       patrol: [
         { x: 8.6, z: 2.6 }, { x: 10.4, z: -4.2 }, { x: 3.2, z: -8.2 }, { x: -3.6, z: -8.4 },
         { x: -9.4, z: -2.6 }, { x: -7.6, z: 5.2 }, { x: -0.8, z: 7.6 }
+      ]
+    });
+
+  /* 중앙 로비 — 아기 코끼리 '덤보'가 분수 둘레 카펫을 아장아장 산책 */
+  placePet('elephant', { fur: 0xb9c6dc, fur2: 0xa4b4cc, belly: 0xe9f0fa, pink: 0xf7bccb, cheek: 0xf7aec2 },
+    {
+      id: 'lobby', lx: 5.63, lz: 3.25, yaw: 2.88, speed: 1.05, r: 0.55, follow: true, continuous: true,
+      name: '덤보', nameY: 1.76, nameW: 1.56, emoteY: 2.2,
+      emote: ['🐘', '♥', '♪'], emoteColor: ['#dbe6ff', '#ffc2d2', '#ffe3b0'],
+      patrol: [
+        { x: 5.63, z: 3.25 }, { x: 6.5, z: 0 }, { x: 5.63, z: -3.25 }, { x: 3.25, z: -5.63 },
+        { x: 0, z: -6.5 }, { x: -3.25, z: -5.63 }, { x: -5.63, z: -3.25 }, { x: -6.5, z: 0 },
+        { x: -5.63, z: 3.25 }, { x: -3.25, z: 5.63 }, { x: 0, z: 6.5 }, { x: 3.25, z: 5.63 }
       ]
     });
 
@@ -6805,8 +7080,11 @@
 
   let region = 'lobby';
   let camYaw = Math.PI, camPitch = 0.32, camDist = PORTRAIT ? 10.4 : 11.2, orbit = 0, actualDist = camDist;
+  let orbitVel = 0, pitchVel = 0, camLookInit = false;
+  const camLook = new THREE.Vector3();
   let walkPath = [], walking = false;
   let goalDist = Infinity;
+  let walkSpeed = 0, headingGoal = null;
   let pendingFace = null;
   let keyState = {};
   let joyX = 0, joyY = 0, joyActive = false;
@@ -6966,8 +7244,7 @@
     walking = false; walkPath = [];
     $('walkNote').classList.remove('show');
     $$('.chip').forEach((c) => c.classList.remove('walking'));
-  }
-  const $$ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
+  }  const $$ = (s) => Array.prototype.slice.call(document.querySelectorAll(s));
 
   /* ---------- 조작 ---------- */
   const canvasEl = canvas;
@@ -6988,9 +7265,9 @@
     if (Math.abs(dx) + Math.abs(dy) > 2) pointerMoved = true;
     lastX = e.clientX; lastY = e.clientY;
     if (pointerMoved) {
-      orbit -= dx * 0.0062;
-      camPitch = clamp(camPitch + dy * 0.003, 0.02, 0.72);
-      if (Math.abs(dx) > 3) { /* 드래그로 시점 회전 */ }
+      // 시점 회전은 감도를 낮추고, 손을 떼면 관성으로 천천히 감속한다
+      orbitVel = clamp(orbitVel - dx * 0.0034 * 10, -3.4, 3.4);
+      pitchVel = clamp(pitchVel + dy * 0.0017 * 9, -1.1, 1.1);
     }
   });
   function endPointer(e) {
@@ -7243,14 +7520,19 @@
       const len = Math.hypot(dx, dz) || 1;
       dx /= len; dz /= len;
       const mag = joyActive ? clamp(joyMag * 1.15, 0, 1) : 1;
-      speed = 6.2 * (keyState.shift ? 1.5 : 1) * mag;
-      const step = speed * dt;
+      const targetSpeed = 5.6 * (keyState.shift ? 1.45 : 1) * mag;
+      // 급출발 없이 부드럽게 가속
+      walkSpeed = lerp(walkSpeed, targetSpeed, 1 - Math.exp(-4.6 * dt));
+      speed = walkSpeed;
+      const step = walkSpeed * dt;
       if (step > 0.0001) {
         const mv = moveBy(dx * step, dz * step);
         moving = mv > step * 0.2;
       }
-      heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-16 * dt));
+      headingGoal = null;
+      heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-6.5 * dt));
     } else if (walking && walkPath.length) {
+      headingGoal = null;
       const tgt = walkPath[0];
       let dx = tgt.x - p.x, dz = tgt.z - p.z;
       const d = Math.hypot(dx, dz);
@@ -7263,18 +7545,21 @@
           walking = false;
           $('walkNote').classList.remove('show');
           $$('.chip').forEach((c) => c.classList.remove('walking'));
-          // 방에 도착하면 방 안쪽을 바라본다
+          // 방에 도착하면 방 안쪽을 부드럽게 바라본다
           if (pendingFace && ROOMS[pendingFace]) {
             const def = ROOMS[pendingFace];
-            heading = Math.atan2(-Math.sin(def.rot), -Math.cos(def.rot));
+            headingGoal = Math.atan2(-Math.sin(def.rot), -Math.cos(def.rot));
             pendingFace = null;
           }
           setHint('도착했어요');
         }
       } else {
         dx /= d; dz /= d;
-        speed = 6.4;
-        const step = speed * dt;
+        // 목표에 가까울수록 천천히, 출발은 부드럽게
+        const targetSpeed = Math.min(5.6, Math.max(1.0, d * 2.2));
+        walkSpeed = lerp(walkSpeed, targetSpeed, 1 - Math.exp(-4.0 * dt));
+        speed = walkSpeed;
+        const step = walkSpeed * dt;
         const mv = moveBy(dx * step, dz * step);
         moving = mv > step * 0.25;
         // 목표에 가까워지지 않으면 막힌 것으로 본다 (기물에 걸려 빙 도는 경우 포함)
@@ -7286,14 +7571,23 @@
           if (walkPath.length > 1) walkPath.shift();
           else { walking = false; $('walkNote').classList.remove('show'); setHint('길이 살짝 막혔어요. 다른 곳을 눌러 보세요.'); }
         }
-        heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-13 * dt));
+        heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-5.5 * dt));
       }
     } else {
       speed = 0;
+      walkSpeed = lerp(walkSpeed, 0, 1 - Math.exp(-6.0 * dt));
+      if (walkSpeed < 0.02) walkSpeed = 0;
+    }
+
+    // 도착 후 방 안쪽 보기 — 휙 돌지 않고 천천히
+    if (headingGoal !== null) {
+      heading = lerpAngle(heading, headingGoal, 1 - Math.exp(-3.0 * dt));
+      const diff = Math.atan2(Math.sin(headingGoal - heading), Math.cos(headingGoal - heading));
+      if (Math.abs(diff) < 0.04) { heading = headingGoal; headingGoal = null; }
     }
 
     player.rotation.y = heading;
-    animateKid(player, moving, dt, speed, t);
+    animateKid(player, walkSpeed > 0.15 || moving, dt, walkSpeed, t);
     const bobY = player.userData.root.position.y;
     playerShadow.position.y = 0.02 - bobY * 0.35;
 
@@ -7309,11 +7603,22 @@
       camera.lookAt(o[3], o[4], o[5]);
       return;
     }
+    // 드래그 관성 — 누르고 있는 동안은 부드럽게 따라가고, 뗀 뒤에는 천천히 미끄러진다
+    if (Math.abs(orbitVel) > 0.0002 || Math.abs(pitchVel) > 0.0002) {
+      orbit += orbitVel * dt;
+      camPitch = clamp(camPitch + pitchVel * dt, 0.02, 0.72);
+      const decay = Math.exp(-(pointerDown ? 7.0 : 2.2) * dt);
+      orbitVel *= decay;
+      pitchVel *= decay;
+    } else {
+      orbitVel = 0;
+      pitchVel = 0;
+    }
     if (!pointerDown && (walking || joyActive || keyState['w'] || keyState['a'] || keyState['s'] || keyState['d'])) {
-      orbit *= Math.exp(-2.0 * dt);
+      orbit *= Math.exp(-1.4 * dt);
     }
     const targetYaw = heading + orbit;
-    camYaw = lerpAngle(camYaw, targetYaw, 1 - Math.exp(-6.5 * dt));
+    camYaw = lerpAngle(camYaw, targetYaw, 1 - Math.exp(-3.2 * dt));
 
     const focus = new THREE.Vector3(player.position.x, 1.78, player.position.z);
     const off = new THREE.Vector3(
@@ -7326,15 +7631,19 @@
     camRay.far = camDist + 0.8;
     const hits = camRay.intersectObjects(wallMeshes, false);
     if (hits.length) want = Math.max(2.2, hits[0].distance - 0.5);
-    actualDist = lerp(actualDist, want, 1 - Math.exp(-(want < actualDist ? 26 : 5) * dt));
+    actualDist = lerp(actualDist, want, 1 - Math.exp(-(want < actualDist ? 14 : 3.2) * dt));
 
     const camPos = new THREE.Vector3(
       focus.x + off.x * actualDist,
       Math.max(0.9, focus.y + off.y * actualDist),
       focus.z + off.z * actualDist
     );
-    camera.position.lerp(camPos, 1 - Math.exp(-18 * dt));
-    camera.lookAt(focus.x, focus.y + 0.2, focus.z);
+    camera.position.lerp(camPos, 1 - Math.exp(-8.5 * dt));
+    // 보는 지점도 따로 부드럽게 따라가서 화면이 튀지 않게
+    const lookAt = new THREE.Vector3(focus.x, focus.y + 0.2, focus.z);
+    if (!camLookInit) { camLook.copy(lookAt); camLookInit = true; }
+    camLook.lerp(lookAt, 1 - Math.exp(-7.5 * dt));
+    camera.lookAt(camLook);
   }
 
   function updateGuests(dt, t) {
@@ -7390,7 +7699,8 @@
   function updatePets(dt, t) {
     pets.forEach((pet) => {
       const obj = pet.obj;
-      if (pet.em) updateEmote(pet.em, dt, ['♥', '♪', '✧'], ['#ffc2d2', '#ffe3b0', '#e0e8ff'], 0.42);
+      if (pet.col) { pet.col.x = obj.position.x; pet.col.z = obj.position.z; }
+      if (pet.em) updateEmote(pet.em, dt, pet.emoteSyms || ['♥', '♪', '✧'], pet.emoteCols || ['#ffc2d2', '#ffe3b0', '#e0e8ff'], 0.42);
       if (!pet.patrol) {
         animatePet(obj, dt, t, false);
         return;
@@ -7403,7 +7713,7 @@
           const node = pet.patrol[pet.patrolI];
           const w = pet.home === 'lobby' ? node : localToWorld(pet.home, node.x, node.z);
           pet.path = [{ x: w.x, z: w.z }];
-          pet.pause = 2 + Math.random() * 5;
+          pet.pause = pet.continuous ? 0.6 + Math.random() * 1.6 : 2 + Math.random() * 5;
         }
         return;
       }
@@ -7412,7 +7722,7 @@
       const d = Math.hypot(dx, dz);
       if (d < 0.3) {
         pet.path.length = 0;
-        pet.pause = 2.5 + Math.random() * 5;
+        pet.pause = pet.continuous ? 0.5 + Math.random() * 1.4 : 2.5 + Math.random() * 5;
         return;
       }
       dx /= d; dz /= d;
@@ -7499,6 +7809,9 @@
       Math.max(0.95, 1.78 + off.y * actualDist),
       player.position.z + off.z * actualDist
     );
+    camLookInit = false;
+    orbitVel = 0;
+    pitchVel = 0;
   }
   function fastTravel() {
     if (!walkPath.length) return;
@@ -7695,7 +8008,7 @@
   });
 
   /* =======================================================================
-     유튜브 미니 플레이어 (이루마 · 일본 애니 OST 방)
+     유튜브 미니 플레이어 (이루마 · 지브리 애니 OST 방)
      ======================================================================= */
   const ytCard = $('ytCard');
   const ytFrameHost = $('ytFrame');
@@ -7741,6 +8054,25 @@
     ytIsPlaying = playing;
     const b = $('ytToggle');
     if (b) b.textContent = playing ? '❚❚ 멈춤' : '▶ 재생';
+    const m = $('ytMiniPlay');
+    if (m) {
+      m.textContent = playing ? '❚❚' : '▶';
+      m.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    }
+  }
+
+  /* 미니 바 ↔ 펼친 플레이어 */
+  function ytSetMinimized(min) {
+    ytCard.classList.toggle('min', !!min);
+    const b = $('ytSize');
+    if (b) {
+      b.textContent = min ? '⤢' : '⤡';
+      b.setAttribute('aria-expanded', String(!min));
+      b.setAttribute('aria-label', min ? '플레이어 펼치기' : '플레이어 접기');
+    }
+    if (!min && ytPlayer && ytPlayer.setSize) {
+      try { ytPlayer.setSize('100%', '100%'); } catch (e) {}
+    }
   }
 
   function ytSetPoster(videoId) {
@@ -7876,6 +8208,9 @@
   });
   ytReopenBtn.addEventListener('click', () => { if (ytRoomId) ytOpen(ytRoomId); });
   $('ytToggle').addEventListener('click', ytToggle);
+  if ($('ytMiniPlay')) $('ytMiniPlay').addEventListener('click', ytToggle);
+  if ($('ytSize')) $('ytSize').addEventListener('click', () => ytSetMinimized(!ytCard.classList.contains('min')));
+  ytSetMinimized(true);
   $('ytPoster').addEventListener('click', () => {
     if (!ytPlayer) { ytPlayTrack(ytTrackIdx, true); return; }
     try { ytPlayer.playVideo(); ytSetToggleLabel(true); } catch (e) {}
@@ -8063,7 +8398,7 @@
   }, 240);
 
   window.MusicHallScene = {
-    player, scene, camera, renderer, guests, colliders, walls: wallMeshes,
+    player, scene, camera, renderer, guests, pets, colliders, walls: wallMeshes,
     region: () => region,
     setPose: (x, z, h) => {
       player.position.set(x, 0, z);
