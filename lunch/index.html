@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF4EE">
+<title>오늘 뭐 먹지? 점심·회식 메뉴 룰렛 | 미니툴</title>
+<meta name="description" content="점심 메뉴 고르기, 이제 고민 끝. 직장인 점심·연말 회식·비 오는 날 해장까지 상황에 맞는 메뉴를 골라 룰렛으로 돌려 보세요. 빼고 싶은 메뉴는 체크 해제, 먹고 싶은 메뉴는 직접 추가하고 최근 뽑은 메뉴 기록까지 남겨 드립니다.">
+<meta name="keywords" content="점심 메뉴 추천, 메뉴 룰렛, 오늘 뭐 먹지, 회식 메뉴, 점심 메뉴 고르기, 룰렛 돌리기, 메뉴 추천 사이트, 직장인 점심, 해장 메뉴, 점심 룰렛">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://minitool.kr/lunch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="오늘 뭐 먹지? 점심·회식 메뉴 룰렛">
+<meta property="og:description" content="상황에 맞는 메뉴만 골라 룰렛 한 번. 직장인 점심부터 연말 회식, 비 오는 날 해장까지 56가지 메뉴 중 오늘의 한 끼를 뽑아 드려요.">
+<meta property="og:url" content="https://minitool.kr/lunch/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미니툴 · 점심·회식 메뉴 룰렛">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:image:alt" content="미니툴 · 점심·회식 메뉴 룰렛">
+<meta name="twitter:title" content="오늘 뭐 먹지? 점심·회식 메뉴 룰렛">
+<meta name="twitter:description" content="직장인 점심·연말 회식·비 오는 날 해장까지, 상황에 맞는 메뉴를 룰렛으로 뽑아 보세요.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "룰렛에 나오는 메뉴를 제가 정할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '메뉴 고치기'에서 목록의 메뉴를 누르면 후보에서 빠지고, 직접 입력해 새 메뉴를 추가할 수도 있습니다. 바꾼 목록은 이 기기의 브라우저에 저장돼 다음에 다시 열어도 그대로 유지됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회식 메뉴도 고를 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상황 칩에서 '연말 회식·저녁'을 고르면 삼겹살, 곱창, 회, 양꼬치, 이자카야 안주처럼 여럿이 앉기 좋은 메뉴만 남습니다. '직장인 점심'은 혼자서도 빠르게 먹는 메뉴, '비 오는 날·해장'은 국물 요리 위주로 좁혀집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "뽑은 결과로 주변 맛집을 바로 찾을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 카드의 '주변 맛집 찾기' 버튼을 누르면 네이버 지도에서 그 메뉴의 맛집 검색 결과가 열립니다. 회사 근처든 집 근처든 지도에서 위치를 옮기면 바로 주변 식당을 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "뽑은 메뉴 기록이 남나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최근에 뽑은 메뉴 10개가 시각과 함께 기록됩니다. 기록은 서버로 전송되지 않고 이 기기의 브라우저에만 저장되며, '기록 지우기'를 누르거나 브라우저 데이터를 지우면 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "메뉴 목록이 비어 있다고 나옵니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필터와 제외 설정이 겹치면 남는 후보가 없을 수 있습니다. '메뉴 고치기'의 '모두 다시 넣기'를 누르거나 음식 종류·상황 칩을 '전체'로 바꾸면 됩니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/tool.css">
+<style>
+  :root{--blue:#E8563F;--blue-d:#B43A24;--blue-soft:#FDECE7;--bg:#FDF4EE}
+  .hero h1{word-break:keep-all}
+
+  /* ---------- 룰렛 ---------- */
+  .wheel-card{padding:18px 14px 20px}
+  .wheel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+  .wheel-count{font-size:12.5px;font-weight:700;color:var(--sub)}
+  .wheel-count b{color:var(--blue-d);font-weight:800}
+  .wheel-stage{position:relative;width:100%;max-width:340px;margin:10px auto 0}
+  .wheel-stage::after{
+    content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:18px;border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(122,46,18,.22),rgba(122,46,18,0) 72%);
+    pointer-events:none;
+  }
+  #wheel{display:block;width:100%;height:auto;aspect-ratio:1/1;touch-action:manipulation;border-radius:50%}
+  .pointer{
+    position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;z-index:3;
+    border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #7A2E12;
+    filter:drop-shadow(0 3px 5px rgba(122,46,18,.35));
+  }
+  .pointer::after{
+    content:"";position:absolute;top:-11px;left:-8px;width:16px;height:16px;border-radius:50%;
+    background:#FFF6EF;border:3px solid #7A2E12;
+  }
+  .hub{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:31%;min-width:74px;aspect-ratio:1/1;border-radius:50%;border:0;
+    background:linear-gradient(160deg,#FFF9F3,#FFE7DA);
+    box-shadow:0 6px 16px rgba(122,46,18,.28),inset 0 0 0 3px #fff,0 0 0 4px rgba(122,46,18,.14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-weight:900;color:#8A3018;letter-spacing:-.03em;line-height:1.05;z-index:2;
+    transition:transform .12s ease;
+  }
+  .hub b{font-size:15px}
+  .hub small{font-size:9.5px;font-weight:800;color:#B4735C;letter-spacing:0}
+  .hub:active{transform:translate(-50%,-50%) scale(.96)}
+  .hub[disabled]{opacity:.72;cursor:default}
+  .spin-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;
+    border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:900;letter-spacing:-.02em;color:#fff;
+    background:linear-gradient(135deg,#F0703F,#D8452A);box-shadow:0 8px 20px -8px rgba(216,69,42,.75);
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .spin-btn:active{transform:translateY(1px) scale(.995);box-shadow:0 4px 12px -8px rgba(216,69,42,.75)}
+  .spin-btn[disabled]{filter:saturate(.6);opacity:.75}
+  .wheel-note{margin-top:10px;text-align:center;font-size:11.5px;color:var(--tert);line-height:1.5}
+
+  /* ---------- 필터 ---------- */
+  .filter-group{margin-top:12px}
+  .filter-group:first-of-type{margin-top:6px}
+  .filter-label{font-size:11.5px;font-weight:800;color:var(--tert);letter-spacing:.02em;margin-bottom:7px}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px}
+  .fchip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;
+    font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.02em;transition:all .14s;
+  }
+  .fchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px -6px rgba(232,86,63,.9)}
+  .fchip:active{transform:scale(.97)}
+
+  /* ---------- 결과 ---------- */
+  .result-card{position:relative;overflow:hidden}
+  .result-empty{padding:16px 4px 8px;text-align:center;color:var(--tert);font-size:13px;line-height:1.6}
+  .result-empty .big{font-size:34px;line-height:1;display:block;margin-bottom:8px}
+  .res{animation:pop .42s cubic-bezier(.2,1.1,.4,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  .res-top{display:flex;align-items:center;gap:12px}
+  .res-emoji{
+    width:58px;height:58px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(150deg,#FFF1E6,#FFDCC9);box-shadow:inset 0 0 0 1px rgba(232,86,63,.12);
+  }
+  .res-label{font-size:11.5px;font-weight:800;color:var(--blue-d);letter-spacing:.04em}
+  .res-name{font-size:26px;font-weight:900;letter-spacing:-.035em;line-height:1.22;margin-top:2px;word-break:keep-all}
+  .res-why{margin-top:12px;border-radius:14px;padding:13px 14px;background:var(--blue-soft);font-size:13.5px;font-weight:700;color:#8A3018;line-height:1.55;letter-spacing:-.01em}
+  .res-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .res-tags span{font-size:11px;font-weight:800;color:#8A5A44;background:#F8F1EC;padding:4px 9px;border-radius:8px}
+  .res-actions{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:14px}
+  .rbtn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 10px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;border:1px solid var(--line);background:#fff;color:var(--blue-d);
+    text-decoration:none;transition:background .14s;
+  }
+  .rbtn:active{background:var(--blue-soft)}
+  .rbtn.primary{background:var(--blue);border-color:var(--blue);color:#fff;grid-column:1/-1;padding:14px}
+  .rbtn.primary:active{background:var(--blue-d)}
+  .rbtn.map{background:#03C75A;border-color:#03C75A;color:#fff;grid-column:1/-1}
+  .rbtn.map:active{background:#02A94C}
+
+  /* ---------- 히스토리 ---------- */
+  .hist-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hist-clear{border:0;background:none;font-size:11.5px;font-weight:800;color:var(--tert);text-decoration:underline;padding:4px}
+  .hist{display:grid;gap:1px;margin-top:12px;background:var(--line);border-radius:14px;overflow:hidden}
+  .hist-row{background:#fff;display:flex;align-items:center;gap:9px;padding:11px 13px;font-size:13px}
+  .hist-row .e{font-size:16px;line-height:1}
+  .hist-row .n{font-weight:800;letter-spacing:-.02em}
+  .hist-row .t{margin-left:auto;font-size:11px;font-weight:700;color:var(--tert);white-space:nowrap}
+  .hist-empty{margin-top:12px;padding:16px 4px;text-align:center;font-size:12.5px;color:var(--tert)}
+
+  /* ---------- 메뉴 고치기 ---------- */
+  .menugrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .mpill{
+    display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:7px 11px;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em;transition:all .14s;
+  }
+  .mpill[aria-pressed="false"]{background:#F4F6F8;border-style:dashed;border-color:#D8DEE6;color:#A6AEB9;text-decoration:line-through}
+  .mpill .x{color:#C0483A;font-weight:900;text-decoration:none;margin-left:2px}
+  .addrow{display:flex;gap:6px;margin-top:12px}
+  .addrow input{
+    flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;
+    font-size:13px;font-weight:700;outline:none;
+  }
+  .addrow input:focus{border-color:var(--blue)}
+  .addrow button{
+    flex:0 0 auto;border:0;border-radius:12px;padding:0 16px;font-size:13px;font-weight:900;color:#fff;
+    background:var(--blue);letter-spacing:-.02em;
+  }
+  .reset-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .reset-row .hint{font-size:11.5px;color:var(--tert);font-weight:600}
+  .reset-row button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:11.5px;font-weight:800;color:var(--sub)}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
+    background:rgba(33,22,18,.94);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;
+    padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s ease;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:920px){
+    .wheel-stage{max-width:380px}
+    .res-name{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 점심 메뉴 룰렛</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">점심 · 회식 메뉴</span>
+    <h1>오늘 뭐 먹지?<br>메뉴 룰렛</h1>
+    <p>상황에 맞는 메뉴만 남기고 한 번 돌려 보세요.<br>빼고 싶은 건 빼고, 먹고 싶은 건 직접 넣을 수 있어요.</p>
+  </header>
+
+  <div class="layout">
+    <!-- ================= 왼쪽: 필터 ================= -->
+    <div class="col col-left">
+      <section class="card" aria-labelledby="filterTitle">
+        <h2 class="card-title" id="filterTitle">먼저 좁혀 볼까요</h2>
+        <p class="card-desc">오늘 상황과 당기는 음식 종류를 골라 주세요.</p>
+
+        <div class="filter-group">
+          <p class="filter-label">상황</p>
+          <div class="fchips" id="chipScene" role="group" aria-label="상황 필터">
+            <button type="button" class="fchip" data-scene="all" aria-pressed="true">전체</button>
+            <button type="button" class="fchip" data-scene="lunch" aria-pressed="false">직장인 점심</button>
+            <button type="button" class="fchip" data-scene="dinner" aria-pressed="false">연말 회식·저녁</button>
+            <button type="button" class="fchip" data-scene="rain" aria-pressed="false">비 오는 날·해장</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <p class="filter-label">음식 종류</p>
+          <div class="fchips" id="chipKind" role="group" aria-label="음식 종류 필터">
+            <button type="button" class="fchip" data-kind="all" aria-pressed="true">전체</button>
+            <button type="button" class="fchip" data-kind="korean" aria-pressed="false">한식</button>
+            <button type="button" class="fchip" data-kind="chinese" aria-pressed="false">중식</button>
+            <button type="button" class="fchip" data-kind="japanese" aria-pressed="false">일식</button>
+            <button type="button" class="fchip" data-kind="western" aria-pressed="false">양식</button>
+            <button type="button" class="fchip" data-kind="snack" aria-pressed="false">분식</button>
+            <button type="button" class="fchip" data-kind="asian" aria-pressed="false">아시안</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="menuTitle">
+        <h2 class="card-title" id="menuTitle">메뉴 고치기</h2>
+        <p class="card-desc" id="poolDesc">후보 56개 · 눌러서 빼고, 직접 추가하세요.</p>
+
+        <details class="fold" open>
+          <summary>후보 메뉴 보기 <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="fold-body">
+            <div class="menugrid" id="menuGrid"></div>
+            <div class="addrow">
+              <input id="addInput" type="text" maxlength="20" placeholder="예: 쌀국수, 회사 앞 김밥" aria-label="추가할 메뉴 이름">
+              <button type="button" id="addBtn">추가</button>
+            </div>
+            <div class="reset-row">
+              <span class="hint">바꾼 목록은 이 기기에 저장돼요.</span>
+              <button type="button" id="resetBtn">모두 다시 넣기</button>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- ================= 오른쪽: 룰렛 + 결과 ================= -->
+    <div class="col col-right">
+      <section class="card wheel-card" aria-labelledby="wheelTitle">
+        <div class="wheel-head">
+          <h2 class="card-title" id="wheelTitle">룰렛</h2>
+          <p class="wheel-count" id="poolCount">후보 <b>56</b>개</p>
+        </div>
+        <div class="wheel-stage">
+          <span class="pointer" aria-hidden="true"></span>
+          <canvas id="wheel" role="img" aria-label="메뉴 룰렛"></canvas>
+          <button type="button" class="hub" id="hub" aria-label="룰렛 돌리기"><b>GO</b><small>돌리기</small></button>
+        </div>
+        <button type="button" class="spin-btn" id="spinBtn">🎯 오늘의 메뉴 뽑기</button>
+        <p class="wheel-note" id="wheelNote">칩을 고르면 후보가 줄어들어요 · 결과는 무작위로 뽑혀요</p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="resTitle" aria-live="polite">
+        <h2 class="visually-hidden" id="resTitle">오늘의 메뉴</h2>
+        <div id="resultBox">
+          <div class="result-empty">
+            <span class="big">🍽️</span>
+            아직 뽑은 메뉴가 없어요.<br>룰렛을 한 번 돌려 볼까요?
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="histTitle">
+        <div class="hist-head">
+          <h2 class="card-title" id="histTitle">최근 뽑은 메뉴</h2>
+          <button type="button" class="hist-clear" id="histClear">기록 지우기</button>
+        </div>
+        <div id="histBox"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= 안내 ================= -->
+  <div class="faq-wrap">
+    <h2 class="faq-head">이렇게 쓰면 좋아요</h2>
+    <p class="faq-sub">점심시간 5분을 아껴 주는 작은 습관</p>
+    <div class="card" style="padding:18px 16px">
+      <ul class="bullets" style="margin-top:0">
+        <li><b>팀 점심 정할 때</b> — 상황 칩에서 '직장인 점심'을 고르고 돌린 뒤 결과를 단톡방에 그대로 붙여 넣으세요. 의견 모으는 시간이 사라져요.</li>
+        <li><b>연말 회식 자리</b> — '연말 회식·저녁'으로 좁히면 고기·술안주 메뉴만 남습니다. 2차까지 생각나면 한 번 더 돌려 보세요.</li>
+        <li><b>비 오는 날</b> — '비 오는 날·해장'에는 국물 요리가 모여 있어요. 어제 마신 날에도 유용합니다.</li>
+        <li><b>입맛이 까다로운 날</b> — 안 당기는 메뉴는 눌러서 빼 두면 다음부터 안 나옵니다. 저장되니 매일 다시 고칠 필요가 없어요.</li>
+      </ul>
+    </div>
+
+    <h2 class="faq-head">자주 묻는 질문</h2>
+    <p class="faq-sub">룰렛을 쓰다가 궁금한 점</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span class="qm">Q</span><span>룰렛에 나오는 메뉴를 제가 정할 수 있나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">네. <b>메뉴 고치기</b>에서 목록의 메뉴를 누르면 후보에서 빠지고, 직접 입력해 새 메뉴를 추가할 수도 있어요. 바꾼 목록은 이 기기의 브라우저에 저장돼 다음에 다시 열어도 그대로 남습니다.</p>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>회식 메뉴도 고를 수 있나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">상황 칩에서 <b>연말 회식·저녁</b>을 고르면 삼겹살·곱창·회·양꼬치·이자카야 안주처럼 여럿이 앉기 좋은 메뉴만 남아요. <b>직장인 점심</b>은 혼자서도 빠르게 먹는 메뉴, <b>비 오는 날·해장</b>은 국물 요리 위주로 좁혀집니다.</p>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>뽑은 결과로 주변 맛집을 바로 찾을 수 있나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">결과 카드의 <b>주변 맛집 찾기</b> 버튼을 누르면 네이버 지도에서 그 메뉴의 맛집 검색 결과가 열려요. 지도에서 위치를 회사나 집 근처로 옮기면 바로 주변 식당을 볼 수 있습니다.</p>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>뽑은 메뉴 기록이 남나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">최근에 뽑은 메뉴 <b>10개</b>가 시각과 함께 기록돼요. 기록은 서버로 전송되지 않고 이 기기의 브라우저에만 저장되며, <b>기록 지우기</b>를 누르거나 브라우저 데이터를 지우면 사라집니다.</p>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>메뉴 목록이 비어 있다고 나옵니다.</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">필터와 제외 설정이 겹치면 남는 후보가 없을 수 있어요. <b>모두 다시 넣기</b>를 누르거나 음식 종류·상황 칩을 <b>전체</b>로 바꾸면 됩니다.</p>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <strong>알아 두세요</strong>
+      룰렛은 브라우저의 난수로 <b>공평하게</b> 뽑고, 결과를 조작하지 않습니다. 메뉴 목록과 이유 문구는 사이트가 직접 고른 참고용 큐레이션이며, 특정 식당이나 상품을 추천하는 것은 아닙니다. 알레르기·식이 제한이 있다면 결과와 상관없이 꼭 확인해 주세요.
+    </div>
+    <p class="foot">메뉴 목록·기록은 이 기기 안에서만 저장되고 서버로 전송되지 않습니다.</p>
+  </div>
+</main>
+
+<!-- 쿠팡 파트너스 다이나믹 배너 -->
+<section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+  <div class="mt-ad-card">
+    <div class="mt-ad-head">
+      <h2 class="mt-ad-title">점심에 곁들이면 좋은 것들</h2>
+      <span class="mt-ad-tag">광고</span>
+    </div>
+    <div class="mt-ad-slot" id="coupangAdSlot"></div>
+    <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</section>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../coffee/">점심 커피 내기</a></li>
+      <li><a href="../nbbang/">N빵 정산</a></li>
+      <li><a href="../food/">배달 vs 포장</a></li>
+      <li><a href="../dday/">만 나이·D-day</a></li>
+      <li><a href="../holiday-2027/">2027 황금연휴</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="../about.html">미니툴 소개</a> · <a href="../contact.html">문의·제보</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 계산은 서버가 아니라 이 기기 안에서만 이뤄집니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== 데이터 ==================== */
+  var STORE_KEY = 'minitool-lunch-v1';
+
+  var KIND_LABEL = {
+    korean: '한식', chinese: '중식', japanese: '일식',
+    western: '양식', snack: '분식', asian: '아시안'
+  };
+  var SCENE_LABEL = { lunch: '직장인 점심', dinner: '회식·저녁', rain: '비 오는 날·해장' };
+
+  var MENUS = [
+    { n: '김치찌개', e: '🍲', c: 'korean', s: ['lunch', 'rain'], w: '얼큰한 국물에 밥 한 공기, 오후 졸음은 커피로 잡으면 됩니다.' },
+    { n: '된장찌개', e: '🥘', c: 'korean', s: ['lunch'], w: '속이 편한 기본. 회식 다음 날 점심에도 부담이 없어요.' },
+    { n: '순두부찌개', e: '🍲', c: 'korean', s: ['lunch', 'rain'], w: '보글보글 뜨끈한 걸로 스트레스까지 끓여 내려 버리세요.' },
+    { n: '제육볶음', e: '🥩', c: 'korean', s: ['lunch'], w: '매콤한 고기로 단백질을 채우면 오후 집중력이 달라집니다.' },
+    { n: '불고기백반', e: '🍱', c: 'korean', s: ['lunch'], w: '달짝지근한 불고기에 반찬까지, 실패가 없는 선택이에요.' },
+    { n: '비빔밥', e: '🥗', c: 'korean', s: ['lunch'], w: '나물 가득 비벼서 가볍지만 든든하게, 채소도 챙기고요.' },
+    { n: '냉면', e: '🍜', c: 'korean', s: ['lunch'], w: '입안이 확 살아나는 새콤한 한 그릇, 더운 날엔 이거죠.' },
+    { n: '칼국수', e: '🍜', c: 'korean', s: ['lunch', 'rain'], w: '비 오는 날엔 역시 뜨끈한 칼국수. 김치 한 점이면 완성입니다.' },
+    { n: '돼지국밥', e: '🍚', c: 'korean', s: ['lunch', 'rain'], w: '국물에 밥 말아 후루룩, 해장과 점심을 한 번에 해결해요.' },
+    { n: '해장국', e: '🍲', c: 'korean', s: ['rain', 'dinner'], w: '어제의 나를 위해 준비한 한 그릇, 오늘은 회복이 우선이죠.' },
+    { n: '감자탕', e: '🍖', c: 'korean', s: ['dinner', 'rain'], w: '큼직한 뼈에 국물까지, 여럿이 둘러앉기 좋은 메뉴예요.' },
+    { n: '삼겹살', e: '🥓', c: 'korean', s: ['dinner'], w: '회식의 국룰. 고기를 구우면 대화가 저절로 풀립니다.' },
+    { n: '보쌈', e: '🥬', c: 'korean', s: ['dinner'], w: '수육에 김치 한 점, 술 없이도 좋은 회식 자리입니다.' },
+    { n: '닭갈비', e: '🍗', c: 'korean', s: ['dinner', 'lunch'], w: '볶음밥까지 예약된 코스, 회식 메뉴로 안성맞춤이에요.' },
+    { n: '찜닭', e: '🍗', c: 'korean', s: ['lunch', 'dinner'], w: '달콤짭짤한 양념에 당면까지, 여럿이 나눠 먹기 좋아요.' },
+    { n: '부대찌개', e: '🍲', c: 'korean', s: ['dinner', 'rain'], w: '라면 사리까지 넣으면 완성, 여럿이 앉을수록 맛있습니다.' },
+    { n: '곱창', e: '🍢', c: 'korean', s: ['dinner'], w: '회식 2차의 정석. 소주 한잔과 찰떡궁합이에요.' },
+    { n: '순대국', e: '🍲', c: 'korean', s: ['lunch', 'rain'], w: '든든한 국물에 순대까지, 오늘 같은 날 속을 데워 줍니다.' },
+    { n: '백반정식', e: '🍱', c: 'korean', s: ['lunch'], w: '반찬 여럿에 밥 한 공기, 고민될 땐 정석이 답이에요.' },
+    { n: '갈비탕', e: '🍲', c: 'korean', s: ['lunch', 'dinner'], w: '국물까지 쭉 들이켜면 속이 든든, 기운이 필요한 날 좋아요.' },
+    { n: '육개장', e: '🍲', c: 'korean', s: ['lunch', 'rain'], w: '얼큰한 국물로 기운 차리기, 추울수록 잘 맞습니다.' },
+    { n: '찜닭볶음면', e: '🍜', c: 'korean', s: ['lunch'], w: '면과 양념을 같이, 든든함과 재미를 한 번에 챙겨요.' },
+    { n: '짜장면', e: '🍜', c: 'chinese', s: ['lunch'], w: '달콤한 춘장에 면, 모두가 만족하는 무난한 선택이에요.' },
+    { n: '짬뽕', e: '🍲', c: 'chinese', s: ['lunch', 'rain'], w: '불맛 국물로 코가 뻥 뚫리는 맛, 비 오는 날 최고예요.' },
+    { n: '탕수육', e: '🍖', c: 'chinese', s: ['dinner'], w: '바삭한 튀김에 새콤한 소스, 회식 단골 메뉴입니다.' },
+    { n: '마라탕', e: '🌶️', c: 'chinese', s: ['lunch'], w: '취향대로 골라 담는 재미, 매운맛으로 스트레스를 풀어요.' },
+    { n: '양꼬치', e: '🍢', c: 'chinese', s: ['dinner'], w: '꼬치에 맥주 한잔, 회식 분위기 살리기 좋아요.' },
+    { n: '딤섬', e: '🥟', c: 'chinese', s: ['lunch'], w: '하나씩 집어 먹는 재미, 가볍게 즐기기 좋은 점심이에요.' },
+    { n: '초밥', e: '🍣', c: 'japanese', s: ['lunch', 'dinner'], w: '한 점씩 정갈하게, 기분 좋아지는 점심 메뉴입니다.' },
+    { n: '돈까스', e: '🍱', c: 'japanese', s: ['lunch'], w: '바삭한 옷에 두툼한 고기, 오늘은 실패 없는 선택으로.' },
+    { n: '우동', e: '🍜', c: 'japanese', s: ['lunch', 'rain'], w: '따뜻한 국물에 굵은 면, 속이 편해지는 한 그릇이에요.' },
+    { n: '라멘', e: '🍜', c: 'japanese', s: ['lunch', 'rain'], w: '진한 국물 한 모금이면 기분이 풀립니다. 비 오는 날엔 특히요.' },
+    { n: '회(사시미)', e: '🐟', c: 'japanese', s: ['dinner'], w: '술안주로도 식사로도, 회식 자리에 격이 생겨요.' },
+    { n: '이자카야 안주', e: '🍶', c: 'japanese', s: ['dinner'], w: '조금씩 나눠 먹으며 이야기하기 좋은 메뉴 구성입니다.' },
+    { n: '규동', e: '🍚', c: 'japanese', s: ['lunch'], w: '달짝지근한 소고기 덮밥, 빠르고 든든하게 끝내요.' },
+    { n: '파스타', e: '🍝', c: 'western', s: ['lunch', 'dinner'], w: '분위기 있는 점심, 회식 자리에도 무난하게 어울립니다.' },
+    { n: '스테이크', e: '🥩', c: 'western', s: ['dinner'], w: '연말 회식엔 역시 고기 한 점, 한 해 마무리에 어울려요.' },
+    { n: '햄버거', e: '🍔', c: 'western', s: ['lunch'], w: '손에 들고 빠르게, 오후 일정을 생각하면 이만한 게 없어요.' },
+    { n: '샌드위치', e: '🥪', c: 'western', s: ['lunch'], w: '가볍지만 든든, 자리에서 일하며 먹기도 좋습니다.' },
+    { n: '피자', e: '🍕', c: 'western', s: ['dinner'], w: '여럿이 나눠 먹기 좋은 회식 메뉴, 손이 저절로 가요.' },
+    { n: '리조또', e: '🍚', c: 'western', s: ['lunch', 'dinner'], w: '부드럽고 든든한 한 접시, 기분 전환이 필요한 날 좋아요.' },
+    { n: '브런치', e: '🥐', c: 'western', s: ['lunch'], w: '조금 늦은 점심엔 브런치로 여유롭게, 커피까지 곁들여요.' },
+    { n: '떡볶이', e: '🌶️', c: 'snack', s: ['lunch', 'snack'], w: '매콤한 게 당길 때, 가볍게 먹기 좋은 한 끼예요.' },
+    { n: '김밥', e: '🍙', c: 'snack', s: ['lunch'], w: '빠르고 깔끔, 바쁜 점심에 부담 없이 딱입니다.' },
+    { n: '라면', e: '🍜', c: 'snack', s: ['rain'], w: '국물이 생각날 때 가장 확실한 선택, 후루룩 해치워요.' },
+    { n: '쫄면', e: '🍜', c: 'snack', s: ['lunch'], w: '새콤달콤 매콤, 입맛이 없을 때 오히려 잘 넘어갑니다.' },
+    { n: '우동튀김', e: '🍤', c: 'snack', s: ['lunch', 'rain'], w: '국물에 바삭한 튀김까지, 따뜻하게 속을 채워요.' },
+    { n: '토스트', e: '🍞', c: 'snack', s: ['lunch'], w: '출근길처럼 바쁜 날, 손에 쥐고 5분이면 끝나요.' },
+    { n: '쌀국수', e: '🍜', c: 'asian', s: ['lunch', 'rain'], w: '맑은 국물에 향긋한 고수, 가볍지만 든든한 한 그릇이에요.' },
+    { n: '팟타이', e: '🍤', c: 'asian', s: ['lunch'], w: '새콤한 면 요리로 색다른 점심, 기분 전환에 좋아요.' },
+    { n: '인도 카레', e: '🍛', c: 'asian', s: ['lunch'], w: '향신료로 기분 전환, 난에 찍어 먹으면 든든합니다.' },
+    { n: '포케', e: '🥗', c: 'asian', s: ['lunch'], w: '가볍고 산뜻, 몸이 무거운 날 점심으로 딱이에요.' },
+    { n: '샐러드', e: '🥗', c: 'western', s: ['lunch'], w: '몸이 무거울 때 초록으로 리셋, 오후가 가벼워집니다.' },
+    { n: '치킨', e: '🍗', c: 'korean', s: ['dinner'], w: '회식 끝판왕, 시키면 분위기가 최고조로 올라갑니다.' },
+    { n: '닭발', e: '🌶️', c: 'korean', s: ['dinner'], w: '매운맛에 술 한잔, 2차 자리로 제격이에요.' },
+    { n: '도시락', e: '🍱', c: 'korean', s: ['lunch'], w: '나가기 싫은 날, 자리에서 편하게 먹는 실속 선택이에요.' }
+  ];
+
+  var SEG = [
+    { bg: '#E8563F', fg: '#FFFFFF' },
+    { bg: '#FFB877', fg: '#5A2A10' },
+    { bg: '#E8B23A', fg: '#4A3005' },
+    { bg: '#F08A66', fg: '#4A1F12' },
+    { bg: '#D9542F', fg: '#FFFFFF' },
+    { bg: '#FFD08A', fg: '#5A3410' },
+    { bg: '#C2410C', fg: '#FFFFFF' },
+    { bg: '#F6A34C', fg: '#4A2A08' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('wheel');
+  var ctx = canvas.getContext('2d');
+
+  /* ==================== 상태 ==================== */
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return { off: [], custom: [], history: [] };
+      var o = JSON.parse(raw) || {};
+      return {
+        off: Array.isArray(o.off) ? o.off.filter(function (x) { return typeof x === 'string'; }) : [],
+        custom: Array.isArray(o.custom) ? o.custom.filter(function (x) { return typeof x === 'string'; }) : [],
+        history: Array.isArray(o.history) ? o.history.filter(function (x) { return x && x.n; }).slice(0, 10) : []
+      };
+    } catch (e) { return { off: [], custom: [], history: [] }; }
+  }
+  var store = loadStore();
+  var scene = 'all', kind = 'all';
+  var pool = [];
+  var rotation = -Math.PI / 2;
+  var spinning = false;
+  var winnerIdx = -1;
+  var lastResult = null;
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  /* ==================== 목록 계산 ==================== */
+  function findMenu(name) {
+    for (var i = 0; i < MENUS.length; i++) if (MENUS[i].n === name) return MENUS[i];
+    return null;
+  }
+  function allItems() {
+    var list = MENUS.map(function (m) { return m.n; });
+    store.custom.forEach(function (n) { if (list.indexOf(n) < 0) list.push(n); });
+    return list;
+  }
+  function itemInfo(name) {
+    var m = findMenu(name);
+    if (m) return m;
+    return { n: name, e: '🍽️', c: 'custom', s: [], w: '직접 추가한 메뉴예요. 오늘은 이걸로 가시죠!' };
+  }
+  function buildPool() {
+    pool = allItems().filter(function (name) {
+      if (store.off.indexOf(name) >= 0) return false;
+      var m = findMenu(name);
+      if (scene !== 'all') {
+        if (!m || m.s.indexOf(scene) < 0) return false;
+      }
+      if (kind !== 'all') {
+        if (!m || m.c !== kind) return false;
+      }
+      return true;
+    });
+  }
+
+  /* ==================== 렌더 ==================== */
+  function renderCounts() {
+    $('poolCount').innerHTML = '후보 <b>' + pool.length + '</b>개';
+    var total = allItems().length;
+    $('poolDesc').textContent = '후보 ' + pool.length + '개 · 전체 ' + total + '개 · 눌러서 빼고, 직접 추가하세요.';
+  }
+
+  function renderGrid() {
+    var grid = $('menuGrid');
+    grid.innerHTML = '';
+    allItems().forEach(function (name) {
+      var custom = !findMenu(name);
+      var off = store.off.indexOf(name) >= 0;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mpill';
+      b.setAttribute('aria-pressed', off ? 'false' : 'true');
+      b.dataset.name = name;
+      b.dataset.custom = custom ? '1' : '0';
+      b.innerHTML = (custom ? '＋ ' : '') + escapeHTML(name) + (custom ? '<span class="x" aria-hidden="true">×</span>' : '');
+      grid.appendChild(b);
+    });
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ==================== 룰렛 그리기 ==================== */
+  function sizeCanvas() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cssW = canvas.clientWidth || 320;
+    var px = Math.round(cssW * dpr);
+    if (canvas.width !== px) {
+      canvas.width = px;
+      canvas.height = px;
+    }
+    return { w: cssW, dpr: dpr };
+  }
+
+  function drawWheel(rot) {
+    var s = sizeCanvas();
+    var size = s.w;
+    var cx = size / 2, cy = size / 2;
+    var r = size / 2 - 7;
+    ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    var n = pool.length;
+    if (!n) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#F1E6DF';
+      ctx.fill();
+      ctx.fillStyle = '#A38E82';
+      ctx.font = '800 ' + Math.max(11, size * 0.045) + 'px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('후보가 없어요', cx, cy - size * 0.03);
+      ctx.font = '700 ' + Math.max(9, size * 0.032) + 'px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      ctx.fillText('메뉴를 다시 넣어 주세요', cx, cy + size * 0.045);
+      return;
+    }
+
+    var seg = Math.PI * 2 / n;
+    var i, a0, a1, mid, col;
+
+    for (i = 0; i < n; i++) {
+      a0 = i * seg + rot;
+      a1 = a0 + seg;
+      col = SEG[i % SEG.length];
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = col.bg;
+      ctx.fill();
+      if (i === winnerIdx) {
+        ctx.fillStyle = 'rgba(255,255,255,.26)';
+        ctx.fill();
+      }
+    }
+
+    // 경계선
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.lineWidth = 1;
+    for (i = 0; i < n; i++) {
+      a0 = i * seg + rot;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r);
+      ctx.stroke();
+    }
+
+    // 당첨 칸 강조
+    if (winnerIdx >= 0 && winnerIdx < n) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r - 1, winnerIdx * seg + rot, winnerIdx * seg + rot + seg);
+      ctx.closePath();
+      ctx.strokeStyle = '#FFF8F2';
+      ctx.lineWidth = Math.max(2.5, size * 0.011);
+      ctx.stroke();
+    }
+
+    // 라벨
+    var fs = Math.max(7.6, Math.min(13.5, 250 / n + 3.5));
+    if (n > 46) fs = Math.max(7.2, fs);
+    ctx.textBaseline = 'middle';
+    for (i = 0; i < n; i++) {
+      mid = i * seg + rot + seg / 2;
+      col = SEG[i % SEG.length];
+      var flip = Math.cos(mid) < 0; // 왼쪽 절반은 글씨가 거꾸로 보이므로 뒤집어 그린다
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      if (flip) ctx.rotate(Math.PI);
+      ctx.textAlign = flip ? 'left' : 'right';
+      ctx.fillStyle = col.fg;
+      ctx.font = '800 ' + fs.toFixed(1) + 'px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+      var name = pool[i];
+      var maxChars = fs < 9 ? 5 : 8;
+      if (name.length > maxChars) name = name.slice(0, maxChars) + '…';
+      ctx.fillText(name, flip ? -(r - 9) : (r - 9), 0);
+      ctx.restore();
+    }
+
+    // 테두리
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = '#7A2E12';
+    ctx.lineWidth = Math.max(3, size * 0.014);
+    ctx.stroke();
+
+    // 바깥 링
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + size * 0.012, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(122,46,18,.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  /* ==================== 돌리기 ==================== */
+  function rnd(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function spin() {
+    if (spinning) return;
+    if (!pool.length) {
+      toast('후보가 없어요. 메뉴를 다시 넣어 주세요.');
+      return;
+    }
+    spinning = true;
+    winnerIdx = -1;
+    $('spinBtn').disabled = true;
+    $('hub').disabled = true;
+    $('wheelNote').textContent = '돌아가는 중…';
+
+    var n = pool.length;
+    var seg = Math.PI * 2 / n;
+    var win = rnd(n);
+
+    // 포인터는 12시(-90deg). 당첨 칸의 중앙이 포인터에 오도록 회전각을 계산.
+    var midAngle = win * seg + seg / 2;
+    var jitter = (Math.random() - 0.5) * seg * 0.6;
+    var want = -Math.PI / 2 - midAngle - jitter;
+    var turns = 5 + rnd(3);
+    var from = rotation;
+    var delta = ((want - from) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    var to = from + turns * Math.PI * 2 + delta;
+
+    var dur = 3600 + rnd(700);
+    var t0 = null;
+
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      var ease = 1 - Math.pow(1 - t, 4);
+      rotation = from + (to - from) * ease;
+      drawWheel(rotation);
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        rotation = ((to % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        winnerIdx = win;
+        drawWheel(rotation);
+        spinning = false;
+        $('spinBtn').disabled = false;
+        $('hub').disabled = false;
+        $('wheelNote').textContent = '한 번 더 돌리면 다른 메뉴가 나와요';
+        showResult(pool[win]);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ==================== 결과 ==================== */
+  function showResult(name) {
+    var m = itemInfo(name);
+    lastResult = m;
+    var tags = [];
+    if (m.c && KIND_LABEL[m.c]) tags.push(KIND_LABEL[m.c]);
+    (m.s || []).forEach(function (k) { if (SCENE_LABEL[k]) tags.push(SCENE_LABEL[k]); });
+
+    var box = $('resultBox');
+    box.innerHTML =
+      '<div class="res">' +
+        '<div class="res-top">' +
+          '<div class="res-emoji" aria-hidden="true">' + m.e + '</div>' +
+          '<div><p class="res-label">오늘의 메뉴</p><p class="res-name">' + escapeHTML(m.n) + '</p></div>' +
+        '</div>' +
+        '<p class="res-why">' + escapeHTML(m.w) + '</p>' +
+        (tags.length ? '<div class="res-tags">' + tags.map(function (t) { return '<span>' + escapeHTML(t) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="res-actions">' +
+          '<a class="rbtn map" href="' + mapUrl(m.n) + '" target="_blank" rel="noopener nofollow">📍 주변 맛집 찾기</a>' +
+          '<button type="button" class="rbtn" id="copyBtn">📋 결과 복사</button>' +
+          '<button type="button" class="rbtn" id="shareBtn">🔗 공유하기</button>' +
+          '<button type="button" class="rbtn primary" id="againBtn">🎲 다시 돌리기</button>' +
+        '</div>' +
+      '</div>';
+
+    var copyBtn = $('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyResult(m); });
+    var shareBtn = $('shareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', function () { shareResult(m); });
+    var againBtn = $('againBtn');
+    if (againBtn) againBtn.addEventListener('click', spin);
+
+    pushHistory(m.n);
+    if (window.innerWidth < 920) {
+      var card = document.querySelector('.result-card');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function mapUrl(name) {
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' 맛집');
+  }
+  function resultText(m) {
+    return '오늘의 메뉴는 ' + m.e + ' ' + m.n + '!\n' + m.w + '\n미니툴 점심·회식 메뉴 룰렛 → https://minitool.kr/lunch/';
+  }
+  function copyResult(m) {
+    var text = resultText(m);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과를 복사했어요. 단톡방에 붙여 넣어 보세요!');
+      }, function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '결과를 복사했어요. 단톡방에 붙여 넣어 보세요!' : '복사가 안 되면 길게 눌러 복사해 주세요.');
+  }
+  function shareResult(m) {
+    var url = 'https://minitool.kr/lunch/';
+    var text = resultText(m);
+    if (navigator.share) {
+      navigator.share({ title: '오늘의 메뉴: ' + m.n, text: text, url: url }).catch(function () {});
+    } else {
+      copyResult(m);
+    }
+  }
+
+  /* ==================== 기록 ==================== */
+  function pushHistory(name) {
+    store.history = [{ n: name, t: Date.now() }].concat(store.history.filter(function (h) { return h.n !== name; })).slice(0, 10);
+    save();
+    renderHistory();
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    var now = new Date();
+    var p = function (x) { return (x < 10 ? '0' : '') + x; };
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var hm = p(d.getHours()) + ':' + p(d.getMinutes());
+    return sameDay ? '오늘 ' + hm : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm;
+  }
+  function renderHistory() {
+    var box = $('histBox');
+    if (!store.history.length) {
+      box.innerHTML = '<p class="hist-empty">아직 기록이 없어요. 첫 메뉴를 뽑아 보세요 🎲</p>';
+      return;
+    }
+    box.innerHTML = '<div class="hist">' + store.history.map(function (h) {
+      var m = itemInfo(h.n);
+      return '<div class="hist-row"><span class="e" aria-hidden="true">' + m.e + '</span><span class="n">' + escapeHTML(h.n) + '</span><span class="t">' + fmtTime(h.t) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ==================== 토스트 ==================== */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ==================== 이벤트 ==================== */
+  function refresh(redraw) {
+    buildPool();
+    renderCounts();
+    renderGrid();
+    winnerIdx = -1;
+    drawWheel(rotation);
+  }
+
+  $('chipScene').addEventListener('click', function (e) {
+    var b = e.target.closest('.fchip');
+    if (!b) return;
+    scene = b.dataset.scene;
+    Array.prototype.forEach.call(this.querySelectorAll('.fchip'), function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    refresh();
+  });
+  $('chipKind').addEventListener('click', function (e) {
+    var b = e.target.closest('.fchip');
+    if (!b) return;
+    kind = b.dataset.kind;
+    Array.prototype.forEach.call(this.querySelectorAll('.fchip'), function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    refresh();
+  });
+
+  $('menuGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('.mpill');
+    if (!b) return;
+    var name = b.dataset.name;
+    if (b.dataset.custom === '1' && e.target.classList.contains('x')) {
+      store.custom = store.custom.filter(function (n) { return n !== name; });
+      store.off = store.off.filter(function (n) { return n !== name; });
+      save();
+      refresh();
+      toast('추가한 메뉴를 지웠어요.');
+      return;
+    }
+    var idx = store.off.indexOf(name);
+    if (idx >= 0) store.off.splice(idx, 1);
+    else store.off.push(name);
+    save();
+    refresh();
+  });
+
+  function addMenu() {
+    var input = $('addInput');
+    var raw = (input.value || '').trim().replace(/\s+/g, ' ');
+    if (!raw) { input.focus(); return; }
+    var names = raw.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var added = 0;
+    names.forEach(function (name) {
+      name = name.slice(0, 20);
+      if (allItems().indexOf(name) >= 0) {
+        var i = store.off.indexOf(name);
+        if (i >= 0) { store.off.splice(i, 1); added++; }
+        return;
+      }
+      store.custom.push(name);
+      added++;
+    });
+    if (!added) { toast('이미 목록에 있는 메뉴예요.'); input.select(); return; }
+    save();
+    input.value = '';
+    refresh();
+    toast(added + '개 메뉴를 추가했어요. 이제 돌려 보세요!');
+  }
+  $('addBtn').addEventListener('click', addMenu);
+  $('addInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addMenu(); }
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    store.off = [];
+    save();
+    refresh();
+    toast('모든 메뉴를 다시 후보에 넣었어요.');
+  });
+
+  $('histClear').addEventListener('click', function () {
+    store.history = [];
+    save();
+    renderHistory();
+    toast('기록을 지웠어요.');
+  });
+
+  $('spinBtn').addEventListener('click', spin);
+  $('hub').addEventListener('click', spin);
+
+  // 룰렛을 직접 눌러도 돌아가게(모바일에서 자연스럽게)
+  canvas.addEventListener('click', spin);
+
+  window.addEventListener('resize', function () {
+    drawWheel(rotation);
+  });
+
+  /* ==================== 시작 ==================== */
+  refresh();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
