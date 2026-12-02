@@ -4410,10 +4410,10 @@
   /* ---------- 카메라 ---------- */
   function updateCamera(dt) {
     if (overview || performance.now() < overviewUntil) {
-      const want = new THREE.Vector3(0, 64, 48);
+      const want = new THREE.Vector3(0, 80, 58);
       camera.position.lerp(want, 1 - Math.exp(-2.2 * dt));
       if (!camLookInit) { camLook.set(0, 0, 8); camLookInit = true; }
-      camLook.lerp(new THREE.Vector3(0, LAND_H + 1, -1), 1 - Math.exp(-2.8 * dt));
+      camLook.lerp(new THREE.Vector3(0, LAND_H + 1, 4), 1 - Math.exp(-2.8 * dt));
       camera.lookAt(camLook);
       return;
     }
