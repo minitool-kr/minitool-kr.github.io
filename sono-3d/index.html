@@ -603,7 +603,7 @@
   const waterMats = [];
   function water(w, d, color, x, y, z, parent, op) {
     const m = waterMat(color, op);
-    if (m.map) { m.map = m.map.clone(); m.map.needsUpdate = true; m.map.repeat.set(Math.max(4, w / 12), Math.max(4, d / 12)); }
+    if (m.map) { m.map = m.map.clone(); m.map.needsUpdate = true; m.map.repeat.set(Math.max(4, w / 12), Math.max(4, d / 12)); try { renderer.initTexture(m.map); } catch (e0) {} }
     waterMats.push(m);
     const p = ground(w, d, m, x, y, z, parent);
     return p;
@@ -1585,6 +1585,7 @@
     t.repeat.set(Math.max(2, w / 7), Math.max(2, d / 7));
     const m = std({ map: t, color: color === undefined ? 0xffffff : color, roughness: 1 });
     ground(w, d, m, x, y === undefined ? 0 : y, z);
+    try { renderer.initTexture(t); } catch (e0) {}
     return m;
   }
   function landBase(g, tex, key, color) {
