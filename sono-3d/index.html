@@ -249,7 +249,7 @@
     max-height:0;overflow:hidden;transition:max-height .34s ease;
     padding:0 12px;border-top:1px solid transparent
   }
-  .info.open .info-body{max-height:380px;padding:9px 12px 12px;border-top-color:var(--line-soft)}
+  .info.open .info-body{max-height:min(62vh,520px);overflow-y:auto;padding:9px 12px 12px;border-top-color:var(--line-soft)}
   .info-body .charm{font-size:11.5px;color:#eef6ff;margin:0 0 8px;line-height:1.5}
   .info-row{display:flex;gap:7px;font-size:10.5px;margin:4px 0;color:var(--muted);align-items:baseline}
   .info-row b{color:#ffe3b3;font-weight:700;flex:0 0 46px}
@@ -260,6 +260,63 @@
     color:#ffe8c2;font-size:11px;font-weight:700;text-decoration:none
   }
   .info-link:active{transform:scale(.98)}
+
+  /* ---------- 사진 갤러리 ---------- */
+  .gal{margin:0 0 8px}
+  .gal-view{position:relative;width:100%;height:0;padding-bottom:50%;overflow:hidden;background:#0d1b2b;border-radius:11px;touch-action:pan-y}
+  .gal-track{position:absolute;inset:0;display:flex;transition:transform .34s cubic-bezier(.22,.8,.28,1);will-change:transform}
+  .gal-slide{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+  .gal-arw{
+    position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.3);background:rgba(6,16,28,.56);color:#fff;font-size:15px;line-height:1;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+  }
+  .gal-arw.prev{left:6px}
+  .gal-arw.next{right:6px}
+  .gal-arw:active{transform:translateY(-50%) scale(.9)}
+  .gal-count{
+    position:absolute;top:6px;right:7px;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:750;letter-spacing:.02em;
+    color:#eaf4ff;background:rgba(5,14,24,.62);border:1px solid rgba(255,255,255,.16)
+  }
+  .gal-view .ph-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 7px 4px;font-size:8.5px;color:#eef6ff;
+    background:linear-gradient(transparent,rgba(5,14,24,.84));text-align:right;letter-spacing:.01em;
+    pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  .gal-thumbs{display:flex;gap:5px;margin-top:6px}
+  .gal-thumb{
+    flex:1;height:32px;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;
+    border:1.5px solid transparent;background:#0d1b2b;opacity:.6;transition:opacity .18s,border-color .18s
+  }
+  .gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-thumb.on{border-color:#ffd79a;opacity:1}
+
+  /* ---------- 사진 확대 보기 ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:46;display:none;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+    padding:calc(57px + var(--sat)) 12px calc(16px + var(--sab));background:rgba(3,9,16,.95);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)
+  }
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:min(96vw,1080px);max-height:calc(100vh - 210px);object-fit:contain;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none;flex:0 1 auto}
+  .lightbox .lb-x{
+    position:absolute;top:calc(10px + var(--sat));right:12px;width:36px;height:36px;padding:0;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.26);background:rgba(12,26,42,.72);color:#fff;font-size:21px;line-height:1
+  }
+  .lightbox .lb-arw{
+    position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.26);background:rgba(12,26,42,.66);color:#fff;font-size:22px;line-height:1
+  }
+  .lightbox .lb-arw.prev{left:10px}
+  .lightbox .lb-arw.next{right:10px}
+  .lightbox .lb-arw:active{transform:translateY(-50%) scale(.92)}
+  .lightbox .lb-bar{position:static;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;text-align:center;flex:0 0 auto}
+  .lightbox .lb-bar b{font-size:12.5px;font-weight:800;color:#fff}
+  .lightbox .lb-bar span{font-size:10.5px;color:#a9c0d8}
+  .lightbox .lb-count{color:#ffe3b3!important;font-weight:750;letter-spacing:.03em}
 
   /* ---------- 힌트 ---------- */
   .hint{
@@ -325,6 +382,10 @@
     body.resort .hint{bottom:calc(68px + var(--sab));right:auto;left:12px;max-width:calc(100vw - 130px);text-align:left}
     .card h1{font-size:22px}
     .info{width:calc(100vw - 24px);right:12px;left:12px}
+    .gal-view{padding-bottom:56%}
+    .lightbox{padding:calc(56px + var(--sat)) 8px calc(14px + var(--sab))}
+    .lightbox img{max-height:calc(100vh - 205px)}
+    .lightbox .lb-arw{width:34px;height:34px;font-size:19px}
     .prompt{bottom:calc(104px + var(--sab))}
     .top-actions{gap:5px;right:10px}
     .icon-btn{width:33px;height:33px;font-size:14px}
@@ -402,7 +463,16 @@
     <span class="cv">▲</span>
   </div>
   <div class="info-body" id="infoBody">
-    <div class="info-photo"><img id="infoImg" alt="" loading="lazy"><span class="ph-cap" id="infoPhotoCap">소노호텔앤리조트 공식 사진</span></div>
+    <div class="gal" id="gal">
+      <div class="gal-view" id="galView">
+        <div class="gal-track" id="galTrack"></div>
+        <button class="gal-arw prev" id="galPrev" aria-label="이전 사진">‹</button>
+        <button class="gal-arw next" id="galNext" aria-label="다음 사진">›</button>
+        <span class="gal-count" id="galCount">1 / 4</span>
+        <span class="ph-cap" id="infoPhotoCap">소노호텔앤리조트 공식 사진</span>
+      </div>
+      <div class="gal-thumbs" id="galThumbs"></div>
+    </div>
     <p class="charm" id="infoCharm"></p>
     <div class="info-row"><b>추천</b><span class="v" id="infoTypes"></span></div>
     <div class="info-row"><b>시설</b><span class="v" id="infoFac"></span></div>
@@ -411,6 +481,18 @@
 </aside>
 
 <div class="hint" id="hint"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lb-x" id="lbClose" aria-label="닫기">×</button>
+  <button class="lb-arw prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-arw next" id="lbNext" aria-label="다음 사진">›</button>
+  <div class="lb-bar">
+    <b id="lbName">소노호텔앤리조트</b>
+    <span id="lbCap"></span>
+    <span class="lb-count" id="lbCount">1 / 4</span>
+  </div>
+</div>
 
 <div class="veil" id="intro">
   <div class="card">
@@ -1305,6 +1387,32 @@
       img: 'images/jejubelle.webp'
     }
   ];
+
+  const GAL_CAPS = {
+    'vivaldi': ["벨비발디 전경", "객실 · 파인 스위트", "오션월드", "스노위랜드"],
+    'delpino': ["소노벨 델피노 전경", "객실 · 울산바위뷰 스위트", "오션플레이 인피니티풀", "다이닝 · 더엠브로시아"],
+    'yangyang': ["쏠비치 양양 전경", "객실 · 오션뷰 스위트", "오션플레이 야외풀", "프라이빗 비치"],
+    'samcheok': ["쏠비치 삼척 전경", "객실 · 비치오션뷰 스위트", "오션플레이 아쿠아풀", "프라이빗 비치"],
+    'jindo': ["쏠비치 진도 전경", "객실 · 오션뷰 스위트", "인피니티풀", "사우나"],
+    'yeosu': ["소노캄 여수 전경", "객실 · 디럭스 오션뷰", "다이닝 · 마리첼로", "리조트 전경"],
+    'geoje': ["소노캄 거제 전경", "객실 · 오션뷰 스위트", "마리나베이 블루오션투어", "오션어드벤처 파도풀"],
+    'jeju': ["소노캄 제주 전경", "객실 · 디럭스 가든오션뷰", "야외 인피니티풀", "실내 풀"],
+    'cheonan': ["소노벨 천안 전경", "객실 · 스위트 거실", "오션어드벤처 트레저아일랜드", "다이닝 · 그릴바비큐"],
+    'danyang': ["소노벨 단양 전경", "객실 · 스위트 레이크뷰", "오션플레이 워터슬라이드", "베이커리 카페"],
+    'cheongsong': ["소노벨 청송 전경", "객실 · 스위트 파크뷰", "솔샘온천", "다이닝 · 수달래"],
+    'byunsan': ["소노벨 변산 전경", "객실 · 선셋 오션뷰 스위트", "오션플레이 파도풀", "다이닝 · 더테이블"],
+    'goyang': ["소노캄 고양 전경", "객실 · 파밀리에 스위트", "다이닝 · 일라고", "피트니스클럽 수영장"],
+    'gyeongju': ["소노캄 경주 전경", "객실 · 프리미어 스위트", "웰니스 풀앤스파 야경", "풀앤스파 외부"],
+    'yangpyeong': ["소노벨 양평 전경", "객실 · 골드 스위트 가든뷰", "불멍잇조이", "다이닝 · 시그니처 테이블"],
+    'haeundae': ["소노문 해운대 전경", "객실 · 프리미어 스위트", "해운대 일몰 전경", "광안대교 야경"],
+    'jejubelle': ["소노벨 제주 전경", "객실 · 스위트 오션뷰", "다이닝 · 어멍 흑돼지", "사우나 · 피트니스"],
+    'namhae': ["쏠비치 남해 전경", "객실 · 프리미어 스위트", "인피니티풀", "다이닝 · 비스트로 게미"],
+    'renebleu': ["르네블루 전경", "객실 · 프리미어 스위트", "다이닝 · 블루키친", "정원 전경"],
+  };
+  SPOTS.forEach((s) => {
+    s.imgs = [s.img].concat([2, 3, 4].map((n) => 'images/' + s.id + '-' + n + '.webp'));
+    s.caps = GAL_CAPS[s.id] || [];
+  });
 
   /* ---------- 미니어처 랜드마크 ---------- */
   function gableRoof(w, h, d, mat, x, y, z, parent) {
@@ -4394,16 +4502,130 @@
     $('infoCharm').textContent = spec.charm;
     $('infoTypes').textContent = spec.types;
     $('infoFac').textContent = spec.fac;
-    const ph = $('infoImg');
-    if (ph && spec.img) {
-      ph.src = spec.img;
-      ph.alt = spec.name + ' 실제 리조트 사진';
-    }
-    const cap = $('infoPhotoCap');
-    if (cap) cap.textContent = spec.name + ' · 공식 사진';
+    renderGallery(spec);
     const th = $('infoThumb');
     if (th && spec.img) { th.src = spec.img; th.alt = spec.name; }
   }
+
+  /* ---------- 사진 갤러리 · 확대 보기 ---------- */
+  const GAL = { idx: 0, spec: null, n: 0 };
+  const LB = { open: false };
+  function galleryOf(spec) {
+    if (!spec) return [];
+    return spec.imgs && spec.imgs.length ? spec.imgs : (spec.img ? [spec.img] : []);
+  }
+  function renderGallery(spec) {
+    const imgs = galleryOf(spec);
+    GAL.spec = spec; GAL.n = imgs.length; GAL.idx = 0;
+    const track = $('galTrack');
+    if (!track) return;
+    track.innerHTML = imgs.map((src, i) =>
+      '<img class="gal-slide" src="' + src + '" alt="' + spec.name + ' 리조트 사진 ' + (i + 1) + '" loading="eager" decoding="async" draggable="false">'
+    ).join('');
+    const thumbs = $('galThumbs');
+    thumbs.innerHTML = imgs.map((src, i) =>
+      '<button class="gal-thumb' + (i === 0 ? ' on' : '') + '" data-i="' + i + '" aria-label="' + (i + 1) + '번째 사진 보기"><img src="' + src + '" alt="" loading="lazy"></button>'
+    ).join('');
+    thumbs.style.display = imgs.length > 1 ? 'flex' : 'none';
+    const multi = imgs.length > 1 ? '' : 'none';
+    $('galPrev').style.display = multi;
+    $('galNext').style.display = multi;
+    $('lbPrev').style.display = multi;
+    $('lbNext').style.display = multi;
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(0%)';
+    void track.offsetWidth;
+    track.style.transition = '';
+    setGal(0);
+  }
+  function setGal(i) {
+    if (!GAL.n || !GAL.spec) return;
+    GAL.idx = ((i % GAL.n) + GAL.n) % GAL.n;
+    const track = $('galTrack');
+    if (track) track.style.transform = 'translateX(' + (-GAL.idx * 100) + '%)';
+    const cap = (GAL.spec.caps || [])[GAL.idx] || '';
+    const capEl = $('infoPhotoCap');
+    if (capEl) capEl.textContent = (cap || GAL.spec.name) + ' · 공식 사진';
+    const cnt = $('galCount');
+    if (cnt) cnt.textContent = (GAL.idx + 1) + ' / ' + GAL.n;
+    $$('.gal-thumb').forEach((b, k) => b.classList.toggle('on', k === GAL.idx));
+    if (LB.open) syncLightbox();
+  }
+  function syncLightbox() {
+    const src = galleryOf(GAL.spec)[GAL.idx];
+    const img = $('lbImg');
+    if (img && src) img.src = src;
+    const cap = $('lbCap');
+    if (cap) cap.textContent = (GAL.spec.caps || [])[GAL.idx] || '';
+    const cnt = $('lbCount');
+    if (cnt) cnt.textContent = (GAL.idx + 1) + ' / ' + GAL.n;
+    const nm = $('lbName');
+    if (nm) nm.textContent = GAL.spec.name;
+  }
+  function openLightbox() {
+    if (!GAL.n || !GAL.spec) return;
+    LB.open = true;
+    $('lightbox').classList.add('show');
+    syncLightbox();
+  }
+  function closeLightbox() {
+    if (!LB.open) return;
+    LB.open = false;
+    $('lightbox').classList.remove('show');
+  }
+  (function bindGallery() {
+    const view = $('galView');
+    if (!view) return;
+    const track = $('galTrack');
+    let sx = 0, dx = 0, dragging = false, pid = null, moved = false;
+    view.addEventListener('pointerdown', (e) => {
+      if (GAL.n < 2 || e.target.closest('.gal-arw')) return;
+      dragging = true; moved = false; pid = e.pointerId; sx = e.clientX; dx = 0;
+      track.style.transition = 'none';
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== pid) return;
+      dx = e.clientX - sx;
+      if (Math.abs(dx) > 4) moved = true;
+      track.style.transform = 'translateX(calc(' + (-GAL.idx * 100) + '% + ' + dx + 'px))';
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      track.style.transition = '';
+      if (Math.abs(dx) > 34) setGal(GAL.idx + (dx < 0 ? 1 : -1));
+      else setGal(GAL.idx);
+      dx = 0;
+    }
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('click', (e) => {
+      if (e.target.closest('.gal-arw') || e.target.closest('.gal-thumb')) return;
+      if (moved) { moved = false; return; }
+      openLightbox();
+    });
+    $('galPrev').addEventListener('click', (e) => { e.stopPropagation(); setGal(GAL.idx - 1); });
+    $('galNext').addEventListener('click', (e) => { e.stopPropagation(); setGal(GAL.idx + 1); });
+    $('galThumbs').addEventListener('click', (e) => {
+      const b = e.target.closest('.gal-thumb');
+      if (b) setGal(Number(b.dataset.i));
+    });
+    $('lbClose').addEventListener('click', closeLightbox);
+    $('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); setGal(GAL.idx - 1); });
+    $('lbNext').addEventListener('click', (e) => { e.stopPropagation(); setGal(GAL.idx + 1); });
+    $('lightbox').addEventListener('click', (e) => { if (e.target === $('lightbox')) closeLightbox(); });
+    /* 확대 보기 스와이프 */
+    const lb = $('lbImg');
+    let lx = null;
+    lb.addEventListener('pointerdown', (e) => { lx = e.clientX; });
+    lb.addEventListener('pointerup', (e) => {
+      if (lx === null) return;
+      const d = e.clientX - lx;
+      lx = null;
+      if (Math.abs(d) > 40) setGal(GAL.idx + (d < 0 ? 1 : -1));
+    });
+    lb.addEventListener('pointercancel', () => { lx = null; });
+  })();
   function setChipActive(id) {
     $$('.chip').forEach((c) => c.classList.toggle('active', c.dataset.spot === id));
   }
@@ -4490,6 +4712,7 @@
     setChipActive(id === 'map' ? '' : id);
     updateSubtitle();
     closeSpotCard();
+    closeLightbox();
     const pr = $('prompt'); pr.classList.remove('show');
     if (id === 'map') {
       showBanner('🗺️', '소노랜드 지도', '지점을 눌러 걸어가 보세요 · ' + SEASON[season].icon + ' ' + SEASON[season].label);
@@ -4501,7 +4724,9 @@
       showBanner(s.icon, s.name, s.short);
       const card = $('info');
       card.classList.toggle('open', window.innerWidth >= 720);
-      hint('🚶 걸어서 둘러보세요 · 위의 「지도로 돌아가기」로 한반도로 복귀');
+      hint(MOBILE
+        ? '📸 카드를 펼치면 실제 사진 4장 · 사진을 톡 누르면 크게 볼 수 있어요'
+        : '📸 오른쪽 카드에서 실제 사진 4장을 넘겨 보세요 · 사진을 누르면 크게 볼 수 있어요', 6000);
     }
   }
 
@@ -4581,6 +4806,11 @@
 
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
+    if (LB.open) {
+      if (k === 'escape') { closeLightbox(); return; }
+      if (k === 'arrowleft') { setGal(GAL.idx - 1); e.preventDefault(); return; }
+      if (k === 'arrowright') { setGal(GAL.idx + 1); e.preventDefault(); return; }
+    }
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].indexOf(k) >= 0) {
       keyState[k] = true;
       walkTarget = null;
@@ -4995,7 +5225,14 @@
     bgm: () => BGM.isOn(), bgmToggle: (v) => BGM.toggle(v),
     cars: () => CARS.length, planes: () => PLANES.length, roads: () => roadCurves.length,
     regions: () => Object.keys(REGIONS).map((k) => ({ key: k, name: REGIONS[k].name })),
-    spotInfo: () => SPOTS.map((s) => ({ id: s.id, name: s.name, region: s.region, img: s.img })),
+    spotInfo: () => SPOTS.map((s) => ({ id: s.id, name: s.name, region: s.region, img: s.img, imgs: s.imgs, caps: s.caps })),
+    gallery: () => ({
+      spot: GAL.spec ? GAL.spec.id : null, idx: GAL.idx, n: GAL.n, lightbox: LB.open,
+      srcs: galleryOf(GAL.spec), cap: (GAL.spec && (GAL.spec.caps || [])[GAL.idx]) || ''
+    }),
+    galSet: (i) => setGal(i),
+    galOpen: () => openLightbox(),
+    galClose: () => closeLightbox(),
     cherryCount: () => cherryTrees.length,
     cherryVisible: () => cherryTrees.filter((t) => t.visible).length,
     spotWorld: () => spotRefs.map((r) => ({ id: r.spec.id, name: r.spec.name, x: r.x, z: r.z, y: r.group.position.y, portal: { x: r.portal.x, z: r.portal.z } })),
