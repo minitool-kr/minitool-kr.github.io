@@ -1450,12 +1450,14 @@
   /* ---------- 구름 ---------- */
   const clouds = [];
   (function buildClouds() {
-    const cm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false });
-    const cm2 = new THREE.MeshBasicMaterial({ color: 0xf4f9ff, transparent: true, opacity: 0.72, fog: false });
+    const cm = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.94, fog: false });
+    cm.toneMapped = false;
+    const cm2 = new THREE.MeshBasicMaterial({ color: 0xf7fbff, transparent: true, opacity: 0.8, fog: false });
+    cm2.toneMapped = false;
     for (let i = 0; i < 14; i++) {
       const g = new THREE.Group();
       const a = rnd(0, Math.PI * 2), r = rnd(95, 190);
-      g.position.set(Math.cos(a) * r, rnd(38, 66), Math.sin(a) * r);
+      g.position.set(Math.cos(a) * r, rnd(44, 74), Math.sin(a) * r);
       const n = 3 + Math.floor(rnd(0, 3));
       for (let j = 0; j < n; j++) {
         const s = sph(rnd(3.4, 6.6), j % 2 ? cm : cm2, rnd(-7, 7), rnd(-0.8, 1.2), rnd(-3, 3), g, 9, 7);
@@ -2847,10 +2849,10 @@
   /* ---------- 카메라 ---------- */
   function updateCamera(dt) {
     if (overview || performance.now() < overviewUntil) {
-      const want = new THREE.Vector3(0, 108, 94);
+      const want = new THREE.Vector3(0, 98, 84);
       camera.position.lerp(want, 1 - Math.exp(-1.9 * dt));
-      if (!camLookInit) { camLook.set(0, 0, 9); camLookInit = true; }
-      camLook.lerp(new THREE.Vector3(0, LAND_H, 9), 1 - Math.exp(-2.6 * dt));
+      if (!camLookInit) { camLook.set(0, 0, 8); camLookInit = true; }
+      camLook.lerp(new THREE.Vector3(0, LAND_H, 8), 1 - Math.exp(-2.6 * dt));
       camera.lookAt(camLook);
       return;
     }
