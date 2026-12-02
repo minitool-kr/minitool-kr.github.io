@@ -143,19 +143,46 @@
 
   /* ---------- 조이스틱 ---------- */
   .joy{
-    position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(70px + var(--sab));z-index:7;
-    width:104px;height:104px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
-    background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.16), rgba(8,22,38,.28) 70%);
+    position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(62px + var(--sab));z-index:7;
+    width:132px;height:132px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+    background:radial-gradient(circle at 50% 45%, rgba(255,255,255,.18), rgba(8,22,38,.30) 70%);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     display:none;touch-action:none;transition:opacity .25s
   }
   .joy.on{display:block}
   .joy .knob{
-    position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+    position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
     background:radial-gradient(circle at 40% 35%, #ffffff, #ffe0ae 60%, #f3bb74);
     box-shadow:0 4px 14px rgba(6,18,30,.4);transition:transform .04s linear
   }
   .joy.dim{opacity:.42}
+  body.spotcard-open .joy{opacity:.18;pointer-events:none}
+
+  /* ---------- 지점 바로 입장 카드 ---------- */
+  .spotcard{
+    position:fixed;left:50%;bottom:calc(72px + var(--sab));z-index:9;
+    transform:translate(-50%,18px) scale(.97);
+    width:min(336px,calc(100vw - 26px));padding:11px 12px 12px;
+    border:1px solid rgba(255,224,166,.44);border-radius:19px;
+    background:linear-gradient(168deg, rgba(20,45,68,.95), rgba(8,20,34,.97));
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 20px 48px rgba(2,12,24,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s
+  }
+  .spotcard.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+  .spotcard .sc-head{display:flex;align-items:center;gap:9px}
+  .spotcard .sc-head .em{font-size:22px;line-height:1}
+  .spotcard .sc-head .ti{flex:1;min-width:0;display:flex;flex-direction:column}
+  .spotcard .sc-head .ti b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spotcard .sc-head .ti span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spotcard .sc-x{appearance:none;border:0;background:transparent;color:#c3d4ea;font-size:19px;line-height:1;padding:2px 4px;cursor:pointer}
+  .spotcard .sc-actions{display:flex;gap:7px;margin-top:10px}
+  .spotcard .sc-actions button{font-family:inherit;cursor:pointer;border-radius:12px;font-weight:800;border:0}
+  .spotcard .go{flex:1;padding:11px 10px;font-size:13px;color:#123049;background:linear-gradient(180deg,#ffe9c2,#ffcf8c);box-shadow:0 6px 16px rgba(255,190,120,.32)}
+  .spotcard .go:active{transform:scale(.97)}
+  .spotcard .walk{padding:11px 12px;font-size:11.5px;color:#eaf3ff;background:rgba(255,255,255,.09);border:1px solid var(--line);white-space:nowrap}
+  .spotcard .walk:active{transform:scale(.97)}
+  .spotcard .fine{margin-top:8px;font-size:9.5px;color:#93a7c2;text-align:center}
 
   /* ---------- 지도로 돌아가기 ---------- */
   .back{
@@ -168,6 +195,8 @@
   .back:active{transform:scale(.96)}
   body.resort .back{display:flex}
   body.resort #btnOverview{display:none}
+  #btnCam{display:none}
+  body.resort #btnCam{display:grid}
   body.resort .spots{opacity:0;pointer-events:none;transform:translateY(14px)}
 
   /* ---------- 지점 안내 카드 ---------- */
@@ -292,6 +321,7 @@
 
 <div class="top-actions">
   <button class="icon-btn" id="btnOverview" title="한반도 전체 보기" aria-label="한반도 전체 보기">🧭</button>
+  <button class="icon-btn" id="btnCam" title="시점을 캐릭터 뒤로" aria-label="시점 초기화">🎥</button>
   <button class="icon-btn" id="btnHelp" title="조작 안내" aria-label="조작 안내">?</button>
 </div>
 
@@ -319,6 +349,19 @@
   <button class="go" id="promptGo">입장</button>
 </div>
 
+<div class="spotcard" id="spotCard" role="dialog" aria-label="지점 선택">
+  <div class="sc-head">
+    <span class="em" id="scEm">🏔️</span>
+    <span class="ti"><b id="scName">홍천 비발디파크</b><span id="scShort">겨울 스키 · 사계절 워터파크</span></span>
+    <button class="sc-x" id="scClose" aria-label="닫기">×</button>
+  </div>
+  <div class="sc-actions">
+    <button class="go" id="scGo">바로 입장하기 →</button>
+    <button class="walk" id="scWalk">🚶 걸어가기</button>
+  </div>
+  <div class="fine">미니어처를 두 번 톡톡 누르면 바로 입장해요</div>
+</div>
+
 <div class="joy" id="joy"><div class="knob" id="joyKnob"></div></div>
 
 <aside class="info" id="info" aria-live="polite">
@@ -331,7 +374,7 @@
     <p class="charm" id="infoCharm"></p>
     <div class="info-row"><b>추천</b><span class="v" id="infoTypes"></span></div>
     <div class="info-row"><b>시설</b><span class="v" id="infoFac"></span></div>
-    <a class="info-link" href="https://www.sonohotelresorts.com/destinations" target="_blank" rel="noopener">소노 공식 지점 안내 보기 ↗</a>
+    <a class="info-link" href="https://www.sonohotelsresorts.com/" target="_blank" rel="noopener">소노호텔앤리조트 공식 홈페이지 ↗</a>
   </div>
 </aside>
 
@@ -341,13 +384,13 @@
   <div class="card">
     <div class="eyebrow">SONO LAND 3D</div>
     <h1>소노랜드 3D<small>WALK THE MAP, FEEL THE RESORT</small></h1>
-    <p>한반도 3D 지도 위를 걸어 다니며 8개 소노 지점을 미니어처로 먼저 만나 보세요.<br>포털 앞에서 <b style="color:#ffe3b3">입장</b>하면 그 지점의 공간으로 들어갑니다.</p>
+    <p>한반도 3D 지도 위를 걸어 다니며 8개 소노 지점을 미니어처로 먼저 만나 보세요.<br>지점을 누르면 <b style="color:#ffe3b3">바로 입장</b>하거나 걸어가서 들어갈 수 있어요.<br>아래 지점 칩은 누르는 즉시 입장합니다.</p>
     <div class="spt">
       <span>🎿 비발디파크</span><span>⛰️ 델피노</span><span>🏖️ 쏠비치 양양</span><span>🏛️ 쏠비치 삼척</span>
       <span>🌅 쏠비치 진도</span><span>🌃 소노캄 여수</span><span>⛵ 소노캄 거제</span><span>🌴 소노캄 제주</span>
     </div>
     <button id="btnStart">🗺️ 지도에서 시작하기</button>
-    <div class="fine">PC — WASD·방향키 이동 / 드래그 시점 &nbsp;·&nbsp; 모바일 — 조이스틱·드래그</div>
+    <div class="fine">PC — WASD·방향키 이동 / Shift 달리기 / 1~8 바로 입장 &nbsp;·&nbsp; 모바일 — 조이스틱·드래그</div>
   </div>
 </div>
 
@@ -371,9 +414,10 @@
     <button class="close" id="sheetClose">×</button>
     <h3>🗺️ 소노랜드 3D 조작법</h3>
     <ul>
-      <li>지도에서 <b>지점 미니어처나 아래 칩</b>을 누르면 캐릭터가 그곳으로 걸어가 입장해요.</li>
-      <li>바닥을 누르면 그 자리로 걸어갑니다. <b>WASD·방향키</b>로도 이동할 수 있어요.</li>
-      <li>화면을 <b>드래그</b>하면 시점이 돌아가요. <b>Shift</b>를 누르면 조금 빨리 걸어요.</li>
+      <li>지도에서 <b>지점 미니어처</b>를 누르면 「<b>바로 입장하기</b>」 카드가 떠요. 두 번 톡톡 누르면 즉시 입장!</li>
+      <li>아래 <b>지점 칩</b>은 누르는 순간 그 지점으로 바로 들어갑니다.</li>
+      <li>바닥을 누르면 그 자리로 걸어갑니다. <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>1~8</b> 지점 바로 입장.</li>
+      <li>화면을 <b>드래그</b>하면 시점이 빠르게 돌아가요. 지점 안에서는 <b>🎥</b>로 시점을 캐릭터 뒤로 되돌립니다.</li>
       <li>지점 안에서 <b>🗺️ 지도로 돌아가기</b>를 누르면 한반도로 돌아옵니다.</li>
     </ul>
   </div>
@@ -1322,7 +1366,7 @@
     crit.rotation.y = rnd(0, 6.2);
     g.add(crit);
 
-    spotRefs.push({ spec: s, group: g, x: x, z: z, portal: { x: x, z: z + 2.45 }, ring: ring, crit: crit, phase: rnd(0, 6.3) });
+    spotRefs.push({ spec: s, group: g, x: x, z: z, portal: { x: x + Math.sin(g.rotation.y) * 2.45, z: z + Math.cos(g.rotation.y) * 2.45 }, ring: ring, crit: crit, phase: rnd(0, 6.3) });
   });
 
   /* ---------- 지도의 여행자 NPC ---------- */
@@ -2581,6 +2625,24 @@
   function setChipActive(id) {
     $$('.chip').forEach((c) => c.classList.toggle('active', c.dataset.spot === id));
   }
+
+  /* ---------- 지점 바로 입장 카드 ---------- */
+  let spotCardSpot = null;
+  let lastSpotTap = { id: '', t: 0 };
+  function openSpotCard(spec, portal) {
+    spotCardSpot = { spec: spec, portal: portal };
+    $('scEm').textContent = spec.icon;
+    $('scName').textContent = spec.name;
+    $('scShort').textContent = spec.short;
+    $('spotCard').classList.add('show');
+    document.body.classList.add('spotcard-open');
+    walkTarget = null;
+  }
+  function closeSpotCard() {
+    spotCardSpot = null;
+    $('spotCard').classList.remove('show');
+    document.body.classList.remove('spotcard-open');
+  }
   function updateSubtitle() {
     const el = $('subTitle');
     if (current.id === 'map') el.textContent = '한반도 지도 위에서 8개 소노 지점을 골라 걸어 들어가 보세요';
@@ -2642,10 +2704,11 @@
     document.body.classList.toggle('resort', id !== 'map');
     setChipActive(id === 'map' ? '' : id);
     updateSubtitle();
+    closeSpotCard();
     const pr = $('prompt'); pr.classList.remove('show');
     if (id === 'map') {
       showBanner('🗺️', '소노랜드 지도', '지점을 눌러 걸어가 보세요 · ' + SEASON[season].icon + ' ' + SEASON[season].label);
-      hint('지도 위 지점이나 아래 칩을 눌러 이동할 수 있어요 · 드래그로 시점 회전');
+      hint('지점을 누르면 「바로 입장」 카드 · 두 번 톡톡 누르면 즉시 입장', 5200);
       overview = false; overviewUntil = performance.now() + 3200;
     } else {
       const s = w.spec;
@@ -2685,8 +2748,8 @@
     if (Math.abs(dx) + Math.abs(dy) > 2) pointerMoved = true;
     lastX = e.clientX; lastY = e.clientY;
     if (pointerMoved) {
-      orbitVel = clamp(orbitVel - dx * 0.035, -3.6, 3.6);
-      pitchVel = clamp(pitchVel + dy * 0.016, -1.2, 1.2);
+      orbitVel = clamp(orbitVel - dx * 0.055, -6.2, 6.2);
+      pitchVel = clamp(pitchVel + dy * 0.024, -2.0, 2.0);
       walkTarget = null;
     }
   });
@@ -2705,18 +2768,26 @@
     const rect = canvas.getBoundingClientRect();
     ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
-    /* 지점 클릭 */
+    /* 지점 클릭 — 한 번은 바로 입장 카드, 두 번 톡톡은 즉시 입장 */
     if (current.id === 'map') {
       for (let i = 0; i < spotRefs.length; i++) {
         const s = spotRefs[i];
         const hits = raycaster.intersectObject(s.group, true);
         if (hits.length && hits[0].distance < 90) {
-          walkTarget = { x: s.portal.x, z: s.portal.z, spot: s.spec.id };
-          hint('🚶 ' + s.spec.name + ' 쪽으로 걸어갑니다', 3200);
+          const now = performance.now();
+          if (lastSpotTap.id === s.spec.id && now - lastSpotTap.t < 560) {
+            lastSpotTap = { id: '', t: 0 };
+            closeSpotCard();
+            enterWorld(s.spec.id);
+            return;
+          }
+          lastSpotTap = { id: s.spec.id, t: now };
+          openSpotCard(s.spec, s.portal);
           return;
         }
       }
     }
+    closeSpotCard();
     const gy = current.id === 'map' ? LAND_H : 0;
     floorPlane.constant = -gy;
     if (!raycaster.ray.intersectPlane(floorPlane, hitPoint)) return;
@@ -2734,6 +2805,10 @@
     if (k === 'shift') keyState.shift = true;
     if (k === 'escape') { $('sheet').classList.remove('show'); }
     if (k === 'e' && current.id === 'map' && nearSpot) enterWorld(nearSpot.id);
+    if (current.id === 'map' && k.length === 1 && k >= '1' && k <= '8') {
+      const sp = SPOTS[Number(k) - 1];
+      if (sp) { closeSpotCard(); enterWorld(sp.id); }
+    }
   });
   window.addEventListener('keyup', (e) => {
     const k = e.key.toLowerCase();
@@ -2752,12 +2827,16 @@
       const r = joy.getBoundingClientRect();
       let dx = e.clientX - (r.left + r.width / 2);
       let dy = e.clientY - (r.top + r.height / 2);
-      const max = r.width / 2 - 10;
-      const d = Math.hypot(dx, dy);
+      const max = r.width / 2 - 8;
+      const d = Math.hypot(dx, dy) || 1;
       if (d > max) { dx = (dx / d) * max; dy = (dy / d) * max; }
       knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-      joyX = dx / max; joyY = dy / max;
-      joyActive = Math.hypot(joyX, joyY) > 0.14;
+      const m = Math.min(1, Math.hypot(dx, dy) / max);
+      if (m < 0.035) { joyX = 0; joyY = 0; joyActive = false; return; }
+      const ux = dx / d, uy = dy / d;
+      const gain = Math.min(1, Math.pow((m - 0.035) / 0.60, 0.68));   /* 살짝만 밀어도 바로 반응 */
+      joyX = ux * gain; joyY = uy * gain;
+      joyActive = true;
       if (joyActive) { walkTarget = null; overview = false; overviewUntil = 0; }
     }
     joy.addEventListener('pointerdown', (e) => { jid = e.pointerId; joy.setPointerCapture(e.pointerId); move(e); e.preventDefault(); e.stopPropagation(); });
@@ -2773,13 +2852,24 @@
   })();
 
   /* ---------- 이동 ---------- */
+  /* 속도: 기존 4.6 / 8.4 → 약 1.7배 (걷기 7.8 · 달리기 14.0) */
+  const WALK_SPEED = 7.8, RUN_SPEED = 14.0;
   function moveWithCollision(vx, vz, dt) {
-    const px = player.position.x, pz = player.position.z;
-    const nx = px + vx * dt, nz = pz + vz * dt;
-    if (canStand(nx, nz)) { player.position.x = nx; player.position.z = nz; return true; }
-    if (canStand(nx, pz)) { player.position.x = nx; return false; }
-    if (canStand(px, nz)) { player.position.z = nz; return false; }
-    return false;
+    /* 빠른 이동 시 얇은 충돌체를 통과하지 않도록 작은 간격으로 나누어 이동 */
+    const dist = Math.hypot(vx, vz) * dt;
+    const steps = Math.max(1, Math.min(8, Math.ceil(dist / 0.22)));
+    const sdt = dt / steps;
+    let ok = true;
+    for (let i = 0; i < steps; i++) {
+      const px = player.position.x, pz = player.position.z;
+      const nx = px + vx * sdt, nz = pz + vz * sdt;
+      if (canStand(nx, nz)) { player.position.x = nx; player.position.z = nz; continue; }
+      ok = false;
+      if (canStand(nx, pz)) { player.position.x = nx; continue; }
+      if (canStand(px, nz)) { player.position.z = nz; continue; }
+      break;
+    }
+    return ok;
   }
 
   function updatePlayer(dt) {
@@ -2790,31 +2880,37 @@
     if (keyState['a'] || keyState['arrowleft']) ix -= 1;
     if (joyActive) { ix += joyX; iz -= joyY; }
     const mag = Math.hypot(ix, iz);
-    if (mag > 1) { ix /= mag; iz /= mag; }
-    const speed = keyState.shift ? 8.4 : 4.6;
+    const base = keyState.shift ? RUN_SPEED : WALK_SPEED;
+    let speed = base;
+    if (joyActive && !keyState.shift) {
+      /* 조이스틱을 45%만 밀어도 전속력 */
+      const jm = Math.min(1, Math.hypot(joyX, joyY) / 0.45);
+      speed = base * (0.66 + 0.34 * jm);
+    }
     let moving = false;
 
-    if (mag > 0.12) {
-      const dx = Math.sin(camYaw) * iz + Math.cos(camYaw) * ix;
-      const dz = Math.cos(camYaw) * iz - Math.sin(camYaw) * ix;
-      heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-14 * dt));
+    if (mag > 0.02) {
+      const ux = ix / mag, uz = iz / mag;
+      const dx = Math.sin(camYaw) * uz + Math.cos(camYaw) * ux;
+      const dz = Math.cos(camYaw) * uz - Math.sin(camYaw) * ux;
+      heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-18 * dt));
       const ok = moveWithCollision(dx * speed, dz * speed, dt);
-      walkSpeed = lerp(walkSpeed, speed, 1 - Math.exp(-10 * dt));
+      walkSpeed = lerp(walkSpeed, speed, 1 - Math.exp(-12 * dt));
       moving = true;
       if (!ok) walkSpeed = lerp(walkSpeed, 0, 1 - Math.exp(-10 * dt));
     } else if (walkTarget) {
       const dx = walkTarget.x - player.position.x, dz = walkTarget.z - player.position.z;
       const d = Math.hypot(dx, dz);
-      if (d < 0.55) {
+      if (d < 0.45) {
         const sp = walkTarget.spot;
         walkTarget = null;
         walkSpeed = 0;
         if (sp) enterWorld(sp);
       } else {
-        const sp2 = Math.min(speed, d * 2.2 + 1.2);
-        heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-11 * dt));
+        const sp2 = Math.min(speed, Math.max(1.0, d * 3.4));
+        heading = lerpAngle(heading, Math.atan2(dx, dz), 1 - Math.exp(-14 * dt));
         moveWithCollision((dx / d) * sp2, (dz / d) * sp2, dt);
-        walkSpeed = lerp(walkSpeed, sp2, 1 - Math.exp(-8 * dt));
+        walkSpeed = lerp(walkSpeed, sp2, 1 - Math.exp(-10 * dt));
         moving = true;
       }
     } else {
@@ -2860,15 +2956,15 @@
     if (Math.abs(orbitVel) > 0.0002 || Math.abs(pitchVel) > 0.0002) {
       orbit += orbitVel * dt;
       camPitch = clamp(camPitch + pitchVel * dt, 0.02, 0.78);
-      const decay = Math.exp(-(pointerDown ? 7.0 : 2.2) * dt);
+      const decay = Math.exp(-(pointerDown ? 8.5 : 2.8) * dt);
       orbitVel *= decay;
       pitchVel *= decay;
     } else { orbitVel = 0; pitchVel = 0; }
     if (!pointerDown && (walkTarget || joyActive || keyState['w'] || keyState['a'] || keyState['s'] || keyState['d'])) {
-      orbit *= Math.exp(-1.2 * dt);
+      orbit *= Math.exp(-2.2 * dt);
     }
     const targetYaw = heading + orbit;
-    camYaw = lerpAngle(camYaw, targetYaw, 1 - Math.exp(-3.0 * dt));
+    camYaw = lerpAngle(camYaw, targetYaw, 1 - Math.exp(-6.2 * dt));
 
     const focus = new THREE.Vector3(player.position.x, player.position.y + 1.85, player.position.z);
     const off = new THREE.Vector3(
@@ -2881,11 +2977,11 @@
     let want = camDist;
     const minY = 1.0;
     const camPos = new THREE.Vector3(focus.x + off.x * actualDist, focus.y + off.y * actualDist, focus.z + off.z * actualDist);
-    actualDist = lerp(actualDist, want, 1 - Math.exp(-4 * dt));
-    camera.position.lerp(new THREE.Vector3(focus.x + off.x * actualDist, Math.max(minY, focus.y + off.y * actualDist), focus.z + off.z * actualDist), 1 - Math.exp(-8.5 * dt));
+    actualDist = lerp(actualDist, want, 1 - Math.exp(-7 * dt));
+    camera.position.lerp(new THREE.Vector3(focus.x + off.x * actualDist, Math.max(minY, focus.y + off.y * actualDist), focus.z + off.z * actualDist), 1 - Math.exp(-13 * dt));
     const lookAt = new THREE.Vector3(focus.x, focus.y + 0.15, focus.z);
     if (!camLookInit) { camLook.copy(lookAt); camLookInit = true; }
-    camLook.lerp(lookAt, 1 - Math.exp(-7.5 * dt));
+    camLook.lerp(lookAt, 1 - Math.exp(-11 * dt));
     camera.lookAt(camLook);
   }
 
@@ -2938,7 +3034,8 @@
       b.className = 'chip';
       b.dataset.spot = s.id;
       b.innerHTML = '<span class="em">' + s.icon + '</span>' + s.name.split(' ').slice(-1)[0];
-      b.addEventListener('click', () => enterWorld(s.id));
+      b.title = s.name + ' — 누르면 바로 입장';
+      b.addEventListener('click', () => { closeSpotCard(); enterWorld(s.id); });
       wrap.appendChild(b);
     });
   })();
@@ -2947,7 +3044,7 @@
     started = true;
     $('intro').classList.add('gone');
     setTimeout(() => { $('intro').style.display = 'none'; }, 520);
-    hint('🗺️ 지도의 지점을 눌러 걸어가 보세요 · 지금은 ' + SEASON[season].icon + ' ' + SEASON[season].label + ' 분위기', 6000);
+    hint('🗺️ 지점을 누르면 바로 입장 카드가 떠요 · 지금은 ' + SEASON[season].icon + ' ' + SEASON[season].label + ' 분위기', 6000);
   });
   $('btnBack').addEventListener('click', () => enterWorld('map'));
   $('btnOverview').addEventListener('click', () => {
@@ -2956,6 +3053,28 @@
     if (overview) hint('🧭 한반도 전체 지도를 보고 있어요 · 다시 누르면 캐릭터 시점으로 돌아갑니다', 4200);
   });
   $('promptGo').addEventListener('click', () => { if (nearSpot) enterWorld(nearSpot.id); });
+
+  /* 바로 입장 카드 */
+  $('scGo').addEventListener('click', () => {
+    const id = spotCardSpot && spotCardSpot.spec.id;
+    closeSpotCard();
+    if (id) enterWorld(id);
+  });
+  $('scWalk').addEventListener('click', () => {
+    if (!spotCardSpot) return;
+    const p = spotCardSpot.portal, id = spotCardSpot.spec.id, nm = spotCardSpot.spec.name;
+    closeSpotCard();
+    walkTarget = { x: p.x, z: p.z, spot: id };
+    hint('🚶 ' + nm + ' 쪽으로 걸어갑니다 · 두 번 톡톡 누르면 바로 입장', 3600);
+  });
+  $('scClose').addEventListener('click', closeSpotCard);
+
+  $('btnCam').addEventListener('click', () => {
+    orbit = 0; orbitVel = 0; pitchVel = 0;
+    camYaw = heading;
+    camPitch = current.cam ? current.cam.pitch : 0.36;
+    hint('🎥 시점을 캐릭터 뒤로 맞췄어요', 2200);
+  });
   $('infoHead').addEventListener('click', () => $('info').classList.toggle('open'));
   $('btnHelp').addEventListener('click', () => $('sheet').classList.toggle('show'));
   $('sheetClose').addEventListener('click', () => $('sheet').classList.remove('show'));
@@ -3044,6 +3163,20 @@
   window.SonoLand = {
     season: () => season, setSeason: applySeason, world: () => current.id,
     enter: enterWorld, spots: SPOTS, player: player, camera: camera,
+    spotWorld: () => spotRefs.map((r) => ({ id: r.spec.id, name: r.spec.name, x: r.x, z: r.z, y: r.group.position.y, portal: { x: r.portal.x, z: r.portal.z } })),
+    spotCardOpen: () => $('spotCard').classList.contains('show'),
+    screenOf: (id) => {
+      const r = spotRefs.find((s) => s.spec.id === id);
+      if (!r) return null;
+      const v = r.group.position.clone(); v.y += 1.1;
+      v.project(camera);
+      return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, z: v.z };
+    },
+    openSpotCard: (id) => { const r = spotRefs.find((s) => s.spec.id === id); if (r) openSpotCard(r.spec, r.portal); },
+    speeds: () => ({ walk: WALK_SPEED, run: RUN_SPEED }),
+    walkable: (x, z) => canStand(x, z),
+    teleport: (x, z) => { player.position.x = x; player.position.z = z; },
+    pos: () => ({ x: +player.position.x.toFixed(2), z: +player.position.z.toFixed(2), y: +player.position.y.toFixed(2) }),
     dbg: () => ({ overview: overview, overviewUntil: overviewUntil, T: +T.toFixed(2), camDist: camDist, actualDist: +actualDist.toFixed(2) })
   };
 })();
