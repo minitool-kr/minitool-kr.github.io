@@ -1,0 +1,117 @@
+/* ============================================================
+   첫화면연구소 실전 가이드 (minitool.kr/guide)
+   tool.css 위에 읽기용 스타일만 얹습니다.
+   ============================================================ */
+:root{--g-ink:#1B2330;--g-sub:#5A6678;--g-tert:#8B95A1;--g-line:#E7EBF1;--g-accent:#2E4FA8;--g-soft:#EEF3FC}
+.g-wrap{width:100%;max-width:768px;margin:0 auto;padding:0 18px 70px}
+
+/* ---------- 머리 ---------- */
+.g-crumb{font-size:11.5px;color:var(--g-tert);padding:14px 0 0;letter-spacing:-.01em}
+.g-crumb a{color:var(--g-sub);text-decoration:none;font-weight:700}
+.g-crumb a:hover{text-decoration:underline}
+.g-head{padding:22px 0 6px}
+.g-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--g-accent);background:var(--g-soft);padding:5px 10px;border-radius:999px}
+.g-head h1{font-size:27px;line-height:1.38;font-weight:800;letter-spacing:-.025em;margin:12px 0 0;color:var(--g-ink)}
+.g-meta{font-size:11.5px;color:var(--g-tert);margin-top:10px;font-weight:600}
+.g-lede{font-size:15px;line-height:1.75;color:#3D4A5C;margin-top:14px;letter-spacing:-.01em}
+.g-lede b{color:var(--g-ink);font-weight:800}
+
+/* ---------- 본문 ---------- */
+.art{margin-top:8px}
+.art h2{font-size:20px;font-weight:800;line-height:1.42;letter-spacing:-.022em;color:var(--g-ink);margin:36px 0 0;scroll-margin-top:70px}
+.art h2 .num{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:12.5px;font-weight:900;color:#fff;background:var(--g-accent);border-radius:8px;margin-right:7px;vertical-align:2px;letter-spacing:0}
+.art h3{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--g-ink);margin:24px 0 0}
+.art p{font-size:14.5px;line-height:1.82;color:#39455A;margin:12px 0 0;letter-spacing:-.012em}
+.art p b,.art li b{color:var(--g-ink);font-weight:800}
+.art ul,.art ol{margin:12px 0 0;padding:0;display:grid;gap:8px}
+.art ul li,.art ol li{position:relative;padding-left:15px;font-size:14px;line-height:1.75;color:#39455A;letter-spacing:-.01em}
+.art ul li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:#B7C0CC}
+.art ol{counter-reset:li}
+.art ol li{padding-left:22px;counter-increment:li}
+.art ol li::before{content:counter(li);position:absolute;left:0;top:2px;font-size:11px;font-weight:900;color:var(--g-accent);background:var(--g-soft);width:16px;height:16px;line-height:16px;text-align:center;border-radius:5px}
+.art a{color:var(--g-accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.art hr{border:0;border-top:1px solid var(--g-line);margin:30px 0 0}
+
+/* ---------- 블록 ---------- */
+.toc{background:#fff;border:1px solid var(--g-line);border-radius:16px;padding:16px 18px;margin-top:22px;box-shadow:0 1px 2px rgba(20,30,50,.03)}
+.toc b{display:block;font-size:12px;font-weight:800;color:var(--g-tert);letter-spacing:.04em}
+.toc ol{margin-top:9px;gap:6px;list-style:none;counter-reset:tocn;display:grid}
+.toc li{font-size:13px;padding-left:22px;color:#41506A;position:relative;counter-increment:tocn;line-height:1.6}
+.toc li::before{content:counter(tocn);position:absolute;left:0;top:2px;width:16px;height:16px;line-height:16px;text-align:center;font-size:10.5px;font-weight:900;color:var(--g-accent);background:var(--g-soft);border-radius:5px}
+.toc a{color:#33415C;text-decoration:none;font-weight:700}
+.toc a:hover{text-decoration:underline}
+
+.note{margin-top:16px;border-radius:14px;padding:14px 15px;background:#F5F8FD;border:1px solid #E3EAF6;font-size:13px;line-height:1.7;color:#3A4660}
+.note b{color:#1F3568;font-weight:800}
+.note.warn{background:#FFF8E8;border-color:#FBE7B8;color:#7A5500}
+.note.warn b{color:#6B4A00}
+
+.qcard{margin-top:16px;border-radius:14px;padding:14px 15px;background:#fff;border:1px solid var(--g-line)}
+.qcard .q{font-size:12.5px;font-weight:800;color:var(--g-accent);letter-spacing:-.01em}
+.qcard p{margin-top:5px;font-size:13.5px;color:#3A4660;line-height:1.7}
+
+.ba{display:grid;gap:10px;margin-top:16px}
+@media(min-width:620px){.ba{grid-template-columns:1fr 1fr}}
+.ba-box{border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.65;border:1px solid}
+.ba-box .k{display:block;font-size:10.5px;font-weight:900;letter-spacing:.04em;margin-bottom:5px}
+.ba-box.before{background:#FDF3F3;border-color:#F6DADA;color:#7A3B3B}
+.ba-box.before .k{color:#C0504D}
+.ba-box.after{background:#F1FAF5;border-color:#CFECDC;color:#2C5B44}
+.ba-box.after .k{color:#1B7A52}
+
+.tbl-wrap{margin-top:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--g-line);border-radius:14px;background:#fff}
+table.gt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+table.gt th,table.gt td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--g-line);vertical-align:top;line-height:1.55}
+table.gt th{background:#F7F9FC;font-weight:800;color:#33415C;white-space:nowrap;font-size:12px}
+table.gt td{color:#48556B}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td b{color:var(--g-ink)}
+
+.checklist{margin-top:16px;background:#fff;border:1px solid var(--g-line);border-radius:16px;padding:6px 16px}
+.checklist li{display:flex;gap:9px;padding:11px 0;border-bottom:1px solid #F0F3F7;font-size:13.5px;line-height:1.65;color:#39455A;padding-left:0}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{display:none}
+.checklist .box{flex:0 0 auto;width:17px;height:17px;border-radius:5px;border:1.5px solid #C7D0DD;margin-top:2px}
+.checklist .box+span b{font-weight:800;color:var(--g-ink)}
+
+.steps{margin-top:16px;display:grid;gap:10px}
+.step{display:flex;gap:12px;background:#fff;border:1px solid var(--g-line);border-radius:14px;padding:14px}
+.step .n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--g-accent);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.step .tx{min-width:0}
+.step .tx b{display:block;font-size:13.5px;font-weight:800;color:var(--g-ink);letter-spacing:-.01em}
+.step .tx p{margin-top:4px;font-size:12.5px;line-height:1.65;color:#56637A}
+
+.cta-in{border-radius:16px;padding:17px 16px;background:linear-gradient(140deg,#0B1B33,#16325C);color:#fff;margin-top:22px}
+.cta-in .k{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#9FB6DA}
+.cta-in b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.45;margin-top:6px}
+.cta-in p{font-size:12px;color:#C9D6E8;line-height:1.65;margin-top:6px}
+.cta-in .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cta-in a{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#0B1B33;text-decoration:none;font-size:12.5px;font-weight:900;padding:11px 14px;border-radius:11px;flex:1;min-width:140px}
+.cta-in a.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+
+/* ---------- 목록(허브) ---------- */
+.g-grid{display:grid;gap:12px;margin-top:20px}
+.g-card{display:block;background:#fff;border:1px solid var(--g-line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(20,30,50,.03);transition:border-color .16s,transform .16s}
+.g-card:hover{border-color:#B9C6DA;transform:translateY(-2px)}
+.g-card .k{font-size:10.5px;font-weight:900;letter-spacing:.05em;color:var(--g-accent)}
+.g-card h2{font-size:16.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:7px;color:var(--g-ink)}
+.g-card p{margin-top:7px;font-size:13px;line-height:1.68;color:#56637A}
+.g-card .m{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--g-tert);font-weight:700}
+.g-card .go{margin-left:auto;color:var(--g-accent);font-weight:900;font-size:12px}
+
+.g-hub-head{padding:30px 0 0}
+.g-hub-head h1{font-size:28px;line-height:1.32;font-weight:800;letter-spacing:-.03em;margin-top:12px}
+.g-hub-head p{font-size:14.5px;line-height:1.75;color:#4A5565;margin-top:12px}
+
+/* ---------- 다음 글 ---------- */
+.next{margin-top:34px;border-top:1px solid var(--g-line);padding-top:22px}
+.next .k{font-size:11px;font-weight:800;color:var(--g-tert);letter-spacing:.04em}
+.next a{display:flex;align-items:center;gap:12px;margin-top:10px;background:#fff;border:1px solid var(--g-line);border-radius:14px;padding:14px 15px;text-decoration:none;color:inherit}
+.next a b{font-size:14px;font-weight:800;color:var(--g-ink);line-height:1.45;letter-spacing:-.02em}
+.next a span{margin-left:auto;color:var(--g-accent);font-weight:900;font-size:16px}
+
+@media (max-width:380px){
+  .g-head h1{font-size:24px}
+  .art h2{font-size:18.5px}
+  .g-wrap{padding:0 15px 60px}
+}
