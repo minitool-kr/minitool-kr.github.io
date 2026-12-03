@@ -708,7 +708,7 @@
      상태 · 저장
      ========================================================= */
   var STORE_KEY = 'minitool-seocheck-v1';
-  var state = { mode: 'url', industry: 'shop', kw: '', title: '', desc: '', hero: '', url: '' };
+  var state = { mode: 'url', industry: 'shop', kw: '', title: '', desc: '', hero: '', url: '', src: '' };
 
   function saveState() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -721,6 +721,7 @@
       if (!s || typeof s !== 'object') return;
       if (s.mode === 'url' || s.mode === 'simple') state.mode = s.mode;
       if (typeof s.industry === 'string') state.industry = s.industry;
+      if (s.src === 'url' || s.src === 'manual') state.src = s.src;
       ['kw', 'title', 'desc', 'hero', 'url'].forEach(function (k) {
         if (typeof s[k] === 'string') state[k] = s[k];
       });
@@ -793,10 +794,11 @@
   ['titleIn', 'descIn', 'heroIn'].forEach(function (id) {
     $(id).addEventListener('input', function () {
       state[id.replace('In', '')] = this.value;
+      state.src = 'manual';
       saveState();
     });
   });
-  $('kw').addEventListener('input', function () { state.kw = this.value; saveState(); });
+  $('kw').addEventListener('input', function () { state.kw = this.value; state.src = 'manual'; saveState(); });
   $('industry').addEventListener('change', function () { state.industry = this.value; saveState(); });
 
   /* =========================================================
@@ -1472,6 +1474,8 @@
       state.kw = '';
       saveState();
       fillSimple({ title: p.title, desc: p.desc, hero: p.hero });
+      state.title = p.title; state.desc = p.desc; state.hero = p.hero; state.src = 'url';
+      saveState();
       var r = scoreProfile({
         title: p.title, desc: p.desc, hero: p.hero,
         kw: ''
@@ -1488,8 +1492,26 @@
     }
   }
 
+  function resetResult() {
+    last = null;
+    $('resEmpty').hidden = false;
+    $('resBody').hidden = true;
+  }
+
   function fallbackToSimple(url) {
     $('techCard').hidden = true;
+    // 바로 앞서 URL로 읽은 문구가 남아 있으면 이번 주소의 내용이 아니므로 비운다.
+    if (state.src === 'url') {
+      $('titleIn').value = '';
+      $('descIn').value = '';
+      $('heroIn').value = '';
+      $('kw').value = '';
+      state.title = state.desc = state.hero = state.kw = '';
+      state.src = 'manual';
+      saveState();
+      ['titleIn', 'descIn', 'heroIn'].forEach(function (id) { $(id).dispatchEvent(new Event('input')); });
+      resetResult();
+    }
     setMode('simple');
     $('urlInput').value = url || $('urlInput').value;
     var note = $('fallbackNote');
