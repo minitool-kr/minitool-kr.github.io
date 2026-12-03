@@ -561,7 +561,7 @@
       if (t.length < 2 || t.length > 8) return;
       if (/^[0-9]/.test(t)) return;
       if (/(니다|세요|어요|해요|예요|이에요|합니다)$/.test(t)) return;
-      if (/(는|은|이|가|을|를|의|에|로|서|와|과|도|만|까지|부터|라고)$/.test(t)) return;
+      if (/(는|은|이|가|을|를|의|에|로|서|와|과|도|만|까지|부터|라고|면)$/.test(t)) return;
       if (seen[t]) return;
       seen[t] = 1;
       out.push('#' + t);
