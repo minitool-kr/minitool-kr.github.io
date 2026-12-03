@@ -211,6 +211,35 @@
     .res-name{font-size:30px}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "오늘 뭐 먹지? 점심·회식 메뉴 룰렛",
+  "url": "https://minitool.kr/lunch/",
+  "description": "점심 메뉴 고르기, 이제 고민 끝. 직장인 점심·연말 회식·비 오는 날 해장까지 상황에 맞는 메뉴를 골라 룰렛으로 돌려 보세요. 빼고 싶은 메뉴는 체크 해제, 먹고 싶은 메뉴는 직접 추가하고 최근 뽑은 메뉴 기록까지 남겨 드립니다.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "browserRequirements": "JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "미니툴",
+    "url": "https://minitool.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "미니툴",
+    "url": "https://minitool.kr/"
+  }
+}
+</script>
 </head>
 <body>
 <div class="mt-bar">
@@ -359,6 +388,125 @@
     <p class="foot">메뉴 목록·기록은 이 기기 안에서만 저장되고 서버로 전송되지 않습니다.</p>
   </div>
 </main>
+
+
+<!-- ===== 다른 미니툴 · 공유 (SEO/CRO) ===== -->
+
+<style>
+/* 미니툴 공통: 다른 미니툴 링크 + 공유 (SEO/CRO 블록) */
+.mt-x{max-width:760px;margin:34px auto 0;padding:0 16px;color:#191F28;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55;word-break:keep-all;text-align:left}
+.mt-x *,.mt-x *::before,.mt-x *::after{box-sizing:border-box}
+.mt-x-in{border-top:1px solid #E6EAF0;padding:22px 0 4px}
+.mt-x-h{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0}
+.mt-x-sub{margin:5px 0 0;font-size:12.5px;color:#6B7684}
+.mt-x-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+@media(min-width:560px){.mt-x-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mt-x-card{display:flex;align-items:center;gap:10px;padding:12px 13px;background:#fff;
+  border:1px solid #E6EAF0;border-radius:14px;text-decoration:none;color:inherit;
+  box-shadow:0 1px 2px rgba(20,30,50,.03);transition:border-color .15s ease,transform .15s ease}
+.mt-x-card:hover{border-color:#B9C2D0;transform:translateY(-1px)}
+.mt-x-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:#F2F4F8;
+  display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.mt-x-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mt-x-name{font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-x-desc{font-size:11.5px;color:#6B7684;line-height:1.45}
+.mt-x-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.mt-x-btn{appearance:none;-webkit-appearance:none;border:1px solid #DDE3EB;background:#fff;color:#33404F;
+  font:inherit;font-size:12.5px;font-weight:800;padding:10px 14px;border-radius:12px;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.mt-x-btn:hover{background:#F6F8FB}
+.mt-x-btn:active{transform:translateY(1px)}
+.mt-x-btn.pri{background:#0A1B33;border-color:#0A1B33;color:#fff}
+.mt-x-btn.pri:hover{background:#132F55}
+.mt-x-msg{font-size:12px;font-weight:700;color:#0A7C54;min-height:1em}
+.mt-x-faq{margin-top:26px}
+.mt-x-q{margin-top:8px;background:#fff;border:1px solid #E6EAF0;border-radius:14px;overflow:hidden}
+.mt-x-q>summary{list-style:none;cursor:pointer;padding:14px;font-size:13.5px;font-weight:700;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.mt-x-q>summary::-webkit-details-marker{display:none}
+.mt-x-q>summary .qm{color:#0A7C54;font-weight:800;flex:0 0 auto}
+.mt-x-q>summary .che{color:#8B95A1;font-size:11px;flex:0 0 auto;margin-top:2px;transition:transform .2s}
+.mt-x-q[open]>summary .che{transform:rotate(180deg)}
+.mt-x-q .a{margin:0;padding:0 14px 15px 33px;font-size:13px;color:#4A5565;line-height:1.65}
+.mt-x-q .a b{color:#191F28}
+</style>
+<section class="mt-x" aria-labelledby="mtXTitle">
+  <div class="mt-x-in">
+    <h2 class="mt-x-h" id="mtXTitle">다른 미니툴도 바로 써보기</h2>
+    <p class="mt-x-sub">지금 본 것과 이어서 보면 좋은 도구예요. 설치 없이 바로 계산됩니다.</p>
+    <div class="mt-x-grid">
+      <a class="mt-x-card" href="../coffee/">
+        <span class="mt-x-ico" aria-hidden="true">☕</span>
+        <span class="mt-x-tx"><span class="mt-x-name">커피값 내기</span><span class="mt-x-desc">룰렛·사다리·폭탄</span></span>
+      </a>
+      <a class="mt-x-card" href="../food/">
+        <span class="mt-x-ico" aria-hidden="true">🍱</span>
+        <span class="mt-x-tx"><span class="mt-x-name">배달 vs 포장 식비</span><span class="mt-x-desc">한 달 식비 절약</span></span>
+      </a>
+      <a class="mt-x-card" href="../nbbang/">
+        <span class="mt-x-ico" aria-hidden="true">🍻</span>
+        <span class="mt-x-tx"><span class="mt-x-name">N빵 정산기</span><span class="mt-x-desc">카톡 영수증까지</span></span>
+      </a>
+    </div>
+    <div class="mt-x-share">
+      <button type="button" class="mt-x-btn pri" data-mt-share="native">🔗 링크 공유하기</button>
+      <button type="button" class="mt-x-btn" data-mt-share="copy">📋 링크 복사</button>
+      <span class="mt-x-msg" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var url = location.href.split('#')[0];
+  var title = document.title.replace(/\s*\|\s*미니툴\s*$/, '');
+  function flash(el, text) {
+    var box = el.closest ? el.closest('.mt-x') : null;
+    var msg = box ? box.querySelector('.mt-x-msg') : null;
+    if (!msg) return;
+    msg.textContent = text;
+    clearTimeout(msg.__t);
+    msg.__t = setTimeout(function () { msg.textContent = ''; }, 2400);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyLink(btn) {
+    function done() { flash(btn, '링크를 복사했어요'); }
+    function fail() { flash(btn, legacyCopy(url) ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fail);
+    } else {
+      fail();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-mt-share]');
+    if (!btn) return;
+    if (btn.getAttribute('data-mt-share') === 'native' && navigator.share) {
+      navigator.share({ title: title, text: title, url: url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(btn);
+      });
+      return;
+    }
+    copyLink(btn);
+  });
+})();
+</script>
 
 <!-- 쿠팡 파트너스 다이나믹 배너 -->
 <section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
