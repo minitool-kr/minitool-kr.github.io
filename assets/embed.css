@@ -6,7 +6,10 @@
    ============================================================ */
 
 /* ---------- 임베드 모드 ---------- */
-html.mt-embed{background:#fff}
+html.mt-embed{background:#fff;scrollbar-width:thin;scrollbar-color:#D5DCE6 transparent}
+html.mt-embed::-webkit-scrollbar{width:8px;height:8px}
+html.mt-embed::-webkit-scrollbar-thumb{background:#D5DCE6;border-radius:8px}
+html.mt-embed::-webkit-scrollbar-track{background:transparent}
 html.mt-embed body{background:#fff;padding-bottom:0 !important}
 html.mt-embed .mt-bar,
 html.mt-embed .site-header,
