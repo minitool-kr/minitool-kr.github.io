@@ -874,7 +874,19 @@
   function wireChar(key, text) {
     var el = document.querySelector('[data-out="' + key + '"]');
     if (!el) return;
-    el.textContent = text;
+    // 해시태그가 '#'과 단어 사이에서 줄바꿈되지 않도록 토큰 단위로 감쌉니다.
+    el.textContent = '';
+    text.split(/(#[^\s#]+)/).forEach(function (part) {
+      if (!part) return;
+      if (part.charAt(0) === '#') {
+        var sp = document.createElement('span');
+        sp.style.whiteSpace = 'nowrap';
+        sp.textContent = part;
+        el.appendChild(sp);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
     var ch = CHANNELS.filter(function (c) { return c.key === key; })[0];
     var cc = document.querySelector('[data-char="' + key + '"]');
     if (cc) {
