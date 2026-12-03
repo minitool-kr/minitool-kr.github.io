@@ -46,6 +46,11 @@ html.mt-embed .hero{padding-bottom:4px}
 .mt-embed-x:hover{background:#EDF1F7;color:#4A5565}
 .mt-embed-desc{margin:5px 0 10px;font-size:12px;line-height:1.6;color:#6B7684;word-break:keep-all}
 .mt-embed-desc a{color:#0A7C54;font-weight:700;text-decoration:underline}
+.mt-embed-size{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;font-weight:700;color:#4A5565}
+.mt-embed-size label{font-weight:800;color:#33404F}
+.mt-embed-size input{width:78px;padding:6px 8px;border:1px solid #DFE6EF;border-radius:8px;background:#fff;color:#33404F;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.3;text-align:right}
+.mt-embed-size input:focus{outline:2px solid #9CC8FF;outline-offset:1px}
+.mt-embed-sizehint{margin-left:2px;font-size:11px;font-weight:600;color:#8B95A1}
 .mt-embed-code{
   display:block;width:100%;height:92px;box-sizing:border-box;padding:10px 11px;
   border:1px solid #DFE6EF;border-radius:10px;background:#fff;color:#33404F;

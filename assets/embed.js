@@ -87,9 +87,13 @@
     var base = canonicalBase();
     var embedUrl = base + '?embed=1';
     var pageTitle = (doc.title || '미니툴 계산기').replace(/\s*\|\s*미니툴\s*$/, '').trim();
-    var snippet = '<iframe src="' + embedUrl + '" width="100%" height="680" '
-      + 'style="border:0;border-radius:16px;overflow:hidden;" loading="lazy" '
-      + 'title="' + escapeAttr(pageTitle) + '"></iframe>';
+    function buildSnippet(h) {
+      return '<iframe src="' + embedUrl + '" width="100%" height="' + h + '" '
+        + 'style="border:0;border-radius:16px;overflow:hidden;" loading="lazy" '
+        + 'title="' + escapeAttr(pageTitle) + '"></iframe>';
+    }
+
+    var defaultHeight = 680;
 
     var panel = doc.createElement('div');
     panel.className = 'mt-embed-panel';
@@ -101,16 +105,36 @@
       + '<button type="button" class="mt-embed-x" data-mt-embed-close aria-label="임베드 코드 패널 닫기">✕</button>'
       + '</div>'
       + '<p class="mt-embed-desc">아래 코드를 HTML 편집 화면에 붙여 넣으면 설치 없이 바로 계산되는 미니툴이 들어갑니다. '
-      + '높이는 680px로 넣었으니 화면에 맞게 숫자를 바꿔도 됩니다. '
       + '<a href="' + embedUrl + '" target="_blank" rel="noopener">임베드 화면 미리보기</a>'
       + '<br>티스토리·워드프레스·개인 홈페이지에서 잘 동작하고, iframe을 막는 편집기(네이버 블로그 등)에서는 붙지 않을 수 있어요.</p>'
+      + '<div class="mt-embed-size"><label for="mtEmbedH">높이</label>'
+      + '<input type="number" id="mtEmbedH" value="' + defaultHeight + '" min="320" max="3000" step="20" inputmode="numeric">'
+      + '<span>px</span><span class="mt-embed-sizehint">길면 1,200~2,000px로 늘리면 한 번에 보여요</span></div>'
       + '<textarea class="mt-embed-code" readonly spellcheck="false" aria-label="임베드 코드"></textarea>'
       + '<div class="mt-embed-actions">'
       + '<button type="button" class="mt-x-btn pri" data-mt-embed-copy>📋 코드 복사</button>'
       + '<a class="mt-x-btn" href="' + embedUrl + '" target="_blank" rel="noopener">새 창 미리보기</a>'
       + '<span class="mt-embed-msg" role="status" aria-live="polite"></span>'
       + '</div>';
-    panel.querySelector('.mt-embed-code').value = snippet;
+    var code = panel.querySelector('.mt-embed-code');
+    var heightInput = panel.querySelector('#mtEmbedH');
+    code.value = buildSnippet(defaultHeight);
+
+    function currentSnippet() {
+      var h = parseInt(heightInput.value, 10);
+      if (!isFinite(h)) h = defaultHeight;
+      h = Math.max(320, Math.min(3000, h));
+      return buildSnippet(h);
+    }
+    heightInput.addEventListener('input', function () {
+      code.value = currentSnippet();
+      panelMsg.textContent = '';
+    });
+    heightInput.addEventListener('blur', function () {
+      var h = parseInt(heightInput.value, 10);
+      heightInput.value = isFinite(h) ? Math.max(320, Math.min(3000, h)) : defaultHeight;
+      code.value = currentSnippet();
+    });
 
     var btn = doc.createElement('button');
     btn.type = 'button';
@@ -135,6 +159,8 @@
     }
 
     function copySnippet() {
+      var snippet = currentSnippet();
+      code.value = snippet;
       copyText(snippet, function (ok) {
         if (ok) {
           say('임베드 코드를 복사했어요. 붙여 넣을 곳에 그대로 넣으면 됩니다.');
