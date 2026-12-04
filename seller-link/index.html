@@ -482,7 +482,7 @@ body{margin:0}
   <section class="actions" aria-label="저장과 공유">
     <div class="btn-row">
       <button class="btn btn-main" type="button" id="btnCopy">🔗 공유 링크 복사</button>
-      <button class="btn btn-ghost" type="button" id="btnOpen">↗ 새 창에서 보기</button>
+      <a class="btn btn-ghost" id="btnOpen" href="#" target="_blank" rel="noopener">↗ 새 창에서 보기</a>
       <button class="btn btn-ghost" type="button" id="btnDownload">⬇ HTML 파일 저장</button>
     </div>
     <div class="urlbox">
@@ -833,6 +833,8 @@ body{margin:0}
     var url = shareUrlFor(state);
     var input = $('#shareUrl');
     if (input) input.value = url;
+    var open = $('#btnOpen');
+    if (open) open.href = url;
     var len = $('#urlLen');
     if (len) len.textContent = url.length + '자';
     return url;
@@ -947,10 +949,6 @@ body{margin:0}
 
     $('#btnCopy').addEventListener('click', doCopy);
     $('#btnCopy2').addEventListener('click', doCopy);
-
-    $('#btnOpen').addEventListener('click', function () {
-      window.open(renderUrl(), '_blank', 'noopener');
-    });
 
     $('#btnDownload').addEventListener('click', downloadHtml);
   }
