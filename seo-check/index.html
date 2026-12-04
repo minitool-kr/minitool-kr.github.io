@@ -296,6 +296,10 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;background:rgba(26,29,50,.94);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s ease;max-width:calc(100% - 32px);text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  @media (min-width:920px){
+    .ext-sec{max-width:760px}
+  }
+
   @media (max-width:359px){
     .score-ring{width:98px;height:98px}
     .score-ring b{font-size:30px}
