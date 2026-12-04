@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F5FB">
 <title>SEO·AI검색 점수 10초 진단기 | 내 사이트 몇 점? · 미니툴</title>
 <meta name="description" content="사이트 주소나 제목·설명·첫 화면 문구만 넣으면 10초 만에 SEO 40점·AI 검색 준비도 30점·첫 화면 전환율 30점으로 채점합니다. 막힌 곳 Top 3와 바로 고치는 팁, 스마트스토어·블로그 예시까지 무료로 확인하세요.">
-<meta name="keywords" content="SEO 점수, SEO 진단, AI 검색 최적화, GEO, 제미나이 최적화, 챗GPT 검색, 무료 SEO 진단, 스마트스토어 SEO, 네이버 블로그 SEO, 메타 설명, 제목 최적화, 전환율, CRO, 첫 화면 카피">
+<meta name="keywords" content="SEO 점수, SEO 진단, AI 검색 최적화, GEO, 제미나이 최적화, 챗GPT 검색, 무료 SEO 진단, 스마트스토어 SEO, 네이버 블로그 SEO, 메타 설명, 제목 최적화, 전환율, CRO, 첫 화면 카피, 리뷰 분석, 사장님 답글, 크롬 확장프로그램">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://minitool.kr/seo-check/">
 <meta property="og:type" content="website">
@@ -78,6 +78,14 @@
         "@type": "Answer",
         "text": "결과에 나오는 '지금 막혀 있는 곳' 순서대로 고치면 됩니다. 보통 제목 앞부분의 핵심 키워드, 설명의 길이와 구체적 수치, 첫 화면의 행동 유도 문구 순으로 효과가 큽니다. 한 번에 다 바꾸지 말고 하나씩 바꿔 다시 진단해 보세요."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 크롬 확장프로그램은 어떻게 설치하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "페이지 아래 무료 보너스 툴 섹션에서 zip 파일을 내려받아 압축을 풀고, 크롬 주소창에 chrome://extensions를 입력해 오른쪽 위 개발자 모드를 켠 뒤 '압축해제된 확장 프로그램을 로드합니다'를 눌러 압축 푼 폴더를 선택하면 됩니다. 설치 1분이면 끝나고, 리뷰 분석과 답글 생성 모두 브라우저 안에서만 처리되고 외부로 전송되지 않아요."
+      }
     }
   ]
 }
@@ -91,6 +99,10 @@
   [hidden]{display:none!important}
   .hero h1{word-break:keep-all}
   .hero .free{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11.5px;font-weight:800;color:#0A7048;background:#E6F7EF;padding:5px 10px;border-radius:999px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hero-badges .free{margin-top:0}
+  .hero .hero-ext{display:inline-flex;align-items:center;gap:5px;margin-top:0;font-size:11.5px;font-weight:800;color:#33417A;background:#EEF2FF;padding:5px 10px;border-radius:999px;text-decoration:none}
+  .hero .hero-ext:active{background:#E4E9FF}
 
   /* ---------- 탭 ---------- */
   .tabs .segmented{margin-top:0;background:#E7E9F4}
@@ -212,6 +224,58 @@
   .cta-btn:active{transform:translateY(1px)}
   .cta-note{margin-top:8px;font-size:10.5px;color:#8FA6C7;text-align:center;line-height:1.5}
 
+  /* ---------- 결과 직하 전환 배너 (크몽 정밀 진단) ---------- */
+  .cta-band{margin-top:18px;border-radius:16px;padding:16px 15px 14px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#FFF4E4 0%,#FFFFFF 64%);border:1.5px solid #F7C57B;
+    box-shadow:0 12px 26px -20px rgba(191,116,15,.95)}
+  .cta-band .band-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cta-band .band-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:#7A3E00;background:#FFC978;padding:5px 9px;border-radius:999px}
+  .cta-band .band-price{font-size:10.5px;font-weight:900;color:#8A5A00;background:#FFF0D1;border-radius:8px;padding:5px 8px;white-space:nowrap;letter-spacing:-.01em}
+  .cta-band h3{margin-top:10px;font-size:16px;font-weight:900;letter-spacing:-.035em;line-height:1.36;color:#1C1206}
+  .cta-band h3 em{font-style:normal;color:#C2410C}
+  .cta-band .band-desc{margin-top:8px;font-size:12.5px;color:#5C5245;line-height:1.62;letter-spacing:-.01em}
+  .cta-band .band-desc b{color:#1C1206;font-weight:800}
+  .cta-band .band-list{margin-top:9px;display:grid;gap:4px}
+  .cta-band .band-list li{font-size:11.5px;color:#6B5D4A;padding-left:13px;position:relative;line-height:1.5}
+  .cta-band .band-list li::before{content:"·";position:absolute;left:4px;top:-2px;color:#E08A1E;font-weight:900;font-size:15px}
+  .cta-band .band-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;
+    background:#FF5A00;color:#fff;text-decoration:none;border-radius:12px;padding:13px 12px;
+    font-size:14px;font-weight:900;letter-spacing:-.02em;box-shadow:0 10px 18px -12px rgba(255,90,0,.95)}
+  .cta-band .band-btn:active{transform:translateY(1px)}
+  .cta-band .band-note{margin-top:7px;text-align:center;font-size:10.5px;color:#9A8A74;line-height:1.5}
+
+  /* ---------- 무료 크롬 확장툴 (결과 안 미니 카드) ---------- */
+  .ext-mini{margin-top:14px;border-radius:16px;padding:15px 14px;background:#F2F5FF;border:1px solid #D8E1FA}
+  .ext-mini .tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#3B45B8;background:#E4E9FF;padding:4px 8px;border-radius:999px;letter-spacing:-.01em}
+  .ext-mini h3{margin-top:8px;font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4;color:#191F28}
+  .ext-mini p{margin-top:6px;font-size:12px;color:#5B6577;line-height:1.6}
+  .ext-mini a{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:11px;background:#fff;border:1px solid #C8D3F0;border-radius:11px;padding:11px 10px;font-size:12.5px;font-weight:900;color:#33417A;text-decoration:none}
+  .ext-mini a:active{background:#F7F9FF}
+
+  /* ---------- 무료 크롬 확장툴 (페이지 하단 보너스 툴 섹션) ---------- */
+  .ext-sec{margin:26px 0 8px;border-radius:20px;padding:20px 16px;background:#fff;
+    border:1px solid rgba(20,30,50,.05);box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 22px rgba(20,30,50,.05)}
+  .ext-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:#0A7048;background:#E6F7EF;padding:5px 10px;border-radius:999px;letter-spacing:-.01em}
+  .ext-sec h2{margin-top:11px;font-size:19px;font-weight:900;letter-spacing:-.035em;line-height:1.34;color:#191F28}
+  .ext-lead{margin-top:9px;font-size:12.5px;color:#5B6577;line-height:1.7}
+  .ext-lead b{color:#191F28;font-weight:800}
+  .ext-shot{margin-top:14px;display:flex;justify-content:center}
+  .ext-shot img{width:100%;max-width:250px;height:auto;border-radius:12px;border:1px solid #E4E8F0;
+    box-shadow:0 12px 26px -20px rgba(20,30,50,.8);display:block}
+  .ext-dl{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;background:var(--blue);color:#fff;border-radius:13px;padding:13px 10px;text-decoration:none;font-size:14px;font-weight:900;letter-spacing:-.02em;box-shadow:0 10px 20px -14px rgba(86,97,224,.95)}
+  .ext-dl span{font-size:10.5px;font-weight:800;color:#DDE1FF;letter-spacing:0}
+  .ext-dl:active{transform:translateY(1px)}
+  .ext-meta{margin-top:8px;text-align:center;font-size:10.5px;color:#8B95A1;line-height:1.55}
+  .ext-steps-t{margin-top:18px;font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:#191F28}
+  .ext-steps{display:grid;gap:7px;margin-top:9px;counter-reset:ext}
+  .ext-steps li{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:11px 12px;background:#F7F8FD;border-radius:11px;border:1px solid #EDF0F7}
+  .ext-steps li::before{counter-increment:ext;content:counter(ext);width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+  .ext-steps b{display:block;font-size:12.5px;font-weight:900;color:#191F28;letter-spacing:-.01em}
+  .ext-steps span{display:block;margin-top:3px;font-size:11.5px;color:#5B6577;line-height:1.55}
+  .ext-steps span b{display:inline;font-weight:800;color:#33417A}
+  .ext-upsell{margin-top:14px;padding:13px 12px;border-radius:12px;background:linear-gradient(140deg,#0B1B33 0%,#16325C 100%);color:#fff;font-size:11.5px;line-height:1.6}
+  .ext-upsell a{display:inline-flex;align-items:center;gap:4px;margin-top:9px;color:#0B1B33;background:#fff;border-radius:9px;padding:9px 12px;font-size:11.5px;font-weight:900;text-decoration:none;letter-spacing:-.01em}
+
   /* ---------- URL에서 읽은 기술 신호 ---------- */
   .tech-list{display:grid;gap:7px;margin-top:12px}
   .tech-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5}
@@ -236,6 +300,8 @@
     .score-ring{width:98px;height:98px}
     .score-ring b{font-size:30px}
     .cta-card h3{font-size:15px}
+    .cta-band h3{font-size:15px}
+    .ext-sec h2{font-size:17.5px}
   }
 </style>
 <script type="application/ld+json">
@@ -267,6 +333,31 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "첫화면연구소 - 리뷰 & 전환율 1클릭 분석기",
+  "url": "https://minitool.kr/seo-check/#extDownload",
+  "downloadUrl": "https://minitool.kr/downloads/firstscreen-review-extension.zip",
+  "softwareVersion": "1.1.0",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome 102 이상, Edge",
+  "description": "스마트스토어·쿠팡·네이버 플레이스·쇼핑몰 상품 페이지의 리뷰 키워드와 첫 화면 전환 요소를 1클릭으로 분석하고, 사장님 리뷰 답글 3가지를 생성하는 무료 크롬 확장프로그램입니다. 분석은 브라우저 안에서만 실행됩니다.",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "첫화면연구소",
+    "url": "https://kmong.com/@첫화면연구소"
+  }
+}
+</script>
 </head>
 <body>
 <div class="mt-bar">
@@ -280,7 +371,10 @@
     <span class="eyebrow">무료 · 10초 진단</span>
     <h1>내 사이트,<br>몇 점일까?</h1>
     <p>제목·설명·첫 화면 문구만 넣으면<br>SEO·AI 검색·전환율을 100점 만점으로 채점해요.</p>
-    <span class="free">🔒 입력한 내용은 서버로 보내지 않아요</span>
+    <div class="hero-badges">
+      <span class="free">🔒 입력한 내용은 서버로 보내지 않아요</span>
+      <a class="hero-ext" href="#extDownload">🎁 무료 크롬 확장툴도 있어요 →</a>
+    </div>
   </header>
 
   <div class="layout">
@@ -415,6 +509,23 @@
             <div class="bl-list" id="blList"></div>
           </div>
 
+          <!-- 감점 요인 바로 아래 · 크몽 정밀 리포트 전환 배너 -->
+          <div class="cta-band">
+            <div class="band-top">
+              <span class="band-tag">1:1 정밀 진단 리포트</span>
+              <span class="band-price">49,000원~</span>
+            </div>
+            <h3>점수만 보고 끝내지 마세요.<br><em>실제 수정안</em>까지 받아보세요</h3>
+            <p class="band-desc">위 감점 요인은 제목·설명·첫 화면만 본 결과예요. 페이지 전체를 12~24쪽 PDF 리포트로 진단해 <b>바로 붙여 넣는 수정 문구와 코드</b>까지 정리해 드립니다.</p>
+            <ul class="band-list">
+              <li>페이지별 SEO·AI 검색·전환율 진단 (0~100점 + 우선순위)</li>
+              <li>붙여 넣기만 하면 되는 제목·설명·CTA 문구</li>
+              <li>24시간 안에 리포트 전달 · 전달 전 전액 환불</li>
+            </ul>
+            <a class="band-btn" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽에서 정밀 진단 받기 →</a>
+            <p class="band-note">첫화면연구소 · 크몽 안전결제로 진행돼요</p>
+          </div>
+
           <div class="wins" id="winsWrap" hidden>
             <p class="t">잘하고 있어요</p>
             <div class="win-chips" id="winChips"></div>
@@ -436,6 +547,14 @@
             </ul>
             <a class="cta-btn" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽에서 정밀 진단 받아보기 →</a>
             <p class="cta-note">첫화면연구소의 크몽 서비스 · 49,000원부터 · 결제·환불은 크몽 안전결제로 진행돼요.</p>
+          </div>
+
+          <!-- 무료 크롬 확장툴 미니 카드 -->
+          <div class="ext-mini">
+            <span class="tag">🎁 무료 보너스 툴</span>
+            <h3>스마트스토어·쿠팡 리뷰 10초 분석<br>+ 사장님 답글 3초 생성</h3>
+            <p>크롬 확장프로그램 하나로 리뷰 키워드와 첫 화면 전환 요소를 진단하고, 불만 리뷰에는 답글 3개를 바로 만들어요. 무료예요.</p>
+            <a href="#extDownload">무료 설치 방법 보기 ↓</a>
           </div>
         </div>
       </section>
@@ -492,6 +611,10 @@
         <summary><span class="qm">Q</span><span>점수가 낮으면 무엇부터 고쳐야 하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
         <p class="a">결과에 나오는 <b>'지금 막혀 있는 곳'</b> 순서대로 고치면 됩니다. 보통 제목 앞부분의 핵심 키워드, 설명의 길이와 구체적 수치, 첫 화면의 행동 유도 문구 순으로 효과가 큽니다. 한 번에 다 바꾸지 말고 하나씩 바꿔 다시 진단해 보세요.</p>
       </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>무료 크롬 확장프로그램은 어떻게 설치하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <p class="a">페이지 아래 <b>무료 보너스 툴</b> 섹션에서 zip 파일을 내려받아 압축을 풀고, 크롬 주소창에 <b>chrome://extensions</b>를 입력해 오른쪽 위 <b>개발자 모드</b>를 켠 뒤 <b>'압축해제된 확장 프로그램을 로드합니다'</b>를 눌러 압축 푼 폴더를 선택하면 됩니다. 설치 1분이면 끝나고, 리뷰 분석과 답글 생성 모두 브라우저 안에서만 처리되고 외부로 전송되지 않아요.</p>
+      </details>
     </div>
 
     <div class="disclaimer">
@@ -500,6 +623,31 @@
     </div>
     <p class="foot">입력한 내용은 이 기기 안에서만 저장되고 서버로 전송되지 않습니다.</p>
   </div>
+
+  <!-- ================= 보너스 툴: 무료 크롬 확장프로그램 ================= -->
+  <section class="ext-sec" id="extDownload" aria-labelledby="extTitle">
+    <span class="ext-kicker">🎁 무료 보너스 툴 · 크롬 확장프로그램</span>
+    <h2 id="extTitle">스마트스토어·쿠팡 리뷰 10초 분석<br>+ 사장님 답글 3초 생성</h2>
+    <p class="ext-lead">상품 페이지를 열고 아이콘만 누르면 <b>리뷰 키워드(긍정·불만)</b>와 <b>첫 화면 전환 요소(제목·CTA·가격·배송·리뷰·신뢰·이미지 alt·모바일)</b>를 한 화면에서 진단해요. 불만 리뷰에는 <b>사과·해결형 / 친근·재방문형 / 단호·사실안내형</b> 답글 3개를 만들어 줍니다. 설치 무료, 광고 없음, 서버 전송 없음.</p>
+    <div class="ext-shot">
+      <img src="firstscreen-review-popup.png" alt="첫화면연구소 크롬 확장프로그램 리뷰 분석 화면 — 네이버 스마트스토어 상품의 첫 화면 양호도 80점과 먼저 고칠 3곳" loading="lazy" width="400" height="600">
+    </div>
+    <a class="ext-dl" href="../downloads/firstscreen-review-extension.zip" download>⬇ 크롬 확장프로그램 무료 다운로드<span>firstscreen-review-extension.zip · v1.1.0 · 57KB</span></a>
+    <p class="ext-meta">크롬 102 이상 · 엣지 동일 · 설치 1분 · 분석은 모두 브라우저 안에서만 실행돼요</p>
+
+    <h3 class="ext-steps-t">설치 3단계</h3>
+    <ol class="ext-steps">
+      <li><div><b>압축 풀기</b><span>내려받은 zip 파일의 압축을 풀어요. 폴더 안에 <b>manifest.json</b>이 보이면 정상이에요.</span></div></li>
+      <li><div><b>chrome://extensions 접속 → 개발자 모드 켜기</b><span>크롬 주소창에 <b>chrome://extensions</b>를 치고, 오른쪽 위 <b>개발자 모드</b> 스위치를 켜요.</span></div></li>
+      <li><div><b>‘압축해제된 확장 프로그램을 로드합니다’</b><span>왼쪽 위 버튼을 누르고 압축을 푼 폴더를 선택하면 끝. 퍼즐 아이콘에서 핀 고정하면 도구 모음에서 바로 써요.</span></div></li>
+    </ol>
+    <p class="ext-meta" style="text-align:left;margin-top:10px">※ 압축을 푼 폴더를 지우거나 옮기면 확장이 사라지니, 계속 쓰려면 문서 폴더 등에 두세요. 엣지는 <b>edge://extensions</b>에서 같은 방식으로 설치해요.</p>
+
+    <div class="ext-upsell">
+      상세페이지까지 한 번에 손보고 싶다면?<br>
+      <a href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽 정밀 진단 받기 →</a>
+    </div>
+  </section>
 </main>
 
 
