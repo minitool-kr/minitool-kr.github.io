@@ -134,6 +134,11 @@
   .footer-links a:hover{text-decoration:underline}
   .footer-note{width:100%;color:#8792A4;font-size:11.5px;line-height:1.7;margin:0}
   .footer-note a{color:#8792A4}
+  .footer-badges{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:2px}
+  .footer-badges .badges-label{font-size:10.5px;font-weight:700;color:#8792A4;letter-spacing:.04em;text-transform:uppercase}
+  .footer-badges a{display:inline-flex;line-height:0;opacity:.8;transition:opacity .15s ease}
+  .footer-badges a:hover,.footer-badges a:focus-visible{opacity:1}
+  .footer-badges img{height:32px;width:auto;display:block}
 
   @media (max-width:520px){
     .hero{padding:34px 0 24px}
@@ -448,6 +453,12 @@
       <a href="about.html">소개</a>
       <a href="contact.html">문의·제보</a>
     </nav>
+    <div class="footer-badges" aria-label="디렉토리 등재">
+      <span class="badges-label">Listed on</span>
+      <a href="https://startupfa.me/s/-79?utm_source=minitool.kr" target="_blank" rel="noopener"><img src="https://startupfa.me/badge?t=classic&amp;theme=default" alt="MiniTool KR - Featured on Startup Fame" height="32" width="101"></a>
+      <a href="https://findly.tools/?utm_source=minitool.kr" target="_blank" rel="noopener"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" height="32" width="101"></a>
+      <a href="https://twelve.tools/" target="_blank" rel="noopener"><img src="https://twelve.tools/badge1-light.svg" alt="Featured on Twelve Tools" height="32" width="119"></a>
+    </div>
     <p class="footer-note">© 2026 미니툴. 이 사이트의 도구는 정보 제공 목적이며, 특정 금융상품의 가입이나 투자를 권유하지 않습니다. 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다.</p>
   </div>
 </footer>
