@@ -176,6 +176,7 @@ a{text-decoration:none;color:inherit}
 }
 .thumb::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(255,255,255,.62);border-radius:9px}
 .t-coffee{background:linear-gradient(145deg,#D9C3A5,#B99C7B)}
+.t-coffee2{background:linear-gradient(145deg,#C8AE8C,#A2805C)}
 .t-drink{background:linear-gradient(145deg,#CBDCC9,#9FBCA4)}
 .t-brunch{background:linear-gradient(145deg,#F0D7B9,#D8AE86)}
 .t-dessert{background:linear-gradient(145deg,#EED5CF,#D3ABA2)}
@@ -452,7 +453,7 @@ footer .made a{color:var(--sub);font-weight:700;border-bottom:1px solid #DCCFBD}
       ok:'우유: 국내산 1등급', oe:'Milk: Korean, grade 1',
       vol:'355ml', al:['milk'], kcal:'약 180kcal', tags:[] },
 
-    { id:'flat', cat:'coffee', e:'☕️', p:5500, ko:'플랫화이트', en:'Flat White',
+    { id:'flat', cat:'coffee', e:'☕️', tint:'t-coffee2', p:5500, ko:'플랫화이트', en:'Flat White',
       dk:'리스트레토 두 샷에 우유를 얇게. 진하고 짧게.', de:'Two ristretto shots with a thin layer of milk. Short and strong.',
       ok:'우유: 국내산 1등급', oe:'Milk: Korean, grade 1',
       vol:'280ml', al:['milk'], kcal:'약 150kcal', tags:[] },
@@ -693,7 +694,7 @@ footer .made a{color:var(--sub);font-weight:700;border-bottom:1px solid #DCCFBD}
 
     return '<article class="item' + (it.sold ? ' soldout' : '') + (openId === it.id ? ' open' : '') + '" data-id="' + it.id + '">'
       + '<button class="item-main" type="button" aria-expanded="' + (openId === it.id ? 'true' : 'false') + '">'
-        + '<div class="thumb ' + (CATS.filter(function(c){ return c.id === it.cat; })[0].tint) + '">'
+        + '<div class="thumb ' + (it.tint || CATS.filter(function(c){ return c.id === it.cat; })[0].tint) + '">'
           + '<span class="e">' + it.e + '</span>'
           + (it.sold ? '<span class="so">' + t('soldout') + '</span>' : '')
         + '</div>'
