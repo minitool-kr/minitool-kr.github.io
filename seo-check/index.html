@@ -1339,22 +1339,26 @@
         if (h) return h;
       } catch (e) {}
     }
-    var t = norm(state.title).replace(/\s*[|｜:·]\s*[\s\S]*$/, '').trim();
-    if (t) return t.length > 22 ? t.slice(0, 22) + '…' : t;
-    return norm(state.kw) || '내 브랜드';
+    var cand = norm(state.title).split(/[|｜:·,]/)[0].trim()
+      .replace(/^["'“”‘’\[\]]+|["'“”‘’\[\]]+$/g, '')
+      .replace(/\s*(추천|후기|비교|정리|방법|순위|가격|할인|최저가|세일|이벤트)$/, '')
+      .trim();
+    if (cand.length >= 2 && cand.length <= 16) return cand;
+    return '';
   }
 
   function renderAiNote(r) {
     var kw = norm(state.kw) || norm(r.kw);
     var brand = aiBrandName();
+    var subject = brand || kw || '이 페이지';
     var pair = AI_Q[state.industry] || AI_Q.etc;
-    function fill(s) { return s.replace(/\{kw\}/g, kw || brand); }
+    function fill(s) { return s.replace(/\{kw\}/g, kw || subject); }
     aiQuestions = [
       fill(pair[0]),
       fill(pair[1]),
-      brand + ' 어때? 후기랑 장단점 알려줘'
+      subject + ' 어때? 후기랑 장단점 알려줘'
     ];
-    $('aiBrand').textContent = brand;
+    $('aiBrand').textContent = brand || (kw ? '‘' + kw + '’' : '내 사이트');
     $('aiBasis').textContent = kw ? '‘' + kw + '’' : '지금 진단한 페이지';
     var hints = [
       '키워드로 찾는 손님이 실제로 묻는 말',
