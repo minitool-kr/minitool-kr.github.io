@@ -564,7 +564,7 @@
               <span class="ai-kicker">AI 검색 노출 점검 예시</span>
               <span class="ai-engines">ChatGPT · 퍼플렉시티</span>
             </div>
-            <h3>손님이 AI에게 물으면, <em id="aiBrand">내 사이트</em>가 답에 나올까요?</h3>
+            <h3>손님이 AI에게 물으면, <em id="aiBrand">내 사이트</em><span id="aiJosa">가</span> 답에 나올까요?</h3>
             <p class="ai-lead"><b id="aiBasis">이 페이지</b> 기준으로 AI에게 물어볼 질문 3개를 만들었어요. 새 세션에서 그대로 물어보고, 답에 우리 브랜드가 나오는지 세어 보세요.</p>
             <ol class="ai-qs" id="aiQs"></ol>
             <div class="ai-actions">
@@ -1347,6 +1347,13 @@
     return '';
   }
 
+  function josa(word) {
+    var s = String(word || '');
+    var c = s.charCodeAt(s.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '이' : '가';
+    return '이';
+  }
+
   function renderAiNote(r) {
     var kw = norm(state.kw) || norm(r.kw);
     var brand = aiBrandName();
@@ -1359,11 +1366,12 @@
       subject + ' 어때? 후기랑 장단점 알려줘'
     ];
     $('aiBrand').textContent = brand || (kw ? '‘' + kw + '’' : '내 사이트');
+    $('aiJosa').textContent = josa(subject);
     $('aiBasis').textContent = kw ? '‘' + kw + '’' : '지금 진단한 페이지';
     var hints = [
       '키워드로 찾는 손님이 실제로 묻는 말',
       '비교할 때 AI가 어떤 기준을 쓰는지 확인',
-      '브랜드 이름을 직접 넣어 답에 나오는지 확인'
+      brand ? '내 브랜드·사이트 이름이 답에 나오는지 확인' : '추천 목록에 비슷한 곳들이 나오는지 확인'
     ];
     $('aiQs').innerHTML = aiQuestions.map(function (q, i) {
       return '<li><p>' + esc(q) + '<span>' + hints[i] + '</span></p></li>';
