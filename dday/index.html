@@ -504,18 +504,31 @@
     return a;
   }
 
+  // '윤5'·'闰五月'·'五月'처럼 숫자가 아닌 표기가 섞여 와도 월 숫자를 뽑아낸다.
+  var CN_MONTH = { '正': 1, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12, '冬': 11, '腊': 12, '臘': 12 };
+  function monthNum(txt) {
+    var digits = String(txt).replace(/[^0-9]/g, '');
+    if (digits) return parseInt(digits, 10);
+    var han = String(txt).replace(/[^正一二三四五六七八九十冬腊臘]/g, '');
+    return CN_MONTH[han] || null;
+  }
+
   function lunarOf(dt) {
     var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 12);
     var parts = LUNAR_KO.formatToParts(d);
-    var y = null, m = null, day = null;
+    var y = null, mV = '', day = null;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       if (p.type === 'relatedYear') y = parseInt(p.value, 10);
       else if (p.type === 'year') { if (y === null) y = parseInt(p.value, 10); }
-      else if (p.type === 'month') m = parseInt(p.value, 10);
+      else if (p.type === 'month') mV = String(p.value);
       else if (p.type === 'day') day = parseInt(p.value, 10);
     }
-    var leap = LUNAR_ZH.format(d).indexOf('闰') >= 0;
+    // 윤달 표시는 '윤5'(한국어)처럼 월 이름에 붙어 오므로, 표시에서 먼저 판별한다.
+    var zhM = LUNAR_ZH.format(d);
+    var leap = /윤|闰|bis|leap/i.test(mV) || zhM.indexOf('闰') >= 0;
+    var m = monthNum(mV);
+    if (m === null) m = monthNum(zhM);   // 로캘이 숫자를 주지 않을 때(한자·다른 표기) 대비
     return { year: y, month: m, day: day, leap: leap };
   }
 
