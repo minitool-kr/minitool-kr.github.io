@@ -253,6 +253,33 @@
   .ext-mini a{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:11px;background:#fff;border:1px solid #C8D3F0;border-radius:11px;padding:11px 10px;font-size:12.5px;font-weight:900;color:#33417A;text-decoration:none}
   .ext-mini a:active{background:#F7F9FF}
 
+  /* ---------- AI 검색 노출 점검 예시 ---------- */
+  .ai-note{margin-top:16px;border-radius:16px;padding:16px 14px 14px;background:#F2F5FF;border:1px solid #D8E1FA}
+  .ai-note .ai-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ai-note .ai-kicker{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#3B45B8;background:#E4E9FF;padding:4px 9px;border-radius:999px;letter-spacing:-.01em}
+  .ai-note .ai-engines{font-size:10.5px;font-weight:800;color:#6B7684}
+  .ai-note h3{margin-top:10px;font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.42;color:#191F28;word-break:keep-all}
+  .ai-note h3 em{font-style:normal;color:var(--blue-d)}
+  .ai-note .ai-lead{margin-top:7px;font-size:12px;color:#5B6577;line-height:1.65;letter-spacing:-.01em}
+  .ai-note .ai-lead b{color:#191F28;font-weight:800}
+  .ai-qs{display:grid;gap:7px;margin-top:12px;counter-reset:aiq}
+  .ai-qs li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;background:#fff;border:1px solid #DFE5F6;border-radius:11px;padding:10px 11px}
+  .ai-qs li::before{counter-increment:aiq;content:"Q" counter(aiq);font-size:10px;font-weight:900;color:var(--blue-d);background:var(--blue-soft);border-radius:6px;padding:3px 0;text-align:center;line-height:1.3}
+  .ai-qs p{font-size:12.5px;font-weight:800;color:#191F28;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+  .ai-qs span{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:#8B95A1;line-height:1.5;letter-spacing:-.01em}
+  .ai-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+  .ai-copy{flex:1 1 140px;border:1px solid #C8D3F0;background:#fff;border-radius:10px;padding:11px 10px;font-size:12px;font-weight:900;color:#33417A;letter-spacing:-.01em;transition:background .15s}
+  .ai-copy:active{background:#F7F9FF}
+  .ai-copy.done{background:#E6F7EF;border-color:transparent;color:#0A7048}
+  .ai-link{flex:1 1 140px;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 10px;font-size:12px;font-weight:900;background:var(--blue);color:#fff;text-decoration:none;letter-spacing:-.01em;box-shadow:0 8px 16px -12px rgba(86,97,224,.9)}
+  .ai-link:active{transform:translateY(1px)}
+  .ai-cta{display:grid;gap:6px;margin-top:10px}
+  .ai-cta a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:10px;background:#fff;border:1px solid #DFE5F6;font-size:11.5px;color:#33417A;text-decoration:none;line-height:1.4;letter-spacing:-.01em}
+  .ai-cta a b{font-weight:900}
+  .ai-cta a span{font-weight:800;color:#7C86A8;white-space:nowrap;font-size:10.5px}
+  .ai-cta a:active{background:#F7F9FF}
+  .ai-note .ai-note-foot{margin-top:9px;font-size:10.5px;color:#8B95A1;line-height:1.55;text-align:center;letter-spacing:-.01em}
+
   /* ---------- 무료 크롬 확장툴 (페이지 하단 보너스 툴 섹션) ---------- */
   .ext-sec{margin:26px 0 8px;border-radius:20px;padding:20px 16px;background:#fff;
     border:1px solid rgba(20,30,50,.05);box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 22px rgba(20,30,50,.05)}
@@ -529,6 +556,26 @@
             </ul>
             <a class="band-btn" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽에서 정밀 진단 받기 →</a>
             <p class="band-note">첫화면연구소 · 크몽 안전결제로 진행돼요</p>
+          </div>
+
+          <!-- AI 검색 노출 점검 예시 -->
+          <div class="ai-note" id="aiNote">
+            <div class="ai-top">
+              <span class="ai-kicker">AI 검색 노출 점검 예시</span>
+              <span class="ai-engines">ChatGPT · 퍼플렉시티</span>
+            </div>
+            <h3>손님이 AI에게 물으면, <em id="aiBrand">내 사이트</em>가 답에 나올까요?</h3>
+            <p class="ai-lead"><b id="aiBasis">이 페이지</b> 기준으로 AI에게 물어볼 질문 3개를 만들었어요. 새 세션에서 그대로 물어보고, 답에 우리 브랜드가 나오는지 세어 보세요.</p>
+            <ol class="ai-qs" id="aiQs"></ol>
+            <div class="ai-actions">
+              <button type="button" class="ai-copy" id="aiCopy">질문 3개 복사</button>
+              <a class="ai-link" href="/ai-search-sample/" target="_blank" rel="noopener noreferrer">샘플 리포트 보기 →</a>
+            </div>
+            <div class="ai-cta">
+              <a href="https://kmong.com/gig/902368" target="_blank" rel="noopener noreferrer"><b>AI 검색 노출(GEO) 세팅</b><span>크몽 #902368 →</span></a>
+              <a href="https://kmong.com/gig/899844" target="_blank" rel="noopener noreferrer"><b>지도·첫화면 AI검색 진단</b><span>크몽 #899844 →</span></a>
+            </div>
+            <p class="ai-note-foot">AI에 자동으로 질의하지는 않아요. 질문만 만들어 드리고, 실제 확인은 무료 AI에 직접 물어보면 됩니다.</p>
           </div>
 
           <div class="wins" id="winsWrap" hidden>
@@ -1260,6 +1307,8 @@
       ? '지금 막혀 있는 곳 <span>' + gaps.length + '곳</span>'
       : '막힌 곳은 없어요 🎉';
 
+    renderAiNote(r, meta);
+
     var wins = r.checks.filter(function (c) { return c.got === c.max && c.max >= 5; }).map(function (c) { return c.good; });
     if (wins.length) {
       $('winsWrap').hidden = false;
@@ -1268,6 +1317,72 @@
       $('winsWrap').hidden = true;
     }
   }
+
+  /* =========================================================
+     AI 검색 노출 점검 예시 (질문 3개 자동 생성 · 외부 API 호출 없음)
+     ========================================================= */
+  var AI_Q = {
+    shop: ['{kw} 추천 브랜드 알려줘', '{kw} 고를 때 꼭 봐야 할 기준은?'],
+    store: ['{kw} 살 만한 상품 추천해줘', '{kw} 후기 좋은 순으로 비교해줘'],
+    blog: ['{kw} 정리 잘 된 글 알려줘', '{kw} 처음 시작할 때 뭘 봐야 해?'],
+    brand: ['{kw} 어떤 서비스인지 알려줘', '{kw} 잘하는 업체로 어디가 좋아?'],
+    local: ['{kw} 잘하는 곳 추천해줘', '{kw} 후기 많은 곳으로 비교해줘'],
+    etc: ['{kw} 추천해줘', '{kw} 비교해줘']
+  };
+  var aiQuestions = [];
+
+  function aiBrandName() {
+    var u = state.mode === 'url' ? norm(state.url) : '';
+    if (u) {
+      try {
+        var h = new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, '');
+        if (h) return h;
+      } catch (e) {}
+    }
+    var t = norm(state.title).replace(/\s*[|｜:·]\s*[\s\S]*$/, '').trim();
+    if (t) return t.length > 22 ? t.slice(0, 22) + '…' : t;
+    return norm(state.kw) || '내 브랜드';
+  }
+
+  function renderAiNote(r) {
+    var kw = norm(state.kw) || norm(r.kw);
+    var brand = aiBrandName();
+    var pair = AI_Q[state.industry] || AI_Q.etc;
+    function fill(s) { return s.replace(/\{kw\}/g, kw || brand); }
+    aiQuestions = [
+      fill(pair[0]),
+      fill(pair[1]),
+      brand + ' 어때? 후기랑 장단점 알려줘'
+    ];
+    $('aiBrand').textContent = brand;
+    $('aiBasis').textContent = kw ? '‘' + kw + '’' : '지금 진단한 페이지';
+    var hints = [
+      '키워드로 찾는 손님이 실제로 묻는 말',
+      '비교할 때 AI가 어떤 기준을 쓰는지 확인',
+      '브랜드 이름을 직접 넣어 답에 나오는지 확인'
+    ];
+    $('aiQs').innerHTML = aiQuestions.map(function (q, i) {
+      return '<li><p>' + esc(q) + '<span>' + hints[i] + '</span></p></li>';
+    }).join('');
+  }
+
+  $('aiCopy').addEventListener('click', function () {
+    if (!aiQuestions.length) return;
+    var btn = this;
+    copyText(aiQuestions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n')).then(function (ok) {
+      if (ok) {
+        btn.classList.add('done');
+        btn.textContent = '✅ 복사했어요';
+        toast('질문 3개를 복사했어요. AI에 붙여 넣어 보세요.');
+        setTimeout(function () {
+          btn.classList.remove('done');
+          btn.textContent = '질문 3개 복사';
+        }, 2000);
+      } else {
+        toast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+      }
+    });
+  });
 
   function countUp(el, target) {
     var start = 0, t0 = performance.now(), dur = 600;
