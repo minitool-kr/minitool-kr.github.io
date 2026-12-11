@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1B33">
+<title>구글시트·Gmail 반복업무 자동화 코드팩 5종 (월 구독료 0원) | 미니툴</title>
+<meta name="description" content="메일 정리 · 주문 취합 · 마감 알림 · 주간 정산 · 재고 알림을 이미 쓰는 Gmail과 구글시트만으로 자동화하는 Apps Script 코드팩 5종. 복사·붙여넣기로 설치하고, 코드에 비밀번호를 넣지 않으며 답장은 초안까지만 만듭니다. 구성과 최종 패키지·가격은 크몽 #895410에서 확인하세요.">
+<meta name="keywords" content="구글시트 자동화, Gmail 자동화, Apps Script, 스프레드시트 자동화, 문의 메일 분류, 주문 취합, 마감 알림, 주간 정산, 재고 알림, Zapier 대안, 1인 사업자 자동화, 소상공인 자동화">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://minitool.kr/sheets-automation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="구글시트·Gmail 반복업무 자동화 코드팩 5종 · 월 구독료 0원">
+<meta property="og:description" content="메일 정리·주문 취합·마감 알림·주간 정산·재고 알림. 이미 쓰는 Gmail과 구글시트만으로 돌아가는 Apps Script 코드팩 5종의 구성과 보안 원칙을 정리했습니다.">
+<meta property="og:url" content="https://minitool.kr/sheets-automation/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:title" content="구글시트·Gmail 반복업무 자동화 코드팩 5종 · 월 구독료 0원">
+<meta name="twitter:description" content="메일 정리·주문 취합·마감 알림·주간 정산·재고 알림을 Gmail과 구글시트만으로. 코드팩 5종 구성과 보안 원칙.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "코딩을 몰라도 설치할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 설치 가이드 순서대로 코드를 복사·붙여넣기하고, 코드 맨 위 CONFIG에 시트 ID와 알림 받을 메일 주소 같은 값만 넣으면 됩니다. 구조를 바꾸는 작업이 아니면 코드를 직접 고칠 일은 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월 비용이 정말 0원인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "별도 자동화 툴(Zapier·Make 등) 구독료가 없다는 뜻입니다. Gmail·구글시트·Apps Script만 사용합니다. 다만 유료 API를 연결하거나 구글 무료 사용 한도를 넘으면 별도 비용이 발생할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제 구글 계정 비밀번호를 알려줘야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 절대 알려주시면 안 됩니다. 코드에 비밀번호를 넣지 않으며, Apps Script는 로그인한 본인 구글 계정 권한으로만 동작합니다. 판매자가 구매자 계정에 접속해 설치하지도 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "메일을 자동으로 보내버리지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "문의 답장은 초안까지만 만듭니다. 사람이 확인한 뒤 보내는 구조라 잘못된 메일이 나가지 않습니다. 알림 메일은 사용자가 지정한 주소로만 발송하고, 자동 결제·자동 발주·자동 환불은 하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "제 업무에 맞게 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "분류 키워드, 기준 재고, 알림 요일과 시각, 요약 메일 받을 주소 같은 값은 CONFIG에서 바꿀 수 있습니다. 시트 구조나 업무 흐름을 바꾸는 커스터마이징은 별도 상담이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "설치하다 막히면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가이드의 단계 번호와 오류 화면(메시지)을 보내주시면 가이드 기준으로 확인해 드립니다. 처음에는 테스트 데이터로 한 번 실행해 결과를 확인한 뒤 자동 실행(트리거)을 등록하는 순서를 권합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "코드팩 구성과 가격은 어디서 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "코드팩은 낱개 1종(코드 1개와 설치 가이드)과 5종 전체 묶음(코드 5개와 가이드 5개)으로 구성됩니다. 실제 판매 패키지와 최종 가격, 맞춤 세팅 범위는 크몽 상품 페이지(https://kmong.com/gig/895410)에서 확인하고 문의해 주세요."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+<style>
+  :root{
+    --navy:#0A1B33; --navy-2:#132F55; --ink:#111C2E; --muted:#5C6B80;
+    --line:#E4E9F0; --bg:#F5F7FA; --card:#FFFFFF;
+    --emerald:#0EA46E; --emerald-dark:#0A7C54; --emerald-soft:#E7F7F0;
+    --amber:#B9741F; --amber-soft:#FCF1DF; --red:#B4473A; --red-soft:#FAEAE6;
+    --radius:20px; --shadow:0 1px 2px rgba(16,28,46,.04), 0 12px 30px rgba(16,28,46,.07);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;letter-spacing:-.03em;line-height:1.25}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  .wrap{width:min(960px,100% - 32px);margin-inline:auto}
+
+  /* ---------- site header (사이트 공통) ---------- */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;width:min(960px,100% - 32px);margin-inline:auto}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+  .header-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;color:var(--muted)}
+  .header-links a{text-decoration:none}
+  .header-links a:hover{color:var(--ink)}
+  .pill-free{font-size:12px;font-weight:800;color:var(--emerald-dark);background:var(--emerald-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  @media (max-width:600px){.header-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 8px}
+  .hero-card{
+    position:relative;overflow:hidden;border-radius:26px;padding:34px 30px 28px;color:#fff;
+    background:radial-gradient(120% 140% at 88% 0%,#175A44 0%,#10233E 48%,#0A1B33 100%);
+    box-shadow:0 24px 50px -28px rgba(10,27,51,.7);
+  }
+  .hero-card::after{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-130px;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+  .hero-card::before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-190px;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
+  .hero-eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:#8FDCC0;position:relative}
+  .hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.2;margin-top:12px;position:relative}
+  .hero h1 em{font-style:normal;color:#7FE0BC}
+  .hero-lede{position:relative;margin-top:14px;font-size:14.5px;line-height:1.75;color:#C8D6E4;max-width:64ch}
+  .hero-lede b{color:#fff;font-weight:800}
+  .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .hero-badges span{font-size:11.5px;font-weight:700;color:#DCEAF3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:999px}
+  .hero-cta{position:relative;display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:13px;padding:12px 18px;text-align:center;line-height:1.35;text-decoration:none;transition:transform .12s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .btn span{font-size:10.5px;font-weight:700;opacity:.8}
+  .btn-primary{background:#fff;color:#0A3B2A;box-shadow:0 14px 26px -18px rgba(0,0,0,.9)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#EAF4EF;border:1px solid rgba(255,255,255,.3)}
+  .hero-note{position:relative;margin-top:14px;font-size:11.5px;color:#93A9BD;line-height:1.6}
+  .hero-note b{color:#CFE0EA}
+
+  /* ---------- 가상 시나리오 고지 ---------- */
+  .notice{display:flex;gap:10px;align-items:flex-start;margin-top:16px;border:1px solid #EFDABC;background:var(--amber-soft);border-radius:14px;padding:13px 15px}
+  .notice .ico{flex:0 0 auto;font-size:15px;line-height:1.5}
+  .notice p{font-size:12px;color:#6C4A14;line-height:1.68}
+  .notice b{font-weight:800;color:#5A3C0E}
+
+  /* ---------- 섹션 공통 ---------- */
+  section.block{padding:34px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--emerald-dark);background:var(--emerald-soft);border-radius:6px;padding:3px 7px}
+  .sec-head h2{font-size:clamp(19px,3.2vw,24px)}
+  .sec-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+  .sec-desc b{color:var(--ink);font-weight:800}
+
+  /* ---------- 5종 한눈에 ---------- */
+  .tablewrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.packs{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+  table.packs th,table.packs td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.packs thead th{background:#F7F9FC;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  table.packs tbody tr:last-child td{border-bottom:none}
+  table.packs td:first-child{width:34px;font-weight:800;color:var(--emerald-dark)}
+  table.packs td.name{font-weight:800;white-space:nowrap}
+  table.packs td.when{color:var(--muted);font-size:12px;white-space:nowrap}
+  .scroll-hint{display:none;font-size:11px;color:#9AA3B2;margin-top:6px;text-align:right}
+  @media (max-width:640px){.scroll-hint{display:block}}
+
+  .jump{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .jump a{font-size:12px;font-weight:700;text-decoration:none;color:#33415A;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
+  .jump a:hover{border-color:#C6D3E3;color:var(--ink)}
+
+  /* ---------- 코드팩 카드 ---------- */
+  .pack{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 22px;box-shadow:var(--shadow);scroll-margin-top:74px}
+  .pack-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .pack-no{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:7px;padding:4px 8px}
+  .pack-tag{font-size:10.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:4px 9px}
+  .pack h3{font-size:clamp(18px,2.8vw,21px);margin-top:11px}
+  .pack .oneline{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.65}
+  .pack h4{font-size:12px;font-weight:800;color:var(--emerald-dark);letter-spacing:.06em;margin:20px 0 9px}
+  .flow{display:grid;gap:0;counter-reset:flow}
+  .flow li{
+    position:relative;padding:8px 0 8px 30px;font-size:13px;line-height:1.6;color:#2E3B4E;
+    border-left:2px solid #E3EAF3;margin-left:9px;
+  }
+  .flow li::before{
+    counter-increment:flow;content:counter(flow);
+    position:absolute;left:-11px;top:9px;width:20px;height:20px;border-radius:50%;
+    background:#fff;border:2px solid var(--emerald);color:var(--emerald-dark);
+    font-size:10.5px;font-weight:800;display:grid;place-items:center;line-height:1;
+  }
+  .flow li b{font-weight:800;color:var(--ink)}
+  .flow li:last-child{border-left-color:transparent}
+
+  table.ba{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
+  table.ba th,table.ba td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+  table.ba thead th{background:#F7F9FC;font-size:11px;font-weight:800;color:var(--muted)}
+  table.ba tbody tr:last-child td{border-bottom:none}
+  table.ba td:first-child{font-weight:800;color:var(--ink);width:30%;white-space:nowrap}
+  table.ba td.before{color:#7C8798}
+  table.ba td.after{color:#0A5C41;font-weight:600;background:#F4FBF8}
+  table.ba td.after b{font-weight:800}
+
+  .cols{margin:0}
+  .cols li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);line-height:1.9}
+  .cols li + li{margin-top:6px}
+  .cols .k{font-weight:800;color:var(--ink);margin-right:2px}
+  .colname{font-size:11.5px;font-weight:700;color:#22314A;background:#EFF3F9;border:1px solid #E1E8F2;border-radius:6px;padding:2px 7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .colnote{font-size:11.5px;color:#8A94A6;margin-top:8px;line-height:1.6}
+
+  .checkline{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#2E3B4E;line-height:1.65;background:#FAFCFE;border:1px dashed #DCE5F0;border-radius:12px;padding:11px 13px}
+  .checkline .ck{flex:0 0 auto;color:var(--emerald-dark);font-weight:800}
+  .checkline b{font-weight:800;color:var(--ink)}
+
+  .safety{margin:0;display:grid;gap:6px}
+  .safety li{position:relative;padding-left:17px;font-size:12.5px;color:#43536A;line-height:1.65}
+  .safety li::before{content:"🔒";position:absolute;left:0;top:1px;font-size:10.5px;line-height:1.6}
+  .safety li b{color:var(--ink);font-weight:800}
+
+  .pack-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .chip{font-size:11.5px;font-weight:700;color:#33415A;background:#F3F6FA;border-radius:999px;padding:5px 10px}
+
+  /* ---------- 공통 원칙 3 ---------- */
+  .principles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .principle{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 16px;box-shadow:var(--shadow)}
+  .principle .em{font-size:19px;line-height:1}
+  .principle h3{font-size:14.5px;margin-top:9px}
+  .principle p{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+  .principle p b{color:var(--ink);font-weight:800}
+
+  /* ---------- 맞는 분 / 제외 ---------- */
+  .twocol{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media (max-width:720px){.twocol{grid-template-columns:1fr}}
+  .listcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:var(--shadow)}
+  .listcard h3{font-size:15px}
+  .listcard ul{margin-top:11px;display:grid;gap:9px}
+  .listcard li{position:relative;padding-left:19px;font-size:13px;color:#3B4A5F;line-height:1.7}
+  .listcard li::before{position:absolute;left:0;top:0;font-weight:800}
+  .listcard.yes li::before{content:"✓";color:var(--emerald)}
+  .listcard.no li::before{content:"–";color:#A8B2C1}
+  .listcard .sub{margin-top:10px;font-size:11.5px;color:#8A94A6;line-height:1.6}
+
+  /* ---------- 0원 설명 ---------- */
+  .callout{margin-top:16px;background:linear-gradient(160deg,#F1FAF6,#FFFFFF 70%);border:1px solid #CBE9DC;border-radius:18px;padding:20px 19px}
+  .callout h3{font-size:15.5px;color:#0A4F38}
+  .callout p{font-size:13px;color:#3A5548;line-height:1.75;margin-top:8px}
+  .callout p b{font-weight:800;color:#0A3E2C}
+  .callout .warn{display:block;margin-top:10px;font-size:12px;color:#8A5A18;background:#FDF5E6;border-radius:10px;padding:10px 12px;line-height:1.65}
+
+  /* ---------- 설치 5단계 ---------- */
+  .steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 14px;position:relative}
+  .step .n{font-size:11px;font-weight:800;color:var(--emerald-dark);letter-spacing:.06em}
+  .step h3{font-size:13.5px;margin-top:7px}
+  .step p{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:5px}
+
+  /* ---------- 구성 안내 ---------- */
+  .plans{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media (max-width:720px){.plans{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .plan.bundle{border-color:#9FD9C4;box-shadow:0 2px 4px rgba(16,28,46,.04),0 18px 36px -22px rgba(14,164,110,.5)}
+  .plan .kind{font-size:11.5px;font-weight:800;color:var(--emerald-dark);letter-spacing:.04em}
+  .plan h3{font-size:18px;margin-top:7px}
+  .plan .what{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+  .plan ul{margin-top:12px;display:grid;gap:7px}
+  .plan li{position:relative;padding-left:16px;font-size:12.5px;color:#3B4A5F;line-height:1.65}
+  .plan li::before{content:"·";position:absolute;left:4px;top:0;font-weight:800;color:var(--emerald)}
+  .plan .tail{margin-top:auto;padding-top:14px;font-size:11.5px;color:#8A94A6;line-height:1.65}
+  .plan-note{margin-top:14px;font-size:12.5px;color:#5C6B80;line-height:1.75;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .plan-note b{color:var(--ink);font-weight:800}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:9px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;box-shadow:0 1px 2px rgba(16,28,46,.03)}
+  .faq summary{list-style:none;cursor:pointer;padding:15px 26px 15px 0;font-size:13.5px;font-weight:800;position:relative;letter-spacing:-.01em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"＋";position:absolute;right:0;top:14px;color:#9AA6B7;font-weight:700;font-size:13px}
+  .faq details[open] summary::after{content:"－"}
+  .faq details p{padding:0 0 16px;font-size:13px;color:#43536A;line-height:1.75}
+  .faq details p b{font-weight:800;color:var(--ink)}
+
+  /* ---------- 관련 도구 ---------- */
+  .rel{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 16px;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+  .rel a:hover{transform:translateY(-2px);border-color:#C9D6E6}
+  .rel b{display:block;font-size:13.5px;letter-spacing:-.01em}
+  .rel span{display:block;font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:5px}
+
+  /* ---------- CTA 밴드 ---------- */
+  .cta{margin:38px 0 0;border-radius:24px;padding:30px 26px 26px;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(120% 150% at 12% 0%,#175A44 0%,#10233E 52%,#0A1B33 100%)}
+  .cta::after{content:"";position:absolute;right:-70px;top:-80px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .cta .kick{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#8FDCC0;position:relative}
+  .cta h2{font-size:clamp(20px,3.4vw,27px);margin-top:9px;position:relative;line-height:1.35}
+  .cta p{position:relative;margin-top:10px;font-size:13px;color:#C8D6E4;line-height:1.75;max-width:58ch}
+  .cta .hero-cta{margin-top:18px}
+  .cta .fine{position:relative;margin-top:13px;font-size:11px;color:#8FA6BA;line-height:1.6}
+
+  /* ---------- 약관 ---------- */
+  .terms{margin-top:20px;font-size:11.5px;color:#8A94A6;line-height:1.75}
+  .terms b{color:#5C6B80}
+
+  /* ---------- site footer (사이트 공통) ---------- */
+  .site-footer{margin-top:44px;border-top:1px solid var(--line);background:#fff}
+  .footer-inner{padding:26px 0 40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+  .footer-brand{font-weight:800;font-size:14px}
+  .footer-brand small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:4px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+  .footer-links a{text-decoration:none;font-weight:700}
+  .footer-links a:hover{text-decoration:underline}
+  .footer-note{width:100%;color:#8792A4;font-size:11.5px;line-height:1.7;margin:0}
+  .footer-note a{color:#8792A4}
+
+  @media (max-width:600px){
+    .hero{padding:16px 0 4px}
+    .hero-card{padding:26px 20px 22px;border-radius:20px}
+    .pack{padding:20px 16px 18px}
+    .btn{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">미</span>미니툴</a>
+    <div class="header-links">
+      <a href="../seo-check/">SEO 진단</a>
+      <a href="../sns-copy/">SNS 변환</a>
+      <a href="#packs">5종 구성</a>
+    </div>
+    <span class="pill-free">구독료 0원</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============ 히어로 ============ -->
+    <section class="hero">
+      <div class="hero-card">
+        <p class="hero-eyebrow">GOOGLE SHEETS · GMAIL · APPS SCRIPT</p>
+        <h1>월 구독료 0원,<br>구글시트·Gmail <em>반복업무 자동화</em><br>코드팩 5종</h1>
+        <p class="hero-lede">매일 반복하는 메일 정리, 주문 취합, 마감 챙기기, 정산 요약, 재고 확인. 별도 자동화 툴 구독료 없이, 이미 쓰는 <b>Gmail과 구글시트만으로</b> 자동화하는 Apps Script 코드팩입니다. 복사해서 붙여넣고, 시트 ID와 기준값만 바꾸면 됩니다.</p>
+        <div class="hero-badges">
+          <span>복사·붙여넣기 설치</span>
+          <span>코드에 비밀번호 없음</span>
+          <span>답장은 초안까지만</span>
+          <span>자동 결제·발주 없음</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://kmong.com/gig/895410" target="_blank" rel="noopener noreferrer">
+            <b>구성·가격 확인하고 문의하기 →</b>
+            <span>크몽 #895410 · 구글시트·지메일 알림 자동화</span>
+          </a>
+          <a class="btn btn-ghost" href="#packs">
+            <b>5종 구성 먼저 보기</b>
+            <span>무엇을 자동화하는지 1분 요약</span>
+          </a>
+        </div>
+        <p class="hero-note"><b>최종 패키지와 가격은 크몽 상품 페이지에서 확인</b>해 주세요. 이 페이지는 코드팩 5종의 구성과 동작 방식, 보안 원칙을 설명합니다.</p>
+      </div>
+
+      <div class="notice">
+        <span class="ico" aria-hidden="true">⚠️</span>
+        <p><b>5종 사례는 가상 시나리오 예시입니다.</b> 카페·베이커리 사장님 상황과 메일·주문·재고 데이터, Before/After 수치는 서비스 예시를 위해 만든 가상의 값이며 실제 고객 데이터가 아닙니다. 실제 설치 시에는 본인 시트와 값으로 동작합니다.</p>
+      </div>
+    </section>
+
+    <!-- ============ 01 5종 한눈에 ============ -->
+    <section class="block" id="packs">
+      <div class="sec-head"><span class="sec-no">01</span><h2>5종 한눈에 보기</h2></div>
+      <p class="sec-desc">다섯 가지 모두 <b>Gmail + 구글시트 + Apps Script</b>만 사용합니다. 필요한 업무 하나만 골라 설치하거나, 5종을 한 번에 받을 수 있습니다.</p>
+
+      <div class="tablewrap scroll-x" role="region" aria-label="5종 자동화 요약 표 (옆으로 넘겨 보세요)" tabindex="0">
+        <table class="packs">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">자동화</th><th scope="col">하는 일</th><th scope="col">실행 시점</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td class="name">문의 메일 자동 정리</td>
+              <td>Gmail 문의를 분류하고 라벨·시트 기록·답장 초안을 만듭니다.</td>
+              <td class="when">15분마다</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td class="name">주문 취합 자동화</td>
+              <td>흩어진 주문을 한곳에 모아 상품별 수량과 금액을 집계합니다.</td>
+              <td class="when">매일 18시</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td class="name">마감 알림 자동화</td>
+              <td>마감 하루 전·당일·기한 지난 업무를 아침 메일로 알립니다.</td>
+              <td class="when">매일 아침</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td class="name">주간 정산 요약 자동 발송</td>
+              <td>한 주 매출·주문을 요약해 정해진 요일에 메일로 보냅니다.</td>
+              <td class="when">매주 월요일 09시</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td class="name">재고 알림 자동화</td>
+              <td>재고가 기준 이하로 떨어진 상품만 골라 알립니다.</td>
+              <td class="when">매일 아침</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">표는 옆으로 넘겨서 볼 수 있어요 →</p>
+
+      <div class="jump">
+        <a href="#pack1">1. 문의 메일 정리</a>
+        <a href="#pack2">2. 주문 취합</a>
+        <a href="#pack3">3. 마감 알림</a>
+        <a href="#pack4">4. 주간 정산</a>
+        <a href="#pack5">5. 재고 알림</a>
+      </div>
+    </section>
+
+    <!-- ============ 02 코드팩 1 ============ -->
+    <section class="block" id="pack1">
+      <div class="sec-head"><span class="sec-no">02</span><h2>각 자동화가 하는 일</h2></div>
+      <p class="sec-desc">아래 사례는 모두 <b>가상 시나리오</b>입니다. 설치할 때는 본인 시트와 본인 업무 값으로 바뀝니다.</p>
+
+      <article class="pack">
+        <div class="pack-top">
+          <span class="pack-no">CODE 01</span>
+          <span class="pack-tag">가상 시나리오 · 1인 카페</span>
+        </div>
+        <h3>문의 메일 자동 정리</h3>
+        <p class="oneline">가상의 1인 카페 “첫화면 카페” 사장님은 하루에 문의 메일이 10~20통 옵니다. 견적·예약·환불·제휴가 뒤섞여 중요한 메일을 놓치곤 했습니다.</p>
+
+        <h4>자동화 흐름</h4>
+        <ol class="flow">
+          <li><b>Gmail 받은편지함</b>에서 최근 문의 메일을 찾습니다.</li>
+          <li>제목 + 본문 키워드로 분류합니다 — <b>견적 / 예약 / 환불·취소 / 제휴·광고 / 기타</b>.</li>
+          <li>Gmail 라벨을 자동으로 붙입니다.</li>
+          <li>구글시트 <b>‘문의대장’</b>에 한 줄로 기록합니다.</li>
+          <li>분류별 <b>답장 초안</b>을 만듭니다. (자동 발송하지 않습니다)</li>
+          <li>15분마다 자동 실행됩니다.</li>
+        </ol>
+
+        <h4>Before / After</h4>
+        <div class="tablewrap scroll-x" role="region" aria-label="문의 메일 정리 Before After 표" tabindex="0">
+          <table class="ba">
+            <thead><tr><th scope="col">구분</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>아침 메일 정리</td><td class="before">20~30분, 일일이 열어보기</td><td class="after">0분, 라벨만 확인</td></tr>
+              <tr><td>중요 메일 누락</td><td class="before">주 1~2건</td><td class="after">분류 + 시트 기록으로 <b>0건 목표</b></td></tr>
+              <tr><td>답장 시작</td><td class="before">빈 메일에서 매번 새로 쓰기</td><td class="after">분류별 초안이 이미 준비됨</td></tr>
+              <tr><td>월 비용</td><td class="before">별도 툴 구독료 발생 가능</td><td class="after">0원 (Gmail + 구글시트 + Apps Script)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>시트 컬럼 구조 — ‘문의대장’</h4>
+        <ul class="cols">
+          <li><span class="colname">받은 날짜</span><span class="colname">보낸 사람</span><span class="colname">제목</span><span class="colname">분류</span><span class="colname">상태</span><span class="colname">메일 링크</span></li>
+        </ul>
+        <p class="colnote">예시 행(가상): 2026-12-11 09:12 · 김OO · 토요일 오후 2시 예약 가능한가요? · 예약 · 초안 생성 · (메일 링크)</p>
+
+        <h4>가상 테스트 5건의 분류 결과</h4>
+        <div class="checkline">
+          <span class="ck">✓</span>
+          <p>“견적 문의드립니다. 20인 기준 비용이 얼마인가요?” → <b>견적</b> · “토요일 오후 2시 예약 가능한가요?” → <b>예약</b> · “지난주 주문 환불하고 싶어요.” → <b>환불·취소</b> · “체험단 협찬 제안드립니다.” → <b>제휴·광고</b> · “주차 가능한가요?” → <b>기타</b></p>
+        </div>
+
+        <h4>보안 원칙</h4>
+        <ul class="safety">
+          <li><b>Gmail 비밀번호를 코드에 넣지 않습니다.</b> Apps Script는 로그인한 구글 계정 권한으로만 동작합니다.</li>
+          <li><b>메일을 자동 발송하지 않습니다.</b> 답장은 초안으로만 만들고 사람이 확인한 뒤 보냅니다.</li>
+          <li>이미 처리한 메일은 ‘문의-처리완료’ 라벨로 다시 처리하지 않습니다.</li>
+        </ul>
+
+        <div class="pack-foot">
+          <span class="chip">분류 키워드는 CONFIG에서 수정</span>
+          <span class="chip">트리거: 15분마다</span>
+          <span class="chip">설치 약 10분</span>
+        </div>
+      </article>
+
+      <!-- ============ 코드팩 2 ============ -->
+      <article class="pack" id="pack2">
+        <div class="pack-top">
+          <span class="pack-no">CODE 02</span>
+          <span class="pack-tag">가상 시나리오 · 1인 베이커리</span>
+        </div>
+        <h3>주문 취합 자동화</h3>
+        <p class="oneline">가상의 1인 베이커리 “첫화면 베이커리” 사장님은 스마트스토어와 직접 주문을 시트에 쌓아두고, 매일 저녁 손으로 상품별 수량을 합산했습니다. 주문이 겹쳐 두 번 세거나, 취소된 주문을 빼먹는 일이 잦았습니다.</p>
+
+        <h4>자동화 흐름</h4>
+        <ol class="flow">
+          <li>구글시트 <b>‘주문접수’</b>를 읽습니다. (주문번호·주문일시·고객명·상품명·수량·단가·상태)</li>
+          <li>주문번호 <b>중복 제거</b> — 처음 나온 행만 인정하고, 중복은 로그에 기록합니다.</li>
+          <li>상태가 <b>‘취소’인 주문은 취합에서 제외</b>하고 취소 건수를 따로 셉니다.</li>
+          <li>날짜 + 상품명 기준으로 <b>총수량·총금액·주문건수</b>를 합산합니다.</li>
+          <li>‘일별취합’ 시트를 지우고 결과를 새로 씁니다.</li>
+          <li>매일 <b>18시</b> 당일 요약 메일을 발송합니다. (결제·발주 자동 진행 없음)</li>
+        </ol>
+
+        <h4>Before / After</h4>
+        <div class="tablewrap scroll-x" role="region" aria-label="주문 취합 Before After 표" tabindex="0">
+          <table class="ba">
+            <thead><tr><th scope="col">구분</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>저녁 취합</td><td class="before">20~30분, 계산기로 손으로 합산</td><td class="after">0분, 18시 요약 메일만 확인</td></tr>
+              <tr><td>중복 주문</td><td class="before">두 번 세는 실수 발생</td><td class="after">주문번호 기준 중복 제거, 중복 건수 로그 기록</td></tr>
+              <tr><td>취소 주문</td><td class="before">빼먹고 만들었다가 버리는 일 발생</td><td class="after">취합에서 제외, 취소 건수 따로 표시</td></tr>
+              <tr><td>다음 날 준비</td><td class="before">전일 기록을 다시 찾아야 함</td><td class="after">‘일별취합’에 날짜별 결과가 그대로 남음</td></tr>
+              <tr><td>월 비용</td><td class="before">별도 툴 구독료 발생 가능</td><td class="after">0원 (구글시트 + Gmail + Apps Script)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>시트 컬럼 구조</h4>
+        <ul class="cols">
+          <li><span class="k">주문접수</span> (입력용) <span class="colname">주문번호</span><span class="colname">주문일시</span><span class="colname">고객명</span><span class="colname">상품명</span><span class="colname">수량</span><span class="colname">단가</span><span class="colname">상태</span></li>
+          <li><span class="k">일별취합</span> (결과용) <span class="colname">날짜</span><span class="colname">상품명</span><span class="colname">총수량</span><span class="colname">총금액</span><span class="colname">주문건수</span></li>
+        </ul>
+        <p class="colnote">‘일별취합’은 스크립트가 매번 지우고 새로 쓰는 결과 전용 시트입니다. 직접 적은 메모는 사라지니 ‘주문접수’나 별도 시트에 적어 주세요.</p>
+
+        <h4>가상 주문 8건을 돌리면</h4>
+        <div class="checkline">
+          <span class="ck">✓</span>
+          <p>유효 <b>6건</b>, 중복 <b>1건</b>, 취소 <b>1건</b> → ‘일별취합’에 4행이 쓰입니다. 합계 <b>17개 · 59,000원</b>. 취소된 ORD-004는 12월 11일 소금빵 합산에서 빠지고(포함했다면 6개·21,000원), 중복 ORD-002는 처음 행만 인정됩니다(중복까지 합산했다면 소금빵 8개·28,000원).</p>
+        </div>
+
+        <h4>보안 원칙</h4>
+        <ul class="safety">
+          <li>비밀번호를 코드에 넣지 않습니다. 로그인한 구글 계정 권한으로만 동작합니다.</li>
+          <li><b>자동 결제·자동 발주·자동 환불을 하지 않습니다.</b> 요약 메일만 보내고 결제는 사람이 확인 후 진행합니다.</li>
+          <li>주문번호가 없는 빈 행은 건너뜁니다.</li>
+        </ul>
+
+        <div class="pack-foot">
+          <span class="chip">중복·취소 규칙 확인 가능</span>
+          <span class="chip">트리거: 매일 18시</span>
+          <span class="chip">설치 약 10분</span>
+        </div>
+      </article>
+
+      <!-- ============ 코드팩 3 ============ -->
+      <article class="pack" id="pack3">
+        <div class="pack-top">
+          <span class="pack-no">CODE 03</span>
+          <span class="pack-tag">가상 시나리오 · 1인 베이커리</span>
+        </div>
+        <h3>마감 알림 자동화</h3>
+        <p class="oneline">정산·발주·세금 신고·이벤트 종료가 달력·메모·머릿속에 흩어져 있어, 기한을 넘기고 나서야 알게 되는 일을 줄입니다.</p>
+
+        <h4>자동화 흐름</h4>
+        <ol class="flow">
+          <li>구글시트 <b>‘마감목록’</b>을 읽습니다. (업무명·마감일·담당자·상태·알림메일·마지막알림일)</li>
+          <li>상태가 <b>‘완료’인 행은 건너뜁니다.</b></li>
+          <li>마감 <b>하루 전 / 당일 / 기한이 지난</b> 미완료 업무를 찾습니다.</li>
+          <li>Gmail 알림 메일을 아침에 발송합니다.</li>
+          <li>‘마지막알림일’에 오늘 날짜를 기록해 <b>같은 날 중복 발송을 막습니다.</b></li>
+        </ol>
+
+        <h4>Before / After</h4>
+        <div class="tablewrap scroll-x" role="region" aria-label="마감 알림 Before After 표" tabindex="0">
+          <table class="ba">
+            <thead><tr><th scope="col">구분</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>마감 챙기기</td><td class="before">달력과 메모를 일일이 확인</td><td class="after">아침 알림 메일만 확인</td></tr>
+              <tr><td>기한 놓침</td><td class="before">넘기고 나서야 발견</td><td class="after">하루 전·당일·기한 지남 알림</td></tr>
+              <tr><td>중복 알림</td><td class="before">같은 일을 여러 번 챙김</td><td class="after">하루 1회만 알림</td></tr>
+              <tr><td>월 비용</td><td class="before">별도 툴 구독료 발생 가능</td><td class="after">0원 (구글시트 + Gmail + Apps Script)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>시트 컬럼 구조 — ‘마감목록’</h4>
+        <ul class="cols">
+          <li><span class="colname">업무명</span><span class="colname">마감일</span><span class="colname">담당자</span><span class="colname">상태</span><span class="colname">알림메일</span><span class="colname">마지막알림일</span></li>
+        </ul>
+        <p class="colnote">‘마지막알림일’은 스크립트가 쓰는 열입니다. 직접 지우면 같은 날 다시 알림이 갈 수 있습니다.</p>
+
+        <h4>가상 마감 5건을 돌리면</h4>
+        <div class="checkline">
+          <span class="ck">✓</span>
+          <p>알림은 <b>3건</b>입니다 — 월말 정산 마감(하루 전), 쿠폰 이벤트 종료(당일), 세금 신고(기한 지남). 재고 발주는 이틀 남아 알림 없음, 홈페이지 점검은 상태가 ‘완료’라 건너뜁니다.</p>
+        </div>
+
+        <h4>보안 원칙</h4>
+        <ul class="safety">
+          <li>비밀번호를 코드에 넣지 않습니다. 로그인한 구글 계정 권한으로만 동작합니다.</li>
+          <li><b>알림 메일만 보냅니다.</b> 업무를 대신 처리하거나 결제하지 않습니다.</li>
+          <li>알림메일이 비어 있고 기본 주소도 없으면 그 행은 건너뜁니다.</li>
+        </ul>
+
+        <div class="pack-foot">
+          <span class="chip">D-1 · 당일 · 지남</span>
+          <span class="chip">트리거: 매일 아침(예: 08시)</span>
+          <span class="chip">설치 약 10분</span>
+        </div>
+      </article>
+
+      <!-- ============ 코드팩 4 ============ -->
+      <article class="pack" id="pack4">
+        <div class="pack-top">
+          <span class="pack-no">CODE 04</span>
+          <span class="pack-tag">가상 시나리오 · 1인 베이커리</span>
+        </div>
+        <h3>주간 정산 요약 자동 발송</h3>
+        <p class="oneline">일주일 매출을 알려면 주문 시트를 일일이 합산해야 했습니다. 이번 주에 뭐가 제일 잘 팔렸는지, 지난주보다 얼마나 늘었는지 한눈에 보이지 않았습니다.</p>
+
+        <h4>자동화 흐름</h4>
+        <ol class="flow">
+          <li>구글시트 <b>‘매출기록’</b>을 읽습니다. (날짜·상품명·수량·단가·주문번호)</li>
+          <li>지난주 <b>월요일~일요일</b> 매출만 집계합니다. (이번 주 밖 매출은 제외)</li>
+          <li>총매출·주문건수·총수량을 합산합니다.</li>
+          <li>상품별 매출을 합산하고 <b>매출 1위 상품</b>을 찾습니다.</li>
+          <li>매주 <b>월요일 09시</b> 요약 메일을 발송합니다. (요약만, 정산·결제 자동 진행 없음)</li>
+        </ol>
+
+        <h4>Before / After</h4>
+        <div class="tablewrap scroll-x" role="region" aria-label="주간 정산 Before After 표" tabindex="0">
+          <table class="ba">
+            <thead><tr><th scope="col">구분</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>주간 정산</td><td class="before">주문 시트를 손으로 합산, 30분 이상</td><td class="after">0분, 월요일 아침 요약 메일만 확인</td></tr>
+              <tr><td>베스트 상품</td><td class="before">감으로 추측</td><td class="after">매출 기준 1위 상품이 메일에 표시됨</td></tr>
+              <tr><td>지난주 매출 누락</td><td class="before">날짜를 잘못 잡아 빠뜨림</td><td class="after">월~일 구간으로 정확히 집계</td></tr>
+              <tr><td>월 비용</td><td class="before">별도 툴 구독료 발생 가능</td><td class="after">0원 (구글시트 + Gmail + Apps Script)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>시트 컬럼 구조 — ‘매출기록’</h4>
+        <ul class="cols">
+          <li><span class="colname">날짜</span><span class="colname">상품명</span><span class="colname">수량</span><span class="colname">단가</span><span class="colname">주문번호</span></li>
+        </ul>
+        <p class="colnote">‘매출기록’은 입력용 시트입니다. 이 자동화는 이 시트를 지우지 않습니다.</p>
+
+        <h4>가상 매출 8건을 돌리면</h4>
+        <div class="checkline">
+          <span class="ck">✓</span>
+          <p>2026-12-07~12-13 기준 총매출 <b>63,100원</b>, 주문 7건, 총수량 18개, 매출 1위 <b>크루아상(22,500원)</b>. 지난주 일요일인 12월 6일 매출(35,000원)은 이번 주 집계에서 빠집니다.</p>
+        </div>
+
+        <h4>보안 원칙</h4>
+        <ul class="safety">
+          <li>비밀번호를 코드에 넣지 않습니다. 로그인한 구글 계정 권한으로만 동작합니다.</li>
+          <li><b>요약 메일만 보냅니다.</b> 자동 결제·자동 정산·자동 환불을 하지 않습니다.</li>
+          <li>특정 날짜·기간의 요약을 한 번만 보내 확인할 수 있습니다.</li>
+        </ul>
+
+        <div class="pack-foot">
+          <span class="chip">매출 1위 자동 표시</span>
+          <span class="chip">트리거: 매주 월요일 09시</span>
+          <span class="chip">설치 약 10분</span>
+        </div>
+      </article>
+
+      <!-- ============ 코드팩 5 ============ -->
+      <article class="pack" id="pack5">
+        <div class="pack-top">
+          <span class="pack-no">CODE 05</span>
+          <span class="pack-tag">가상 시나리오 · 1인 베이커리</span>
+        </div>
+        <h3>재고 알림 자동화</h3>
+        <p class="oneline">인기 상품이 떨어져서야 재고가 없는 걸 알았습니다. 손님이 와서야 품절을 알게 되면 그날 매출이 그대로 날아갑니다.</p>
+
+        <h4>자동화 흐름</h4>
+        <ol class="flow">
+          <li>구글시트 <b>‘재고’</b>를 읽습니다. (상품명·현재재고·기준재고·담당자·마지막알림일)</li>
+          <li>현재재고가 <b>기준재고 이하</b>인 상품을 찾습니다. (기준과 같아도 알림)</li>
+          <li>부족한 상품을 <b>한 통의 메일</b>로 묶어 발송합니다.</li>
+          <li>‘마지막알림일’에 오늘 날짜를 기록해 <b>하루 1회만</b> 알립니다.</li>
+          <li>자동 발주·자동 결제는 하지 않습니다.</li>
+        </ol>
+
+        <h4>Before / After</h4>
+        <div class="tablewrap scroll-x" role="region" aria-label="재고 알림 Before After 표" tabindex="0">
+          <table class="ba">
+            <thead><tr><th scope="col">구분</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><td>재고 확인</td><td class="before">창고에 가서 일일이 세기</td><td class="after">아침 알림 메일만 확인</td></tr>
+              <tr><td>품절 발견</td><td class="before">손님이 와서야 알게 됨</td><td class="after">기준 이하가 되면 미리 알림</td></tr>
+              <tr><td>중복 알림</td><td class="before">같은 상품 알림이 계속 옴</td><td class="after">하루 1회만 알림</td></tr>
+              <tr><td>월 비용</td><td class="before">별도 툴 구독료 발생 가능</td><td class="after">0원 (구글시트 + Gmail + Apps Script)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>시트 컬럼 구조 — ‘재고’</h4>
+        <ul class="cols">
+          <li><span class="colname">상품명</span><span class="colname">현재재고</span><span class="colname">기준재고</span><span class="colname">담당자</span><span class="colname">마지막알림일</span></li>
+        </ul>
+        <p class="colnote">기준재고는 상품마다 다르게 정할 수 있습니다. 잘 팔리는 상품은 기준을 높게 잡는 편이 좋습니다.</p>
+
+        <h4>가상 재고 4건을 돌리면</h4>
+        <div class="checkline">
+          <span class="ck">✓</span>
+          <p>부족 상품 <b>3개</b>가 한 통의 메일로 옵니다 — 소금빵(현재 3 / 기준 10), 마들렌(현재 5 / 기준 5, 기준과 같아도 알림), 식빵(현재 0 / 기준 8). 크루아상은 12개로 기준보다 많아 알림이 없습니다.</p>
+        </div>
+
+        <h4>보안 원칙</h4>
+        <ul class="safety">
+          <li>비밀번호를 코드에 넣지 않습니다. 로그인한 구글 계정 권한으로만 동작합니다.</li>
+          <li><b>알림 메일만 보냅니다.</b> 자동 발주·자동 결제를 하지 않습니다.</li>
+          <li>알림을 받을 주소를 상품별 담당자로 나눌 수 있습니다.</li>
+        </ul>
+
+        <div class="pack-foot">
+          <span class="chip">기준 이하만 골라 알림</span>
+          <span class="chip">트리거: 매일 아침(예: 08시)</span>
+          <span class="chip">설치 약 10분</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 03 공통 보안 원칙 ============ -->
+    <section class="block" id="safety">
+      <div class="sec-head"><span class="sec-no">03</span><h2>5종 모두 지키는 세 가지</h2></div>
+      <p class="sec-desc">자동화에서 가장 걱정되는 건 “내 계정과 돈이 안전한가”입니다. 5종 모두 아래 원칙으로만 동작합니다.</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="em" aria-hidden="true">🔑</div>
+          <h3>비밀번호를 코드에 넣지 않습니다</h3>
+          <p>Apps Script는 <b>로그인한 본인 구글 계정 권한</b>으로만 동작합니다. 코드에 계정 비밀번호를 적는 부분이 없고, 판매자가 구매자 계정에 접속해 설치하지도 않습니다.</p>
+        </div>
+        <div class="principle">
+          <div class="em" aria-hidden="true">✉️</div>
+          <h3>답장은 초안까지만 만듭니다</h3>
+          <p>문의 답장은 <b>초안함에 저장</b>되고, 사람이 확인한 뒤 보냅니다. 알림 메일은 사용자가 지정한 주소로만 나가므로 <b>잘못된 메일이 자동으로 나갈 일이 없습니다.</b></p>
+        </div>
+        <div class="principle">
+          <div class="em" aria-hidden="true">🚫</div>
+          <h3>자동 결제·발주가 없습니다</h3>
+          <p>주문·정산·재고 자동화는 <b>집계와 알림까지만</b> 합니다. 결제, 발주, 환불, 정산 처리는 사람이 확인하고 직접 진행합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 이런 분 / 포함되지 않는 것 ============ -->
+    <section class="block" id="fit">
+      <div class="sec-head"><span class="sec-no">04</span><h2>이런 분께 추천 · 포함되지 않는 것</h2></div>
+      <div class="twocol">
+        <div class="listcard yes">
+          <h3>이런 분께 맞습니다</h3>
+          <ul>
+            <li>문의 메일이 섞여 중요한 메일을 놓치는 <b>1인 사업자·소상공인</b></li>
+            <li>주문을 엑셀에 손으로 옮겨 적는 <b>스마트스토어·쇼핑몰 운영자</b></li>
+            <li>정산·발주·신고 마감일을 달력과 메모로 챙기는 분</li>
+            <li><b>Zapier·Make</b> 같은 월 구독료가 부담스러운 분</li>
+          </ul>
+          <p class="sub">이미 Gmail과 구글시트를 쓰고 있다면 새로 설치할 프로그램이 없습니다.</p>
+        </div>
+        <div class="listcard no">
+          <h3>포함되지 않는 것</h3>
+          <ul>
+            <li>구매자 계정에 직접 접속해 설치하는 작업 <b>(보안상 하지 않습니다)</b></li>
+            <li>업무에 맞춘 대규모 커스터마이징 — 별도 서비스로 문의해 주세요</li>
+            <li>유료 API 비용이나 구글 사용 한도를 넘는 경우의 비용</li>
+          </ul>
+          <p class="sub">설치와 트리거 등록은 가이드를 따라 구매자 본인 계정에서 진행합니다.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>“월 구독료 0원”이 뜻하는 것</h3>
+        <p>별도 자동화 툴(Zapier·Make 등)의 <b>월 구독료가 없다</b>는 뜻입니다. Gmail·구글시트·Apps Script만 사용하므로 매달 나가는 고정 비용이 없습니다.</p>
+        <span class="warn">⚠️ 유료 API를 연결하거나 구글 무료 사용 한도를 넘으면 별도 비용이 발생할 수 있습니다. 구글 서비스 정책이나 한도가 바뀌면 동작 방식도 달라질 수 있으며, 그때는 가이드 기준으로 안내합니다.</span>
+      </div>
+    </section>
+
+    <!-- ============ 05 설치 흐름 ============ -->
+    <section class="block" id="install">
+      <div class="sec-head"><span class="sec-no">05</span><h2>설치 흐름 — 5단계, 약 10분</h2></div>
+      <p class="sec-desc">공통 원칙은 하나입니다. <b>처음에는 테스트 데이터로 한 번 실행해 결과를 확인한 뒤</b> 자동 실행(트리거)을 등록합니다.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">STEP 1</div>
+          <h3>시트 만들기</h3>
+          <p>구글시트를 새로 만들고 헤더를 적은 뒤, URL의 /d/ 와 /edit 사이 값인 <b>시트 ID</b>를 복사합니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 2</div>
+          <h3>코드 붙여넣기</h3>
+          <p>Apps Script 에디터를 열고 함께 받은 .gs 코드를 그대로 붙여넣습니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 3</div>
+          <h3>CONFIG 값 넣기</h3>
+          <p>코드 맨 위 CONFIG에 시트 ID와 알림 받을 메일 주소를 넣습니다. 코드 본문은 고치지 않습니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 4</div>
+          <h3>테스트 실행</h3>
+          <p>테스트 함수를 실행해 로그에 예상 결과가 나오는지 확인합니다. 시트나 메일이 없어도 실행됩니다.</p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 5</div>
+          <h3>트리거 등록</h3>
+          <p>왼쪽 시계 아이콘에서 실행 함수와 주기(15분·매일·매주)를 등록하면 자동으로 돌아갑니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 구성 ============ -->
+    <section class="block" id="plans">
+      <div class="sec-head"><span class="sec-no">06</span><h2>구성 — 낱개 1종 또는 5종 전체</h2></div>
+      <p class="sec-desc">필요한 업무만 골라도 되고, 5종을 한 번에 받아도 됩니다. <b>가격을 포함한 최종 패키지 구성은 크몽 상품 페이지에서 확인</b>해 주세요.</p>
+      <div class="plans">
+        <div class="plan">
+          <span class="kind">낱개</span>
+          <h3>1종 선택</h3>
+          <p class="what">지금 가장 번거로운 업무 하나만 자동화하고 싶을 때.</p>
+          <ul>
+            <li>코드 1개 (.gs 파일)</li>
+            <li>설치 가이드 1부 — 흐름, 테스트 데이터, 예상 결과, 설치 순서</li>
+            <li>보안 원칙 안내</li>
+          </ul>
+          <p class="tail">문의 메일 정리 · 주문 취합 · 마감 알림 · 주간 정산 · 재고 알림 중 1종</p>
+        </div>
+        <div class="plan bundle">
+          <span class="kind">묶음</span>
+          <h3>5종 전체</h3>
+          <p class="what">반복업무 다섯 가지를 한 번에 정리하고 싶을 때.</p>
+          <ul>
+            <li>코드 5개 (.gs 파일)</li>
+            <li>설치 가이드 5부</li>
+            <li>5종 모두 같은 시트·같은 계정에서 따로 돌릴 수 있음</li>
+          </ul>
+          <p class="tail">각 자동화는 서로 독립적으로 동작하므로 하나씩 설치해도 됩니다.</p>
+        </div>
+      </div>
+      <p class="plan-note"><b>구성과 가격, 진행 방식은 크몽에서 확인해 주세요.</b> 이 페이지에는 가격을 적지 않았습니다. 패키지별 최종 가격과 맞춤 세팅 범위는 크몽 상품 페이지(#895410)에서 확인하고 문의해 주시면 안내해 드립니다.</p>
+    </section>
+
+    <!-- ============ 07 FAQ ============ -->
+    <section class="block" id="faq">
+      <div class="sec-head"><span class="sec-no">07</span><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details open>
+          <summary>코딩을 몰라도 설치할 수 있나요?</summary>
+          <p>네. 가이드 순서대로 코드를 복사·붙여넣기하고, 코드 맨 위 <b>CONFIG</b>에 시트 ID 같은 값만 바꾸면 됩니다. 구조를 바꾸는 작업이 아니면 코드를 직접 고칠 일은 없습니다.</p>
+        </details>
+        <details>
+          <summary>월 비용이 정말 0원인가요?</summary>
+          <p>별도 자동화 툴 구독료가 없다는 뜻입니다. <b>Gmail·구글시트·Apps Script</b>만 씁니다. 다만 유료 API를 붙이거나 구글 무료 한도를 넘으면 비용이 생길 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>제 구글 계정 비밀번호를 알려줘야 하나요?</summary>
+          <p>아니요. <b>절대 알려주지 마세요.</b> 코드는 본인 구글 계정 안에서만 동작하고, 코드에 비밀번호를 넣는 부분이 없으며, 판매자가 계정에 접속하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>메일을 자동으로 보내버리지 않나요?</summary>
+          <p>문의 답장은 <b>초안까지만</b> 만듭니다. 알림 메일은 지정한 주소로만 보내고, 자동 결제·자동 발주·자동 환불은 하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>제 업무에 맞게 바꿀 수 있나요?</summary>
+          <p>분류 키워드, 기준 재고, 알림 요일·시각, 요약 메일 받을 주소 같은 값은 CONFIG에서 바꿀 수 있습니다. 시트 구조나 업무 흐름을 바꾸는 커스터마이징은 별도로 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>설치하다 막히면 어떻게 하나요?</summary>
+          <p>가이드의 <b>단계 번호와 오류 화면(메시지)</b>을 보내주세요. 가이드 기준으로 확인해 드립니다.</p>
+        </details>
+        <details>
+          <summary>구성과 가격은 어디서 확인하나요?</summary>
+          <p>코드팩은 <b>낱개 1종</b>과 <b>5종 전체 묶음</b>으로 구성됩니다. 실제 판매 패키지와 최종 가격, 맞춤 세팅 범위는 <a href="https://kmong.com/gig/895410" target="_blank" rel="noopener noreferrer" style="color:#0A7C54;font-weight:800;text-decoration:underline">크몽 상품 페이지(#895410)</a>에서 확인하고 문의해 주세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ 08 관련 도구 ============ -->
+    <section class="block" id="related">
+      <div class="sec-head"><span class="sec-no">08</span><h2>함께 보면 좋은 무료 도구</h2></div>
+      <p class="sec-desc">자동화로 아낀 시간을 첫 화면과 콘텐츠에 쓰고 싶다면, 미니툴의 무료 도구로 바로 확인할 수 있습니다.</p>
+      <div class="rel">
+        <a href="../seo-check/">
+          <b>SEO·AI검색 점수 진단기 →</b>
+          <span>사이트 주소나 제목·설명만 넣으면 10초 만에 점수와 막힌 곳 Top 3를 보여 줍니다.</span>
+        </a>
+        <a href="../sns-copy/">
+          <b>SNS 4종 변환기 →</b>
+          <span>상품 설명 한 편을 블로그·인스타·스레드·당근 문구로 바꿔 줍니다.</span>
+        </a>
+        <a href="../shorts-script/">
+          <b>쇼츠 대본 생성기 →</b>
+          <span>30초 릴스·쇼츠 대본과 자막, 촬영 팁을 컷 단위로 만들어 줍니다.</span>
+        </a>
+        <a href="../seller-link/">
+          <b>셀러 프로필 링크 →</b>
+          <span>상점 소개와 링크 6개를 담은 모바일 프로필 페이지를 만듭니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <p class="kick">구성 · 가격 · 맞춤 세팅 문의</p>
+      <h2>매일 20~30분씩 쓰던 정리·취합·확인을<br>자동에 맡기고, 그 시간을 장사에 쓰세요</h2>
+      <p>코드팩 5종의 구성과 최종 패키지·가격은 크몽 상품 페이지에서 확인할 수 있습니다. 내 시트 구조에 맞춘 세팅이 필요하면 같은 곳에서 문의해 주세요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://kmong.com/gig/895410" target="_blank" rel="noopener noreferrer">
+          <b>크몽에서 확인하고 문의하기 →</b>
+          <span>kmong.com/gig/895410</span>
+        </a>
+        <a class="btn btn-ghost" href="#packs">
+          <b>5종 구성 다시 보기</b>
+          <span>문의 메일 · 주문 · 마감 · 정산 · 재고</span>
+        </a>
+      </div>
+      <p class="fine">사례와 수치는 가상 시나리오 예시입니다. 자동화 결과와 절감 시간은 업무량과 시트 구조에 따라 달라집니다.</p>
+    </section>
+
+    <p class="terms">
+      <b>이용 조건</b> — 구매자 본인 또는 구매자 사업장 내부 업무용으로 사용할 수 있습니다. 코드와 가이드를 재판매하거나 무료로 재배포할 수 없습니다. 구글 서비스 정책·한도 변경으로 동작이 달라질 수 있으며, 그 경우 가이드 기준으로 안내합니다.
+    </p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">미니툴<small>매일 쓰는 무료 생활 계산기</small></div>
+    <nav class="footer-links" aria-label="바닥글 링크">
+      <a href="../">전체 도구</a>
+      <a href="../seo-check/">SEO·AI검색 진단</a>
+      <a href="../sns-copy/">SNS 4종 변환</a>
+      <a href="../shorts-script/">쇼츠 대본</a>
+      <a href="../seller-link/">셀러 링크</a>
+      <a href="../guide/">실전 가이드</a>
+      <a href="../privacy.html">개인정보·광고 안내</a>
+      <a href="../about.html">소개</a>
+      <a href="../contact.html">문의·제보</a>
+    </nav>
+    <p class="footer-note">© 2026 미니툴. 이 페이지의 사례와 수치는 서비스 예시를 위한 가상 시나리오이며, 자동화 결과와 절감 시간은 업무 환경에 따라 달라집니다. 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -115,6 +115,15 @@
   .trust-list b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
   .trust-list .dot{flex:none;width:22px;height:22px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px}
 
+  /* 자동화 코드팩 안내 */
+  .promo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;background:#fff;border:1px solid #CFE7DC;border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);text-decoration:none;transition:transform .16s ease,border-color .16s ease}
+  .promo:hover,.promo:focus-visible{transform:translateY(-2px);border-color:#9FD9C4;outline:none}
+  .promo .promo-txt{flex:1 1 320px;min-width:0}
+  .promo .promo-lab{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--emerald-dark);background:var(--emerald-soft);border-radius:999px;padding:4px 9px}
+  .promo b{display:block;font-size:16px;letter-spacing:-.02em;margin-top:9px;line-height:1.35}
+  .promo p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:5px}
+  .promo .promo-go{flex:0 0 auto;font-size:13px;font-weight:800;color:#fff;background:var(--emerald-dark);border-radius:999px;padding:11px 18px;white-space:nowrap}
+
   /* faq */
   .faq{margin-top:40px}
   .faq h2{font-size:19px;margin-bottom:14px}
@@ -392,6 +401,17 @@
     });
   })();
   </script>
+
+  <section class="wrap">
+    <a class="promo" href="sheets-automation/">
+      <div class="promo-txt">
+        <span class="promo-lab">새 소식 · 자동화 코드팩</span>
+        <b>구글시트·Gmail 반복업무 자동화 코드팩 5종</b>
+        <p>메일 정리 · 주문 취합 · 마감 알림 · 주간 정산 · 재고 알림을 월 구독료 없이. 구성과 보안 원칙을 정리했습니다.</p>
+      </div>
+      <span class="promo-go">5종 구성 보기 →</span>
+    </a>
+  </section>
 
   <section class="wrap">
     <div class="trust">
