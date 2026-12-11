@@ -698,7 +698,7 @@ a.shop-prod:hover{transform:translateY(-1px)}
         <canvas id="qrCanvas" width="220" height="220" role="img" aria-label="지금 만든 링크 페이지의 QR 코드"></canvas>
       </div>
       <div class="qr-side">
-        <p>지금 만든 링크 주소가 그대로 QR에 담겨요. 카운터·포장 봉투·명함·전단에 붙이면 손님이 카메라로 바로 열 수 있습니다.</p>
+        <p>지금 만든 링크 주소가 그대로 QR에 담겨요. 카운터·포장 봉투·명함·전단에 붙이면 손님이 카메라로 바로 열 수 있습니다. 내용을 고치면 QR도 자동으로 새로 만들어지니, 인쇄 전에 다시 저장해 주세요.</p>
         <button class="btn btn-main" type="button" id="btnQrPng">⬇ QR PNG 저장</button>
         <p class="qr-note" id="qrNote">정사각 PNG · 인쇄해도 깨지지 않게 저장됩니다.</p>
       </div>
@@ -1333,9 +1333,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       if (stateEl) { stateEl.textContent = 'PNG ' + size + 'px'; stateEl.className = 'qr-state'; }
       if (noteEl) {
-        noteEl.textContent = n > 130
-          ? 'QR이 많이 촘촘해요. 인쇄는 가로 5cm 이상으로 키우고, 가능하면 상품 이미지 주소를 짧게 줄여 주세요.'
-          : (n > 80
+        noteEl.textContent = n > 120
+          ? 'QR이 많이 촘촘해요. 인쇄는 가로 4cm 이상으로 키우고, 상품 이미지 주소를 짧게 줄이면 더 여유로워져요.'
+          : (n > 85
             ? 'QR이 조금 촘촘해요. 인쇄는 가로 3cm 이상으로 키워 주세요.'
             : '카운터·포장 봉투·명함에 붙여도 스캔되는 크기로 저장돼요.');
       }
