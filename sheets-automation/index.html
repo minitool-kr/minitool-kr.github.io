@@ -135,6 +135,7 @@
   .hero-eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:#8FDCC0;position:relative}
   .hero h1{font-size:clamp(26px,4.6vw,40px);line-height:1.2;margin-top:12px;position:relative}
   .hero h1 em{font-style:normal;color:#7FE0BC}
+  .m-br{display:none}
   .hero-lede{position:relative;margin-top:14px;font-size:14.5px;line-height:1.75;color:#C8D6E4;max-width:64ch}
   .hero-lede b{color:#fff;font-weight:800}
   .hero-badges{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
@@ -173,8 +174,7 @@
   table.packs td:first-child{width:34px;font-weight:800;color:var(--emerald-dark)}
   table.packs td.name{font-weight:800;white-space:nowrap}
   table.packs td.when{color:var(--muted);font-size:12px;white-space:nowrap}
-  .scroll-hint{display:none;font-size:11px;color:#9AA3B2;margin-top:6px;text-align:right}
-  @media (max-width:640px){.scroll-hint{display:block}}
+  .scroll-hint{display:none;}
 
   .jump{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
   .jump a{font-size:12px;font-weight:700;text-decoration:none;color:#33415A;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px}
@@ -326,6 +326,13 @@
     .hero-card{padding:26px 20px 22px;border-radius:20px}
     .pack{padding:20px 16px 18px}
     .btn{flex:1 1 100%}
+    .m-br{display:inline}
+    table.packs{min-width:0;font-size:12px}
+    table.packs th:nth-child(3),table.packs td:nth-child(3){display:none}
+    table.packs th,table.packs td{padding:10px 11px}
+    table.ba{min-width:0;font-size:11.5px}
+    table.ba th,table.ba td{padding:8px 7px}
+    table.ba td:first-child{width:27%}
   }
 </style>
 </head>
@@ -350,7 +357,7 @@
     <section class="hero">
       <div class="hero-card">
         <p class="hero-eyebrow">GOOGLE SHEETS · GMAIL · APPS SCRIPT</p>
-        <h1>월 구독료 0원,<br>구글시트·Gmail <em>반복업무 자동화</em><br>코드팩 5종</h1>
+        <h1>월 구독료 0원,<br>구글시트·Gmail<br class="m-br"><em>반복업무 자동화</em><br>코드팩 5종</h1>
         <p class="hero-lede">매일 반복하는 메일 정리, 주문 취합, 마감 챙기기, 정산 요약, 재고 확인. 별도 자동화 툴 구독료 없이, 이미 쓰는 <b>Gmail과 구글시트만으로</b> 자동화하는 Apps Script 코드팩입니다. 복사해서 붙여넣고, 시트 ID와 기준값만 바꾸면 됩니다.</p>
         <div class="hero-badges">
           <span>복사·붙여넣기 설치</span>
@@ -421,7 +428,7 @@
           </tbody>
         </table>
       </div>
-      <p class="scroll-hint">표는 옆으로 넘겨서 볼 수 있어요 →</p>
+      <p class="scroll-hint" hidden>표는 옆으로 넘겨서 볼 수 있어요 →</p>
 
       <div class="jump">
         <a href="#pack1">1. 문의 메일 정리</a>
