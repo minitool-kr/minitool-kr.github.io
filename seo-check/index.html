@@ -284,6 +284,84 @@
   .ai-cta a:active{background:#F7F9FF}
   .ai-note .ai-note-foot{margin-top:9px;font-size:10.5px;color:#8B95A1;line-height:1.55;text-align:center;letter-spacing:-.01em}
 
+  /* ---------- 점수별 2단 CTA (입문 1만 원대 → 정밀 49,000원) ---------- */
+  .ladder{display:grid;gap:8px;margin-top:12px}
+  @media (min-width:520px){.ladder{grid-template-columns:1fr 1fr;align-items:stretch}}
+  .lad{display:flex;flex-direction:column;border-radius:13px;padding:11px 12px;text-decoration:none;letter-spacing:-.01em}
+  .lad-main{background:#fff;border:1.5px solid #FFB25A;box-shadow:0 12px 22px -18px rgba(191,116,15,.95)}
+  .lad-sub{background:#FFFCF5;border:1px solid #E7DAC4}
+  .lad-badge{align-self:flex-start;font-size:10px;font-weight:900;color:#fff;background:#FF5A00;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;line-height:1.4}
+  .lad-sub .lad-badge{background:#EFE6D6;color:#6B5D4A}
+  .lad-name{margin-top:7px;font-size:12.5px;font-weight:900;color:#1C1206;line-height:1.42;word-break:keep-all}
+  .lad-meta{display:flex;align-items:baseline;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .lad-meta b{font-size:15.5px;font-weight:900;color:#C2410C;letter-spacing:-.03em;line-height:1.2}
+  .lad-sub .lad-meta b{color:#5C5245}
+  .lad-meta span{font-size:10px;font-weight:800;color:#9A8A74}
+  .lad-why{margin-top:6px;font-size:11px;color:#6B5D4A;line-height:1.55;flex:1}
+  .lad-go{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:4px;background:#FF5A00;color:#fff;border-radius:9px;padding:9px 8px;font-size:11.5px;font-weight:900}
+  .lad-sub .lad-go{background:#fff;border:1px solid #E0D5C2;color:#6F4508}
+  .lad-alt{margin-top:8px;font-size:10.5px;color:#6B5D4A;line-height:1.6;text-align:center}
+  .lad-alt a{color:#8A5A00;font-weight:900;text-decoration:underline}
+  .cta-band .band-guard{margin-top:6px;text-align:center;font-size:10px;color:#9A8A74;line-height:1.5}
+
+  /* ---------- 하단 CTA 카드 2단 버튼 · 샘플 링크 ---------- */
+  .cta2{display:grid;gap:7px;margin-top:13px}
+  @media (min-width:520px){.cta2{grid-template-columns:1fr 1fr}}
+  .cta2 .cta-btn{margin-top:0}
+  .cta-btn.entry,.cta-btn.ghost2{display:flex;flex-direction:column;gap:3px;text-align:center}
+  .cta-btn.entry span,.cta-btn.ghost2 span{font-size:12.5px;font-weight:900;line-height:1.35}
+  .cta-btn small{font-size:10px;font-weight:800;color:#5A6676;letter-spacing:0;line-height:1.4}
+  .cta-btn.ghost2{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.45);color:#fff}
+  .cta-btn.ghost2 small{color:#BFD3EC}
+  .cta-card p b{color:#fff;font-weight:800}
+  .sample-btn{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;background:#fff;border:1.5px solid #D5D9F2;border-radius:12px;padding:12px 10px;font-size:13px;font-weight:900;color:var(--blue-d);text-decoration:none;letter-spacing:-.01em;text-align:center}
+  .sample-btn span{font-size:10.5px;font-weight:700;color:var(--tert);letter-spacing:0}
+  .sample-btn:active{background:var(--blue-soft)}
+
+  /* ---------- 채점 전 2단 CTA 미리보기 ---------- */
+  .pre-ladder{margin-top:16px;border-radius:16px;padding:15px 14px 13px;background:#fff;border:1.5px dashed #D3DAF4;text-align:left}
+  .pre-kicker{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#3B45B8;background:#E4E9FF;padding:4px 9px;border-radius:999px;letter-spacing:-.01em}
+  .pre-lead{margin-top:9px;font-size:12px;color:#5B6577;line-height:1.65;letter-spacing:-.01em}
+  .pre-lead b{color:#191F28;font-weight:800}
+  .pre-chips{display:grid;gap:6px;margin-top:10px}
+  .pre-chips a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#F7F8FD;border:1px solid #EDF0F7;font-size:11.5px;font-weight:800;color:#33417A;text-decoration:none;line-height:1.4;letter-spacing:-.01em}
+  .pre-chips a b{color:var(--blue-d);font-weight:900;white-space:nowrap;font-size:11.5px}
+  .pre-chips a:active{background:#EFF2FB}
+  .pre-main{display:flex;align-items:center;justify-content:center;margin-top:9px;background:var(--blue);color:#fff;border-radius:11px;padding:11px 10px;font-size:12.5px;font-weight:900;text-decoration:none;letter-spacing:-.02em;box-shadow:0 10px 18px -14px rgba(86,97,224,.95)}
+  .pre-main:active{transform:translateY(1px)}
+  .pre-sample{display:block;margin-top:8px;text-align:center;font-size:11px;font-weight:800;color:var(--blue-d);text-decoration:underline}
+  .pre-note{margin-top:8px;text-align:center;font-size:10px;color:#8B95A1;line-height:1.5}
+
+  /* ---------- AI 인용 가능성 점검 (채점 연동 체크) ---------- */
+  .cite-check{margin-top:16px;border-radius:16px;padding:16px 14px 14px;background:#fff;border:1.5px solid #E1E6F6;box-shadow:0 12px 26px -24px rgba(20,30,50,.9)}
+  .cite-check .cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .cite-check .cc-kicker{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:#3B45B8;background:#E4E9FF;padding:4px 9px;border-radius:999px;letter-spacing:-.01em}
+  .cite-check .cc-count{font-size:10.5px;font-weight:900;color:#0A7048;background:#E6F7EF;padding:4px 9px;border-radius:999px;letter-spacing:0;white-space:nowrap}
+  .cite-check .cc-count.part{color:#8A5A00;background:#FFF4E0}
+  .cite-check .cc-count.none{color:#B42318;background:#FDEDED}
+  .cite-check h3{margin-top:10px;font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.42;color:#191F28;word-break:keep-all}
+  .cite-check h3 em{font-style:normal;color:#C2410C}
+  .cite-check .cc-lead{margin-top:7px;font-size:12px;color:#5B6577;line-height:1.65;letter-spacing:-.01em}
+  .cite-check .cc-lead b{color:#191F28;font-weight:800}
+  .cc-list{display:grid;gap:7px;margin-top:11px}
+  .cc-item{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:10px 11px;border-radius:11px;background:#F7F8FD;border:1px solid #EDF0F7}
+  .cc-badge{flex:0 0 auto;font-size:10px;font-weight:900;letter-spacing:0;padding:3px 7px;border-radius:6px;line-height:1.4;white-space:nowrap;margin-top:1px;background:#EDF0F8;color:#5A6B93}
+  .cc-item.ok{background:#F4FBF7;border-color:#CFEEDD}
+  .cc-item.ok .cc-badge{background:#E6F7EF;color:#0A7048}
+  .cc-item.warn{background:#FFFBF2;border-color:#F6E2BC}
+  .cc-item.warn .cc-badge{background:#FFF4E0;color:#8A5A00}
+  .cc-item.bad{background:#FFF7F7;border-color:#F6D8D8}
+  .cc-item.bad .cc-badge{background:#FDEDED;color:#B42318}
+  .cc-body{min-width:0}
+  .cc-body b{display:block;font-size:12.5px;font-weight:900;color:#191F28;letter-spacing:-.01em;line-height:1.4}
+  .cc-body p{margin-top:3px;font-size:11.5px;color:#5B6577;line-height:1.55;letter-spacing:-.01em}
+  .cite-check .cc-foot{margin-top:10px;font-size:11.5px;color:#5B6577;line-height:1.6;letter-spacing:-.01em}
+  .cite-check .cc-foot b{color:#C2410C;font-weight:900}
+  .cc-cta{display:grid;gap:6px;margin-top:9px}
+  .cc-cta a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:10px;background:var(--blue-soft);border:1px solid #D8DEF7;font-size:11.5px;font-weight:800;color:#33417A;text-decoration:none;line-height:1.4;letter-spacing:-.01em}
+  .cc-cta a b{color:var(--blue-d);font-weight:900;font-size:11px;white-space:nowrap}
+  .cc-cta a:active{background:#E4E9FF}
+
   /* ---------- 무료 크롬 확장툴 (페이지 하단 보너스 툴 섹션) ---------- */
   .ext-sec{margin:26px 0 8px;border-radius:20px;padding:20px 16px;background:#fff;
     border:1px solid rgba(20,30,50,.05);box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 22px rgba(20,30,50,.05)}
@@ -526,6 +604,20 @@
           </div>
         </div>
 
+        <!-- 채점 전에도 보이는 2단 CTA 미리보기 -->
+        <div class="pre-ladder" id="preLadder">
+          <span class="pre-kicker">1만 원대 입문 → 49,000원 정밀 진단</span>
+          <p class="pre-lead">채점하면 <b>가장 약한 영역</b>에 맞는 입문 상품을 1순위로 골라 드려요. 채점 전에도 셋 다 미리 볼 수 있어요.</p>
+          <div class="pre-chips">
+            <a href="https://kmong.com/gig/893521" target="_blank" rel="noopener noreferrer"><span>스마트스토어 30항목 AI검색·SEO 진단 PDF</span><b>10,000원</b></a>
+            <a href="https://kmong.com/gig/902368" target="_blank" rel="noopener noreferrer"><span>웹사이트 검색등록·AI검색 GEO 세팅</span><b>12,000원</b></a>
+            <a href="https://kmong.com/gig/892626" target="_blank" rel="noopener noreferrer"><span>첫화면 제목 SEO 처방전</span><b>15,000원</b></a>
+          </div>
+          <a class="pre-main" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">페이지 전체 정밀 진단 리포트 49,000원~ →</a>
+          <a class="pre-sample" href="https://minitool.kr/ai-search-sample/" target="_blank" rel="noopener noreferrer">실제 진단 리포트 샘플 먼저 보기</a>
+          <p class="pre-note">첫화면연구소 · 크몽 안전결제 · 순위를 보장하지 않아요</p>
+        </div>
+
         <div id="resBody" hidden>
           <div class="score-top">
             <div class="score-ring" id="scoreRing">
@@ -545,22 +637,50 @@
             <div class="bl-list" id="blList"></div>
           </div>
 
-          <!-- 감점 요인 바로 아래 · 크몽 정밀 리포트 전환 배너 -->
-          <div class="cta-band">
+          <!-- 감점 요인 바로 아래 · 점수별 2단 크몽 전환 배너 -->
+          <div class="cta-band" id="ctaBand">
             <div class="band-top">
-              <span class="band-tag">1:1 정밀 진단 리포트</span>
-              <span class="band-price">49,000원~</span>
+              <span class="band-tag">점수별 맞춤 다음 단계</span>
+              <span class="band-price">1만 원대부터</span>
             </div>
-            <h3>점수만 보고 끝내지 마세요.<br><em>실제 수정안</em>까지 받아보세요</h3>
-            <p class="band-desc">위 감점 요인은 제목·설명·첫 화면만 본 결과예요. 페이지 전체를 12~18쪽 PDF 리포트로 진단해 <b>바로 붙여 넣는 수정 문구와 코드</b>까지 정리해 드립니다.</p>
-            <ul class="band-list">
-              <li>페이지별 SEO·AI 검색·전환율 진단 (0~100점 + 우선순위)</li>
-              <li>붙여 넣기만 하면 되는 제목·설명·CTA 문구</li>
-              <li>24시간 안에 리포트 전달 · 전달 전 전액 환불</li>
-            </ul>
-            <a class="band-btn" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽에서 정밀 진단 받기 →</a>
-            <p class="band-note">첫화면연구소 · 크몽 안전결제로 진행돼요</p>
+            <h3>점수만 보고 끝내지 마세요.<br><em>가장 약한 곳</em>부터 손보세요</h3>
+            <p class="band-desc">왼쪽은 지금 <b>가장 많이 깎인 영역</b>에 맞춘 입문 상품이고, 오른쪽은 페이지 전체를 12~18쪽 PDF로 진단해 <b>붙여 넣는 수정 문구와 코드</b>까지 정리하는 정밀 리포트예요.</p>
+            <div class="ladder">
+              <a class="lad lad-main" id="ladMain" href="https://kmong.com/gig/902368" target="_blank" rel="noopener noreferrer">
+                <span class="lad-badge" id="ladBadge">1순위 추천</span>
+                <span class="lad-name" id="ladName">웹사이트 검색등록·AI검색 GEO 세팅</span>
+                <span class="lad-meta"><b id="ladPrice">12,000원</b><span id="ladArea">AI 검색(GEO) 보완용</span></span>
+                <span class="lad-why" id="ladWhy">챗GPT·퍼플렉시티가 읽고 인용할 수 있게 검색등록과 페이지 구조를 세팅해요.</span>
+                <span class="lad-go">크몽에서 보기 →</span>
+              </a>
+              <a class="lad lad-sub" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">
+                <span class="lad-badge">정밀 진단 · 전체 페이지</span>
+                <span class="lad-name">SEO·AI검색 + 상세페이지 전환율 진단 리포트</span>
+                <span class="lad-meta"><b>49,000원~</b><span>12~18쪽 PDF</span></span>
+                <span class="lad-why">페이지별 점수·우선순위와 브라우저에 붙여 넣기만 하면 되는 제목·설명·CTA 문구까지. 24시간 안에 전달해요.</span>
+                <span class="lad-go">크몽에서 보기 →</span>
+              </a>
+            </div>
+            <p class="lad-alt" id="ladAlt" hidden></p>
+            <p class="band-note">첫화면연구소 · 크몽 안전결제로 진행돼요 · 49,000원 리포트는 전달 전 전액 환불</p>
+            <p class="band-guard">점수는 참고 지표예요. 검색 순위·노출·매출을 보장하지 않습니다.</p>
             <p class="band-en"><a href="https://hyungwon51.gumroad.com/l/vqeztr" target="_blank" rel="noopener noreferrer">영문판이 필요하면 — SEO + GEO Self-Audit Kit (Gumroad $39) →</a></p>
+          </div>
+
+          <!-- AI가 내 사이트를 인용 못 하는 이유 (채점 연동 체크) -->
+          <div class="cite-check" id="citeCheck">
+            <div class="cc-top">
+              <span class="cc-kicker">AI 인용 가능성 점검</span>
+              <span class="cc-count" id="ccCount">0/4 충족</span>
+            </div>
+            <h3>AI가 내 사이트를 <em>인용 못 하는 이유</em></h3>
+            <p class="cc-lead">챗GPT·퍼플렉시티는 <b>질문에 답하는 문장</b>, <b>숫자·기준일</b>, <b>목록 구조</b>가 있는 페이지만 답에 붙여요. 방금 채점한 결과에서 네 가지를 콕 집었어요.</p>
+            <ul class="cc-list" id="ccList"></ul>
+            <p class="cc-foot" id="ccFoot"></p>
+            <div class="cc-cta" id="ccCta" hidden>
+              <a href="https://kmong.com/gig/902368" target="_blank" rel="noopener noreferrer"><span>검색등록·AI검색 GEO 세팅</span><b>12,000원</b></a>
+              <a href="https://kmong.com/gig/899844" target="_blank" rel="noopener noreferrer"><span>포털·지도 AI검색 진단 + 문구 수정안</span><b>15,000원</b></a>
+            </div>
           </div>
 
           <!-- AI 검색 노출 점검 예시 -->
@@ -594,18 +714,18 @@
           <p class="share-note">단톡방·커뮤니티에 붙여 넣어 함께 볼 수 있어요.</p>
 
           <div class="cta-card">
-            <p class="cta-kicker">첫화면연구소 · 정밀 진단</p>
+            <p class="cta-kicker">첫화면연구소 · 다음 단계</p>
             <h3>점수보다 중요한 건,<br>어디부터 고치느냐예요</h3>
-            <p>이 진단은 제목·설명·첫 화면만 봅니다. 페이지 전체를 12~18쪽 PDF 리포트로 정리해 드려요.</p>
-            <ul>
-              <li>페이지별 SEO·GEO·전환율 진단</li>
-              <li>바로 붙여 넣는 제목·설명·CTA 문구</li>
-              <li>24시간 안에 리포트 전달</li>
-            </ul>
-            <a class="cta-btn" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer">크몽에서 정밀 진단 받아보기 →</a>
-            <p class="cta-note">첫화면연구소의 크몽 서비스 · 49,000원부터 · 결제·환불은 크몽 안전결제로 진행돼요.</p>
+            <p>이 진단은 제목·설명·첫 화면만 봅니다. <b>가장 약한 영역</b>에 맞춘 입문 상품으로 가볍게 시작하거나, 페이지 전체를 보는 정밀 리포트를 받아 보세요.</p>
+            <div class="cta2">
+              <a class="cta-btn entry" id="ctaEntry" href="https://kmong.com/gig/902368" target="_blank" rel="noopener noreferrer"><span id="ctaEntryName">웹사이트 검색등록·AI검색 GEO 세팅</span><small id="ctaEntryPrice">12,000원 · 1순위 추천</small></a>
+              <a class="cta-btn ghost2" href="https://kmong.com/gig/891137" target="_blank" rel="noopener noreferrer"><span>정밀 진단 리포트</span><small>49,000원~ · 12~18쪽 PDF</small></a>
+            </div>
+            <p class="cta-note">첫화면연구소의 크몽 서비스 · 결제·환불은 크몽 안전결제로 진행돼요.</p>
             <p class="cta-en"><a href="https://hyungwon51.gumroad.com/l/vqeztr" target="_blank" rel="noopener noreferrer">영문판이 필요하면 — SEO + GEO Self-Audit Kit (Gumroad $39) →</a></p>
           </div>
+
+          <a class="sample-btn" href="https://minitool.kr/ai-search-sample/" target="_blank" rel="noopener noreferrer">📄 실제 진단 리포트 샘플 보기<span>결제 전에 결과물과 분량을 먼저 확인하세요</span></a>
 
           <!-- 무료 크롬 확장툴 미니 카드 -->
           <div class="ext-mini">
@@ -1245,6 +1365,112 @@
   ];
 
   /* =========================================================
+     점수별 2단 CTA — 가장 약한 영역의 1만 원대 입문 상품 + 49,000원 정밀 리포트
+     ========================================================= */
+  var ENTRY = {
+    geo: {
+      area: 'GEO', areaName: 'AI 검색 준비도',
+      id: '902368', price: '12,000원',
+      name: '웹사이트 검색등록·AI검색 GEO 세팅',
+      why: '챗GPT·퍼플렉시티가 읽고 인용할 수 있게 검색등록과 페이지 구조를 세팅해요.',
+      alt: { id: '899844', price: '15,000원', name: '포털·지도 AI검색 진단 + 문구 수정안' }
+    },
+    seo: {
+      area: 'SEO', areaName: '검색 노출',
+      id: '893521', price: '10,000원',
+      name: '스마트스토어 30항목 AI검색·SEO 진단 PDF',
+      why: '30항목으로 첫 화면을 점검한 18쪽 PDF로, 어디가 비었는지 한 장에 정리돼요.',
+      alt: { id: '892626', price: '15,000원', name: '첫화면 제목 SEO 처방전' }
+    },
+    cro: {
+      area: 'CRO', areaName: '첫 화면 전환율',
+      id: '892626', price: '15,000원',
+      name: '첫화면 제목 SEO 처방전',
+      why: '3초 안에 멈추게 하는 제목·첫 문장으로 바꿔 드려요.',
+      alt: null
+    }
+  };
+
+  function weakestArea(r) {
+    var order = ['geo', 'seo', 'cro'], best = null, bestRatio = 2, bestGap = -1;
+    order.forEach(function (k) {
+      var a = r.areas[k];
+      var ratio = a.max ? a.got / a.max : 1;
+      var gap = a.max - a.got;
+      if (ratio < bestRatio - 1e-9 || (Math.abs(ratio - bestRatio) < 1e-9 && gap > bestGap)) {
+        best = k; bestRatio = ratio; bestGap = gap;
+      }
+    });
+    return best || 'geo';
+  }
+
+  function renderLadder(r) {
+    var k = weakestArea(r);
+    var e = ENTRY[k];
+    var a = r.areas[k];
+    var lost = a.max - a.got;
+
+    $('ladMain').href = 'https://kmong.com/gig/' + e.id;
+    $('ladBadge').textContent = lost > 0 ? ('1순위 추천 · ' + e.area + ' 보완') : ('1순위 추천 · ' + e.area);
+    $('ladName').textContent = e.name;
+    $('ladPrice').textContent = e.price;
+    $('ladArea').textContent = e.areaName + ' 보완용';
+    $('ladWhy').textContent = e.why;
+
+    var alt = $('ladAlt');
+    if (e.alt) {
+      alt.hidden = false;
+      alt.innerHTML = '더 깊이 보려면 → <a href="https://kmong.com/gig/' + e.alt.id +
+        '" target="_blank" rel="noopener noreferrer">' + esc(e.alt.name) + ' (' + esc(e.alt.price) + ')</a>';
+    } else {
+      alt.hidden = true;
+      alt.innerHTML = '';
+    }
+
+    $('ctaEntry').href = 'https://kmong.com/gig/' + e.id;
+    $('ctaEntryName').textContent = e.name;
+    $('ctaEntryPrice').textContent = e.price + ' · 1순위 추천';
+  }
+
+  /* =========================================================
+     AI 인용 가능성 점검 — 채점한 GEO 항목을 그대로 체크리스트로
+     ========================================================= */
+  var CITE_ITEMS = [
+    { id: 'geo_qa', label: '질문-답 구조' },
+    { id: 'geo_num', label: '구체적인 숫자·기준일' },
+    { id: 'geo_trust', label: '신뢰 근거(출처·후기)' },
+    { id: 'geo_struct', label: '목록·요약 구조' }
+  ];
+
+  function renderCite(r) {
+    var full = 0, html = '';
+    CITE_ITEMS.forEach(function (it) {
+      var c = null;
+      r.checks.forEach(function (x) { if (x.id === it.id) c = x; });
+      if (!c) return;
+      var state = c.got >= c.max ? 'ok' : (c.got >= c.max * 0.5 ? 'warn' : 'bad');
+      if (state === 'ok') full++;
+      var badge = state === 'ok' ? '충족' : (state === 'warn' ? '보완 필요' : '아직 없음');
+      html += '<li class="cc-item ' + state + '">' +
+        '<span class="cc-badge">' + badge + '</span>' +
+        '<div class="cc-body"><b>' + esc(it.label) + '</b>' +
+        '<p>' + esc(state === 'ok' ? c.good : c.bad) + '</p></div>' +
+      '</li>';
+    });
+    $('ccList').innerHTML = html;
+
+    var cnt = $('ccCount');
+    cnt.textContent = full + '/' + CITE_ITEMS.length + ' 충족';
+    cnt.className = 'cc-count' + (full === CITE_ITEMS.length ? '' : (full >= 2 ? ' part' : ' none'));
+
+    var left = CITE_ITEMS.length - full;
+    $('ccFoot').innerHTML = left
+      ? '비어 있는 <b>' + left + '곳</b>이 AI가 답에 붙이기 어려운 이유예요. 이 네 가지만 채워도 인용되기 쉬운 구조가 됩니다.'
+      : '네 가지가 모두 갖춰졌어요. 이 구조라면 AI가 답을 만들 때 인용하기 쉬운 편이에요.';
+    $('ccCta').hidden = left === 0;
+  }
+
+  /* =========================================================
      결과 렌더
      ========================================================= */
   var last = null;
@@ -1253,6 +1479,7 @@
     last = r;
     $('resEmpty').hidden = true;
     $('resBody').hidden = false;
+    $('preLadder').hidden = true;
 
     var ring = $('scoreRing');
     ring.style.setProperty('--ring', GRADE_COLOR[r.grade]);
@@ -1313,6 +1540,8 @@
       ? '지금 막혀 있는 곳 <span>' + gaps.length + '곳</span>'
       : '막힌 곳은 없어요 🎉';
 
+    renderLadder(r);
+    renderCite(r);
     renderAiNote(r, meta);
 
     var wins = r.checks.filter(function (c) { return c.got === c.max && c.max >= 5; }).map(function (c) { return c.good; });
@@ -1782,6 +2011,7 @@
     last = null;
     $('resEmpty').hidden = false;
     $('resBody').hidden = true;
+    $('preLadder').hidden = false;
   }
 
   function fallbackToSimple(url) {
