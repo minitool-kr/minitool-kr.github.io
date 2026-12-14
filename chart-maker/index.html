@@ -516,30 +516,26 @@
     ctx.closePath();
   }
 
-  // 막대(위쪽 모서리만 둥글게). h<0이면 아래쪽 모서리를 둥글게.
-  function barPath(x, yTop, w, h, r) {
-    if (h >= 0) {
-      r = Math.min(r, w / 2, Math.max(h, 0));
-      ctx.beginPath();
+  // 막대: yTop부터 h만큼 아래로. roundTop이면 위쪽 모서리를 둥글게.
+  function barPath(x, yTop, w, h, r, roundTop) {
+    r = Math.min(r, w / 2, h);
+    ctx.beginPath();
+    if (roundTop) {
       ctx.moveTo(x, yTop + h);
       ctx.lineTo(x, yTop + r);
       ctx.quadraticCurveTo(x, yTop, x + r, yTop);
       ctx.lineTo(x + w - r, yTop);
       ctx.quadraticCurveTo(x + w, yTop, x + w, yTop + r);
       ctx.lineTo(x + w, yTop + h);
-      ctx.closePath();
     } else {
-      r = Math.min(r, w / 2, -h);
-      var b = yTop + h;
-      ctx.beginPath();
       ctx.moveTo(x, yTop);
-      ctx.lineTo(x, b - r);
-      ctx.quadraticCurveTo(x, b, x + r, b);
-      ctx.lineTo(x + w - r, b);
-      ctx.quadraticCurveTo(x + w, b, x + w, b - r);
+      ctx.lineTo(x, yTop + h - r);
+      ctx.quadraticCurveTo(x, yTop + h, x + r, yTop + h);
+      ctx.lineTo(x + w - r, yTop + h);
+      ctx.quadraticCurveTo(x + w, yTop + h, x + w, yTop + h - r);
       ctx.lineTo(x + w, yTop);
-      ctx.closePath();
     }
+    ctx.closePath();
   }
 
   function fitText(text, maxW, font) {
@@ -648,19 +644,21 @@
       var d = data[i];
       var x = box.left + slot * i + (slot - bw) / 2;
       centers.push(x + bw / 2);
-      var yTop = sc.y(d.value);
-      var h = yTop - y0;
+      var yv = sc.y(d.value);
+      var top = Math.min(y0, yv);
+      var bot = Math.max(y0, yv);
+      var h = bot - top;
 
-      if (Math.abs(h) < 1.5) {
+      if (h < 1.5) {
         ctx.fillStyle = theme.main;
         roundRectPath(x, y0 - 2, bw, 4, 2);
         ctx.fill();
       } else {
-        var g = ctx.createLinearGradient(0, Math.min(y0, yTop), 0, Math.max(y0, yTop));
+        var g = ctx.createLinearGradient(0, top, 0, bot);
         g.addColorStop(0, hexA(theme.main, 1));
         g.addColorStop(1, hexA(theme.main, 0.78));
         ctx.fillStyle = g;
-        barPath(x, yTop, bw, h, 10);
+        barPath(x, top, bw, h, 10, d.value >= 0);
         ctx.fill();
       }
 
@@ -669,8 +667,7 @@
         ctx.font = '800 23px ' + FONT;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
-        var ty = d.value >= 0 ? Math.min(y0, yTop) - 16 : Math.max(y0, yTop) + 32;
-        ctx.fillText(fmt(d.value), x + bw / 2, ty);
+        ctx.fillText(fmt(d.value), x + bw / 2, d.value >= 0 ? top - 16 : bot + 32);
       }
     }
     drawXLabels(data, centers, box, slot);
