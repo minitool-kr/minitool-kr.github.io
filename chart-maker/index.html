@@ -608,14 +608,14 @@
     }
   }
 
-  function drawXLabels(data, box, slot) {
+  function drawXLabels(data, centers, box, slotW) {
     var n = data.length;
-    var rotate = n > 8 || (n > 6 && slot < 78);
+    var rotate = slotW < 78 || n > 9;
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#6B7684';
     for (var i = 0; i < n; i++) {
       var d = data[i];
-      var cx = box.left + slot * i + slot / 2;
+      var cx = centers[i];
       ctx.save();
       if (rotate) {
         ctx.translate(cx, box.bottom + 24);
@@ -626,7 +626,7 @@
       } else {
         ctx.textAlign = 'center';
         ctx.font = '600 20px ' + FONT;
-        ctx.fillText(fitText(d.label, Math.max(slot - 6, 40), '600 20px ' + FONT), cx, box.bottom + 40);
+        ctx.fillText(fitText(d.label, Math.max(slotW - 6, 40), '600 20px ' + FONT), cx, box.bottom + 40);
       }
       ctx.restore();
     }
@@ -642,10 +642,12 @@
     var slot = (box.right - box.left) / n;
     var bw = Math.min(slot * 0.58, 96);
     var y0 = sc.y(0);
+    var centers = [];
 
     for (var i = 0; i < n; i++) {
       var d = data[i];
       var x = box.left + slot * i + (slot - bw) / 2;
+      centers.push(x + bw / 2);
       var yTop = sc.y(d.value);
       var h = yTop - y0;
 
@@ -671,7 +673,7 @@
         ctx.fillText(fmt(d.value), x + bw / 2, ty);
       }
     }
-    drawXLabels(data, box, slot);
+    drawXLabels(data, centers, box, slot);
   }
 
   /* ---------- 꺾은선 ---------- */
@@ -731,8 +733,8 @@
       }
     }
 
-    var slot = (box.right - box.left) / Math.max(n - (n > 1 ? 1 : 0), 1);
-    drawXLabels(data, box, Math.max(slot, 56));
+    var slot = (box.right - box.left) / Math.max(n - 1, 1);
+    drawXLabels(data, pts.map(function (p) { return p.x; }), box, Math.max(slot, 56));
   }
 
   /* ---------- 도넛 ---------- */
@@ -862,7 +864,7 @@
       left: P + 60,
       right: CW - P - 20,
       top: headY + 52,
-      bottom: CH - (state.watermark ? 104 : 64)
+      bottom: CH - (state.watermark ? 136 : 78)
     };
 
     // 데이터 만들기
@@ -890,11 +892,11 @@
     }
 
     if (state.watermark) {
-      ctx.textAlign = 'right';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#BFC6D1';
+      ctx.fillStyle = '#C2C9D4';
       ctx.font = '600 18px ' + FONT;
-      ctx.fillText('minitool.kr · 무료 차트 이미지 생성기', CW - P - 4, CH - 42);
+      ctx.fillText('minitool.kr · 무료 차트 이미지 생성기', P + 4, CH - 40);
     }
   }
 
