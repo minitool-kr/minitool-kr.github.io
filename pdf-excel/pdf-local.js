@@ -737,6 +737,13 @@
     dec.isType0 = !!(sub && sub.t === 'name' && sub.v === 'Type0');
     dec.name = fontDict.BaseFont && fontDict.BaseFont.t === 'name' ? fontDict.BaseFont.v : '';
 
+    /* Adobe CJK CMap(UniKS-UCS2-H 등)은 코드가 곧 UCS-2라 ToUnicode 없이도 읽을 수 있다 */
+    var encTok0 = fontDict.Encoding;
+    if (encTok0 && encTok0.t === 'name') {
+      var encName0 = encTok0.v;
+      dec.ucs2 = /^Uni[A-Za-z0-9]+-(UCS2|UTF16)/i.test(encName0) || /-(UCS2|UTF16)-[HV]$/i.test(encName0);
+    }
+
     var tu = fontDict.ToUnicode;
     if (tu && tu.t === 'ref') {
       try {
@@ -787,8 +794,20 @@
   function decodeCodes(dec, bytes) {
     var out = '', i = 0, n = bytes.length, len = dec.codeLen || 1;
     if (dec.isType0) {
-      /* ToUnicode가 있으면 2바이트 코드로 매핑, 없으면 해독 불가 → 빈 문자열 */
-      if (!dec.map) return '';
+      if (!dec.map) {
+        /* UCS-2/UTF-16 코드맵이면 2바이트 코드를 그대로 유니코드로 읽는다 */
+        if (!dec.ucs2) return '';
+        while (i + 1 < n) {
+          var hi2 = (bytes.charCodeAt(i) << 8) | bytes.charCodeAt(i + 1);
+          i += 2;
+          if (hi2 >= 0xd800 && hi2 <= 0xdbff && i + 1 < n) {
+            var lo2 = (bytes.charCodeAt(i) << 8) | bytes.charCodeAt(i + 1);
+            i += 2;
+            out += String.fromCharCode(hi2, lo2);
+          } else out += String.fromCharCode(hi2);
+        }
+        return out;
+      }
       while (i + 1 < n) {
         var code2 = (bytes.charCodeAt(i) << 8) | bytes.charCodeAt(i + 1);
         var v2 = dec.map[keyFor(code2, 2)];
