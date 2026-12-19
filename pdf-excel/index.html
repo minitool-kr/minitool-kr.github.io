@@ -85,7 +85,7 @@
     {
       "@type": "Question",
       "name": "변환한 표를 장부로 계속 쓰고 싶어요.",
-      "acceptedAnswer": { "@type": "Answer", "text": "이 페이지는 PDF를 표로 바꿔 엑셀·CSV로 저장하는 데까지 무료로 돕습니다. 매출·지출·미수금을 월별로 관리하거나 상품별 마진을 점검하는 장부 양식은 아래 크몽 상품에서 이어갈 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "이 페이지는 PDF를 표로 바꿔 엑셀·CSV로 저장하는 데까지 무료로 돕습니다. 매출·지출·미수금을 월별로 관리하거나 상품별 마진을 점검하는 장부 양식은 아래 크티(CTEE)·크몽 상품에서 이어갈 수 있습니다." }
     }
   ]
 }
@@ -201,6 +201,10 @@
   .cta-card p{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
   .cta-card .price{font-size:12px;font-weight:800;color:#B4422A;margin-top:8px}
   .cta-card .go{display:block;margin-top:11px;text-align:center;background:var(--blue);color:#fff;border-radius:12px;padding:12px;font-size:13px;font-weight:800;letter-spacing:-.02em}
+  .cta-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .ctee{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.01em;
+    color:var(--blue-d);background:var(--blue-soft);border:1px solid #D5D9F2;border-radius:99px;padding:5px 11px;text-decoration:none}
+  .ctee:active{background:#E2E5FD}
   .cta-note{font-size:11px;color:var(--tert);margin-top:8px;text-align:center}
 
   /* ---------- 토스트 ---------- */
@@ -344,7 +348,7 @@
     </div>
   </section>
 
-  <!-- 크몽 연결 -->
+  <!-- 상품 연결 -->
   <section class="card" aria-labelledby="ctaTitle">
     <div class="step-head">
       <span class="step-no">3</span>
@@ -353,13 +357,13 @@
     <p class="card-desc">표로 뽑은 내역을 그대로 붙여 넣어 쓰는 엑셀 양식과, 마진 점검을 준비했습니다.</p>
 
     <div class="cta-box">
-      <!-- #915978 · 2026-12-16 확인 시점에 404(심사 대기). 승인 뒤 그대로 노출됩니다. 승인 전 감추려면 이 카드에 hidden 추가 -->
-      <a class="cta-card" id="ctaLedger" href="https://kmong.com/gig/915978" target="_blank" rel="noopener noreferrer">
-        <span class="lab">자영업자 장부</span>
+      <!-- 2026-12-19: 크몽 #915978은 404(승인 전)라 크티(CTEE) 간편장부 129702로 교체 -->
+      <a class="cta-card" id="ctaLedger" href="https://ctee.kr/item/store/129702" target="_blank" rel="noopener noreferrer">
+        <span class="lab">자영업자 장부 · 크티(CTEE)</span>
         <h3>매출·지출·미수금 간편장부 엑셀</h3>
         <p>변환한 카드·정산 내역을 붙여 넣으면 월별 매출·지출·미수금이 한 장으로 정리되는 엑셀 장부입니다.</p>
         <span class="price">19,000원</span>
-        <span class="go">크몽에서 보기 →</span>
+        <span class="go">크티(CTEE)에서 보기 →</span>
       </a>
 
       <a class="cta-card" href="https://kmong.com/gig/925417" target="_blank" rel="noopener noreferrer">
@@ -370,7 +374,10 @@
         <span class="go">마진 진단 받기 →</span>
       </a>
     </div>
-    <p class="cta-note">크몽 새 창으로 열립니다 · 첫화면연구소</p>
+    <div class="cta-pills">
+      <a class="ctee" href="https://ctee.kr/item/store/129695" target="_blank" rel="noopener noreferrer">정산·마진 장부 엑셀, 크티(CTEE)에서도 판매 중 · 14,000원 <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="cta-note">크티(CTEE)·크몽 새 창으로 열립니다 · 첫화면연구소</p>
   </section>
 
   <section class="card" aria-labelledby="howTitle">
@@ -408,7 +415,7 @@
       </details>
       <details class="q">
         <summary><span class="qm">Q</span><span>변환한 표를 장부로 계속 쓰고 싶어요.</span><span class="chev" aria-hidden="true">▾</span></summary>
-        <div class="a">이 페이지는 PDF를 표로 바꿔 엑셀·CSV로 저장하는 데까지 무료로 돕습니다. 매출·지출·미수금을 월별로 관리하는 장부 양식은 위 <b>크몽 상품(#915978)</b>, 상품별 마진 점검은 <b>#925417</b>에서 이어갈 수 있습니다.</div>
+        <div class="a">이 페이지는 PDF를 표로 바꿔 엑셀·CSV로 저장하는 데까지 무료로 돕습니다. 매출·지출·미수금을 월별로 관리하는 장부 양식은 위 <b>크티(CTEE) 간편장부(19,000원)</b>, 상품별 마진 점검은 <b>크몽 #925417(5,000원)</b>에서 이어갈 수 있습니다.</div>
       </details>
     </div>
   </section>
