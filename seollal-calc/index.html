@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2EA">
+<title>2027 설날 선물세트 마진·발송 목표 계산기 (무료) · 미니툴</title>
+<meta name="description" content="설날 선물세트 주문 건수, 판매가, 상품 원가, 포장비, 배송비, 수수료를 넣으면 예상 순이익과 마진율, 일별 발송 목표를 바로 계산합니다. 입력한 숫자는 서버로 보내지 않고 브라우저 안에서만 계산하는 무료 도구입니다.">
+<meta name="keywords" content="설날 선물세트, 설 선물세트 마진, 선물세트 마진 계산기, 명절 선물세트 발송 목표, 설날 택배 마감, 셀러 마진 계산, 포장비 배송비 수수료, 2027 설날, 선물세트 원가 계산, 무료 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://minitool.kr/seollal-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="2027 설날 선물세트 마진·발송 목표 계산기 · 무료">
+<meta property="og:description" content="주문 건수·판매가·원가·포장·배송·수수료만 넣으면 예상 순이익과 일별 발송 목표가 바로 나옵니다. 입력값은 서버로 보내지 않습니다.">
+<meta property="og:url" content="https://minitool.kr/seollal-calc/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:secure_url" content="https://minitool.kr/og-image.png">
+<meta property="og:image:alt" content="미니툴 · 2027 설날 선물세트 마진·발송 목표 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:title" content="2027 설날 선물세트 마진·발송 목표 계산기 · 미니툴">
+<meta name="twitter:description" content="주문 건수·판매가·원가·포장·배송·수수료를 넣으면 예상 순이익과 일별 발송 목표가 바로 나옵니다. 무료.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 설날 선물세트 마진·발송 목표 계산기",
+  "alternateName": "미니툴 설날 선물세트 마진 계산기",
+  "url": "https://minitool.kr/seollal-calc/",
+  "description": "설날 선물세트의 주문 건수, 건당 판매가, 상품 원가, 포장비, 배송비, 수수료, 남은 출고 가능 일수를 입력하면 예상 순이익·마진율·일별 발송 목표를 바로 계산해 주는 무료 웹 도구입니다. 모든 계산은 브라우저 안에서 이뤄지고 입력값은 서버로 전송되지 않습니다.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "마진·발송 목표 계산",
+  "operatingSystem": "웹 브라우저(Windows, macOS, iOS, Android)",
+  "browserRequirements": "최신 웹 브라우저의 JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "설날 선물세트 건당 판매가·원가·포장비·배송비·수수료로 예상 순이익과 마진율 계산",
+    "총 주문 건수와 남은 출고 가능 일수로 일별 발송 목표 계산",
+    "건당·전체 비용 내역 표",
+    "발송 전 누락 체크리스트 5가지",
+    "입력값 서버 미전송(브라우저에서만 계산)"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "미니툴",
+    "url": "https://minitool.kr/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "입력한 숫자가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 주문 건수와 원가·판매가 등 입력한 숫자는 서버로 보내지 않고 이 브라우저 안에서만 계산됩니다. 새로고침하면 입력값이 처음 예시로 돌아갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예상 순이익에는 어떤 비용이 빠지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력한 상품 원가, 포장비, 배송비, 수수료를 판매가에서 뺀 금액입니다. 반품·교환 비용, 광고비, 부가세와 세금, 플랫폼별 추가 비용은 따로 반영되지 않으니 실제 수익과는 다를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수수료는 얼마로 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평균값 대신 내 채널과 카테고리에 실제로 적용되는 건당 수수료를 넣으세요. 결제 수수료와 판매 수수료가 나뉘는 채널은 정산 내역에서 한 건당 빠진 금액을 확인해 합쳐 넣으면 계산이 맞습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 설날은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 설날은 2월 7일(일)입니다. 연휴는 2월 6일(토)~2월 8일(월)이고 2월 9일(화)은 대체공휴일입니다. 택배사별 설 연휴 마감일과 배송 중단 기간은 각 택배사 공지를 따로 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일별 발송 목표는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 주문 건수를 남은 출고 가능 일수로 나눈 뒤 올림한 값입니다. 예를 들어 10건을 5일 안에 보내야 한다면 하루 2건이 목표가 됩니다. 포장·송장 입력에 걸리는 시간은 따로 잡아서 일수를 넉넉하게 넣어 주세요."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/tool.css">
+<style>
+  :root{
+    --blue:#B5382A;--blue-d:#8E2A20;--blue-soft:#FBEEE9;
+    --bg:#F7F2EA;--ink:#1F1D1A;--sub:#6B645C;--tert:#93897E;--line:#ECE4D8;
+    --green:#1E7A4F;--green-soft:#E8F5EE;
+  }
+  .hero h1{word-break:keep-all}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hero .free{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#0A7048;background:#E6F7EF;padding:5px 10px;border-radius:999px}
+  .hero .info{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#8E2A20;background:#FBE9E4;padding:5px 10px;border-radius:999px}
+
+  /* ---------- 배치 ---------- */
+  @media (min-width:920px){
+    .seal-layout{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;align-items:start}
+    .seal-layout .col-left{position:static}
+  }
+  @media (max-width:919px){
+    .seal-layout .col-left{order:2}
+    .seal-layout .col-right{order:1}
+  }
+
+  /* ---------- 입력 ---------- */
+  .num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 10px;margin-top:12px}
+  @media (max-width:359px){.num-grid{grid-template-columns:1fr}}
+  .fld{min-width:0}
+  .fld label{display:block;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:-.01em;margin-bottom:5px;line-height:1.35}
+  .numbox{display:flex;align-items:baseline;gap:2px;background:#F7F9FB;border:1px solid transparent;border-radius:12px;padding:8px 11px;transition:border-color .15s,background .15s}
+  .numbox:focus-within{border-color:var(--blue);background:#fff}
+  .numbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;text-align:right;padding:0;font-size:16.5px;font-weight:800;color:var(--blue-d);letter-spacing:-.02em;outline:none;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
+  .numbox input::-webkit-outer-spin-button,.numbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .numbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .numbox .unit{flex:none;font-size:11.5px;font-weight:700;color:var(--sub);min-width:12px;text-align:left}
+  .in-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .reset-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
+  .reset-btn:active{background:#F5EFE6}
+  .in-note{font-size:11px;color:var(--tert);letter-spacing:-.01em;line-height:1.5}
+
+  /* ---------- 결과 ---------- */
+  .res-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res-badge{flex:none;font-size:10.5px;font-weight:800;color:#0A7048;background:#E6F7EF;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .result-main{margin-top:12px;border-radius:16px;padding:16px 16px 14px;background:var(--blue-soft)}
+  .result-label{font-size:12.5px;font-weight:800;color:var(--blue-d);opacity:.85}
+  .result-value{margin-top:2px;line-height:1.15}
+  .result-value b{font-size:36px;font-weight:800;letter-spacing:-.035em;color:var(--blue-d);font-variant-numeric:tabular-nums}
+  .result-sub{margin-top:6px;font-size:12px;font-weight:600;color:#7A625C;line-height:1.5;letter-spacing:-.01em}
+  .result-card.loss .result-main{background:#FFF3E2}
+  .result-card.loss .result-label{color:#9A4A00}
+  .result-card.loss .result-value b{color:#B4422A}
+  .result-card.loss .result-sub{color:#8A5A2E}
+  .statgrid.trio{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .statgrid.trio .stat{padding:11px 12px}
+  .statgrid.trio .v{font-size:16px}
+
+  /* ---------- 비용 내역 ---------- */
+  .fold{margin-top:12px;border-radius:14px;background:#F7F9FB;overflow:hidden}
+  .fold > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;font-size:12.5px;font-weight:800;color:#3D4657;letter-spacing:-.01em;cursor:pointer}
+  .fold > summary::-webkit-details-marker{display:none}
+  .fold > summary .chev{width:18px;height:18px;flex:0 0 auto;border-radius:50%;background:#E7E3DC;display:grid;place-items:center;color:var(--sub);font-size:9px;transition:transform .2s}
+  .fold[open] > summary .chev{transform:rotate(180deg)}
+  .fold-body{padding:0 13px 4px}
+  .bd-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .bd-tbl th,.bd-tbl td{padding:7px 0;border-bottom:1px solid #ECE8E1;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bd-tbl th:first-child,.bd-tbl td:first-child{text-align:left}
+  .bd-tbl thead th{font-size:10.5px;font-weight:800;color:var(--tert);letter-spacing:.01em}
+  .bd-tbl tbody th{font-weight:600;color:var(--sub);white-space:normal}
+  .bd-tbl td{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .bd-tbl tr:last-child th,.bd-tbl tr:last-child td{border-bottom:0}
+  .bd-tbl tr.tot th,.bd-tbl tr.tot td{color:var(--blue-d);font-weight:800;border-top:1px dashed #DCD4C8}
+  .calc-note{margin-top:10px;font-size:11px;color:var(--tert);line-height:1.6;letter-spacing:-.01em}
+  .calc-note b{color:var(--sub);font-weight:800}
+
+  /* ---------- 체크리스트 ---------- */
+  .chk .card-desc{margin-bottom:4px}
+  .chk-list{margin-top:6px}
+  .chk-list label{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em;line-height:1.5;cursor:pointer}
+  .chk-list label:last-child{border-bottom:0;padding-bottom:2px}
+  .chk-list input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--blue)}
+  .chk-list input:checked + span{color:var(--tert);text-decoration:line-through}
+
+  /* ---------- 안내 ---------- */
+  .howto{display:grid;gap:9px}
+  .howto li{display:flex;gap:10px;font-size:12.5px;color:#4A5565;line-height:1.6;letter-spacing:-.01em}
+  .howto .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--blue-soft);color:var(--blue-d);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .howto b{color:var(--ink);font-weight:800}
+  .tip{margin-top:13px;border-radius:14px;padding:12px 13px;background:#FFF6E0;color:#7A5500;font-size:12px;font-weight:700;line-height:1.65;letter-spacing:-.01em}
+  .tip b{font-weight:800}
+
+  /* ---------- CTA ---------- */
+  .cta{margin-top:14px;border-radius:20px;padding:18px 16px;background:linear-gradient(150deg,#6F1F15,#B5382A);color:#fff;box-shadow:0 14px 30px -18px rgba(111,31,21,.9)}
+  .cta-lab{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#FFD9D2;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 9px}
+  .cta h2{font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:9px;word-break:keep-all}
+  .cta p{font-size:12.5px;color:#F6D9D3;line-height:1.65;margin-top:7px;letter-spacing:-.01em}
+  .soon{margin-top:11px;border-radius:13px;padding:11px 12px;background:rgba(255,255,255,.11);border:1px dashed rgba(255,255,255,.38);display:flex;flex-direction:column;gap:2px}
+  .soon .sl{font-size:10px;font-weight:800;letter-spacing:.04em;color:#FFD9D2}
+  .soon b{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .soon span{font-size:11.5px;color:#F1CFC8;line-height:1.5}
+  .cta-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;background:#fff;color:#8E2A20;border-radius:13px;padding:13px 12px;font-size:13.5px;font-weight:800;text-decoration:none;letter-spacing:-.01em;text-align:center;line-height:1.4}
+  .cta-btn:active{background:#FDEFEA}
+  .cta-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ctee{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;line-height:1.45;letter-spacing:-.01em;
+    color:#FFE6E1;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:99px;padding:5px 11px;text-decoration:none}
+  .ctee:active{background:rgba(255,255,255,.18)}
+  .cta-note{font-size:10.5px;color:#E7BDB5;margin-top:8px;text-align:center}
+
+  /* ---------- 하단 ------------- */
+  .faq-wrap{margin-top:2px}
+  @media (min-width:920px){
+    .seal-cta{max-width:760px}
+    .faq-wrap{max-width:760px}
+  }
+  .foot-disc{margin-top:18px;padding:14px 15px;border-radius:16px;background:#EFE9DF;font-size:11px;color:#6B6257;line-height:1.7;letter-spacing:-.01em}
+  .foot-disc b{display:block;font-size:11.5px;color:#4A433B;font-weight:800;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="../">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 설날 선물세트 마진 계산기</span>
+  </div>
+</div>
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">무료 · 2027 설날 준비</span>
+    <h1>설날 선물세트,<br>한 건 팔면 얼마 남을까?</h1>
+    <p>주문 건수·판매가·원가·포장·배송·수수료만 넣으면<br>예상 순이익과 일별 발송 목표가 바로 나옵니다.</p>
+    <div class="hero-badges">
+      <span class="free">🔒 입력한 숫자는 서버로 보내지 않아요</span>
+      <span class="info">🎁 2027 설날 2월 7일(일)</span>
+    </div>
+  </header>
+
+  <div class="layout seal-layout">
+    <!-- ================= 입력 ================= -->
+    <div class="col col-left">
+      <section class="card" aria-labelledby="inputTitle">
+        <h2 class="card-title" id="inputTitle">주문·비용 입력</h2>
+        <p class="card-desc">예시 숫자가 채워져 있어요. 우리 상품 숫자로 바꾸면 바로 다시 계산됩니다.</p>
+        <div class="num-grid">
+          <div class="fld">
+            <label for="qty">총 주문 건수</label>
+            <div class="numbox"><input id="qty" type="number" min="0" step="1" inputmode="numeric" value="10"><span class="unit">건</span></div>
+          </div>
+          <div class="fld">
+            <label for="price">건당 판매가</label>
+            <div class="numbox"><input id="price" type="number" min="0" step="100" inputmode="numeric" value="25000"><span class="unit">원</span></div>
+          </div>
+          <div class="fld">
+            <label for="cost">건당 상품 원가</label>
+            <div class="numbox"><input id="cost" type="number" min="0" step="100" inputmode="numeric" value="15000"><span class="unit">원</span></div>
+          </div>
+          <div class="fld">
+            <label for="pack">건당 포장비</label>
+            <div class="numbox"><input id="pack" type="number" min="0" step="100" inputmode="numeric" value="1000"><span class="unit">원</span></div>
+          </div>
+          <div class="fld">
+            <label for="ship">건당 배송비</label>
+            <div class="numbox"><input id="ship" type="number" min="0" step="100" inputmode="numeric" value="3000"><span class="unit">원</span></div>
+          </div>
+          <div class="fld">
+            <label for="fee">건당 수수료</label>
+            <div class="numbox"><input id="fee" type="number" min="0" step="10" inputmode="numeric" value="1250"><span class="unit">원</span></div>
+          </div>
+          <div class="fld">
+            <label for="days">남은 출고 가능 일수</label>
+            <div class="numbox"><input id="days" type="number" min="1" step="1" inputmode="numeric" value="5"><span class="unit">일</span></div>
+          </div>
+        </div>
+        <div class="in-foot">
+          <span class="in-note">숫자를 바꾸면 결과가 바로 바뀝니다.</span>
+          <button type="button" class="reset-btn" id="btnReset">예시 값으로 되돌리기</button>
+        </div>
+      </section>
+
+      <section class="card chk" aria-labelledby="chkTitle">
+        <h2 class="card-title" id="chkTitle">발송 전 누락 체크리스트</h2>
+        <p class="card-desc">포장하고 송장 붙이기 전에 한 번씩 눌러 보세요. 체크한 내용은 이 화면에만 남습니다.</p>
+        <div class="chk-list">
+          <label><input type="checkbox"><span>받는 분 주소·연락처 중복 확인</span></label>
+          <label><input type="checkbox"><span>희망 배송일별 출고 묶음 정리</span></label>
+          <label><input type="checkbox"><span>메시지 카드·보자기 문구 오탈자 확인</span></label>
+          <label><input type="checkbox"><span>구성품 재고·포장 박스 여유분 점검</span></label>
+          <label><input type="checkbox"><span>송장번호 입력 및 미출고 건 재확인</span></label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="howTitle">
+        <h2 class="card-title" id="howTitle">이렇게 계산합니다</h2>
+        <ul class="howto" style="margin-top:12px">
+          <li><span class="n">1</span><span><b>예상 순이익</b> = (건당 판매가 − 건당 원가·포장·배송·수수료) × 총 주문 건수</span></li>
+          <li><span class="n">2</span><span><b>예상 마진율</b> = 예상 순이익 ÷ 총 매출 × 100. 총 매출이 0원이면 0.0%로 표시합니다.</span></li>
+          <li><span class="n">3</span><span><b>일별 발송 목표</b> = 총 주문 건수 ÷ 남은 출고 가능 일수 (소수점은 올림)</span></li>
+        </ul>
+        <p class="tip"><b>팁.</b> 포장·송장 입력에 걸리는 시간을 생각해 남은 출고 가능 일수는 실제보다 하루 이틀 짧게 잡는 편이 안전합니다.</p>
+      </section>
+    </div>
+
+    <!-- ================= 결과 ================= -->
+    <div class="col col-right">
+      <section class="card result-card" id="resultCard" aria-labelledby="resTitle">
+        <div class="res-head">
+          <h2 class="card-title" id="resTitle">계산 결과</h2>
+          <span class="res-badge" id="resBadge">실시간 반영</span>
+        </div>
+        <div class="result-main">
+          <div class="result-label">예상 순이익 (합계)</div>
+          <div class="result-value"><b id="profit">47,500원</b></div>
+          <div class="result-sub" id="profitSub">건당 4,750원 × 10건 기준</div>
+        </div>
+        <div class="statgrid trio">
+          <div class="stat">
+            <div class="k">총 매출</div>
+            <div class="v" id="rev">250,000원</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">예상 마진율</div>
+            <div class="v" id="margin">19.0%</div>
+          </div>
+          <div class="stat">
+            <div class="k">일별 발송 목표</div>
+            <div class="v" id="daily">2건/일</div>
+          </div>
+          <div class="stat">
+            <div class="k">건당 남는 금액</div>
+            <div class="v" id="unitProfit">4,750원</div>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>건당·전체 비용 내역 보기 <span class="chev" aria-hidden="true">▾</span></summary>
+          <div class="fold-body">
+            <table class="bd-tbl">
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">건당</th><th scope="col">전체 합계</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">상품 원가</th><td id="bdCost">15,000원</td><td id="bdCostAll">150,000원</td></tr>
+                <tr><th scope="row">포장비</th><td id="bdPack">1,000원</td><td id="bdPackAll">10,000원</td></tr>
+                <tr><th scope="row">배송비</th><td id="bdShip">3,000원</td><td id="bdShipAll">30,000원</td></tr>
+                <tr><th scope="row">수수료</th><td id="bdFee">1,250원</td><td id="bdFeeAll">12,500원</td></tr>
+                <tr class="tot"><th scope="row">비용 합계</th><td id="bdTotal">20,250원</td><td id="bdTotalAll">202,500원</td></tr>
+                <tr class="tot"><th scope="row">판매가에서 남는 금액</th><td id="bdUnit">4,750원</td><td id="bdUnitAll">47,500원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <p class="calc-note">※ <b>반품·교환·광고비·부가세</b>는 반영되지 않습니다. 실제 매출이나 수익과는 다를 수 있습니다. 2027 설날은 <b>2월 7일(일)</b>이며 택배사별 마감일은 별도로 확인해 주세요.</p>
+      </section>
+
+      <section class="cta seal-cta" aria-labelledby="ctaTitle">
+        <span class="cta-lab">주문·배송·정산을 한 파일로</span>
+        <h2 id="ctaTitle">설날 선물세트 주문·배송·정산·재고를 한 엑셀 파일에서 쓰고 싶다면?</h2>
+        <p>예시 주문 10건 포함 · 희망 배송일·카드 문구 칸 기본 내장. 주문을 넣으면 순이익과 마진율이 자동으로 계산되는 설날 선물세트 시트를 준비하고 있습니다.</p>
+        <div class="soon">
+          <span class="sl">곧 오픈</span>
+          <b>2027 설날 선물세트 주문·배송·정산 엑셀 시트</b>
+          <span>19,000원 · 심사·등록 준비 중이라 아직 주문 링크는 없습니다.</span>
+        </div>
+        <a class="cta-btn" href="https://minitool.kr/margin-checklist/" target="_blank" rel="noopener noreferrer">무료 마진 체크리스트 먼저 보기 →</a>
+        <div class="cta-pills" aria-label="함께 쓰는 셀러 도구">
+          <a class="ctee" href="https://kmong.com/gig/925417" target="_blank" rel="noopener noreferrer">상품 1개 건당 순이익 진단, 크몽에서 5,000원 <span aria-hidden="true">→</span></a>
+          <a class="ctee" href="https://ctee.kr/item/store/129695" target="_blank" rel="noopener noreferrer">정산·마진 장부 엑셀, 크티(CTEE)에서 14,000원 <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="cta-note">크몽·크티(CTEE) 새 창으로 열립니다 · 첫화면연구소</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="faq-wrap" aria-labelledby="faqTitle">
+    <h2 class="faq-head" id="faqTitle">자주 묻는 질문</h2>
+    <p class="faq-sub">설날 선물세트 마진 계산기에 대해 자주 받은 질문이에요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span class="qm">Q</span><span>입력한 숫자가 서버로 전송되나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">아니요. 주문 건수와 원가·판매가 등 입력한 숫자는 <b>서버로 보내지 않고 이 브라우저 안에서만</b> 계산됩니다. 새로고침하면 입력값이 처음 예시로 돌아갑니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>예상 순이익에는 어떤 비용이 빠지나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">입력한 <b>상품 원가, 포장비, 배송비, 수수료</b>를 판매가에서 뺀 금액입니다. 반품·교환 비용, 광고비, 부가세와 세금, 플랫폼별 추가 비용은 따로 반영되지 않으니 실제 수익과는 다를 수 있습니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>수수료는 얼마로 넣어야 하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">평균값 대신 <b>내 채널과 카테고리에 실제로 적용되는 건당 수수료</b>를 넣으세요. 결제 수수료와 판매 수수료가 나뉘는 채널은 정산 내역에서 한 건당 빠진 금액을 확인해 합쳐 넣으면 계산이 맞습니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>2027년 설날은 언제인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">2027년 설날은 <b>2월 7일(일)</b>입니다. 연휴는 2월 6일(토)~2월 8일(월)이고 2월 9일(화)은 대체공휴일입니다. 택배사별 설 연휴 마감일과 배송 중단 기간은 각 택배사 공지를 따로 확인해 주세요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q</span><span>일별 발송 목표는 어떻게 계산되나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">총 주문 건수를 남은 출고 가능 일수로 나눈 뒤 올림한 값입니다. 예를 들어 10건을 5일 안에 보내야 한다면 하루 2건이 목표가 됩니다. 포장·송장 입력에 걸리는 시간은 따로 잡아서 일수를 넉넉하게 넣어 주세요.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 쿠팡 파트너스 다이나믹 배너 -->
+  <section class="mt-ad" aria-label="광고 · 쿠팡 파트너스 추천 상품">
+    <div class="mt-ad-card">
+      <div class="mt-ad-head">
+        <h2 class="mt-ad-title">포장·발송 준비에 도움 되는 것들</h2>
+        <span class="mt-ad-tag">광고</span>
+      </div>
+      <div class="mt-ad-slot" id="coupangAdSlot"></div>
+      <p class="mt-ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </section>
+
+  <div class="foot-disc">
+    <b>안내</b>
+    예시 숫자는 이해를 돕기 위한 가상의 예시이며 실제 매출이나 수익을 보장하지 않습니다. 수수료율·택배 마감일 등은 채널과 택배사 정책에 따라 달라질 수 있으니 최신 공지를 확인해 주세요. 이 계산기는 참고용이며 세무·회계 대행이 아닙니다.
+  </div>
+</main>
+
+<script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+(function () {
+  var slot = document.getElementById('coupangAdSlot');
+  if (!slot || !window.PartnersCoupang || !window.PartnersCoupang.G) return;
+  var w = Math.min(680, Math.max(300, Math.floor(slot.clientWidth || 680)));
+  new window.PartnersCoupang.G({
+    "id": 1060738,
+    "template": "carousel",
+    "trackingCode": "AF5769462",
+    "width": String(w),
+    "height": "140",
+    "tsource": "",
+    container: slot
+  });
+})();
+</script>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="../">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="../margin-checklist/">마진 체크리스트</a></li>
+      <li><a href="../chart-maker/">차트 이미지</a></li>
+      <li><a href="../pdf-excel/">PDF→엑셀</a></li>
+      <li><a href="../seo-check/">SEO 진단</a></li>
+      <li><a href="../holiday-2027/">2027 공휴일</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="../about.html">미니툴 소개</a> · <a href="../contact.html">문의·제보</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 입력한 내용은 이 기기 안에서만 쓰입니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다. <a href="../privacy.html">개인정보·광고 안내</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var DEFAULTS = { qty: '10', price: '25000', cost: '15000', pack: '1000', ship: '3000', fee: '1250', days: '5' };
+  var IDS = ['qty', 'price', 'cost', 'pack', 'ship', 'fee', 'days'];
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) {
+    var n = Number($(id).value);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function won(n) { var r = Math.round(n); if (r === 0) r = 0; return r.toLocaleString('ko-KR') + '원'; }
+
+  function calc() {
+    var qty = Math.floor(val('qty'));
+    var price = val('price');
+    var cost = val('cost');
+    var pack = val('pack');
+    var ship = val('ship');
+    var fee = val('fee');
+    var days = Math.floor(val('days'));
+    if (days < 1) days = 1;
+
+    var unitCost = cost + pack + ship + fee;
+    var unitProfit = price - unitCost;
+    var rev = qty * price;
+    var profit = unitProfit * qty;
+    var daily = Math.ceil(qty / days);
+    var margin = rev > 0 ? (profit / rev) * 100 : 0;
+
+    $('rev').textContent = won(rev);
+    $('profit').textContent = won(profit);
+    $('margin').textContent = margin.toFixed(1) + '%';
+    $('daily').textContent = daily.toLocaleString('ko-KR') + '건/일';
+    $('unitProfit').textContent = won(unitProfit);
+    $('profitSub').textContent = qty > 0
+      ? '건당 ' + won(unitProfit) + ' × ' + qty.toLocaleString('ko-KR') + '건 기준'
+      : '주문 건수를 입력하면 계산됩니다';
+
+    $('bdCost').textContent = won(cost);
+    $('bdCostAll').textContent = won(cost * qty);
+    $('bdPack').textContent = won(pack);
+    $('bdPackAll').textContent = won(pack * qty);
+    $('bdShip').textContent = won(ship);
+    $('bdShipAll').textContent = won(ship * qty);
+    $('bdFee').textContent = won(fee);
+    $('bdFeeAll').textContent = won(fee * qty);
+    $('bdTotal').textContent = won(unitCost);
+    $('bdTotalAll').textContent = won(unitCost * qty);
+    $('bdUnit').textContent = won(unitProfit);
+    $('bdUnitAll').textContent = won(profit);
+
+    var card = $('resultCard');
+    var loss = profit < 0;
+    card.classList.toggle('loss', loss);
+    $('resBadge').textContent = loss ? '손실' : '실시간 반영';
+  }
+
+  IDS.forEach(function (id) {
+    $(id).addEventListener('input', calc);
+  });
+
+  $('btnReset').addEventListener('click', function () {
+    IDS.forEach(function (id) { $(id).value = DEFAULTS[id]; });
+    calc();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
