@@ -123,6 +123,16 @@
   .pill-free{font-size:12px;font-weight:800;color:var(--emerald-dark);background:var(--emerald-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
   @media (max-width:600px){.header-links{display:none}}
 
+  /* ---------- 상단 파일럿 안내 ---------- */
+  .pilot-banner{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin:16px 0 0;padding:13px 16px;border:1px solid #9FD9C4;border-radius:16px;background:linear-gradient(135deg,#E7F7F0,#FFFFFF 70%);box-shadow:0 8px 22px -18px rgba(10,124,84,.55)}
+  .pilot-copy{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
+  .pilot-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--emerald-dark);padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pilot-copy p{font-size:14px;font-weight:700;color:#0A3B2A;line-height:1.55;letter-spacing:-.02em}
+  .pilot-copy p b{font-weight:800}
+  .pilot-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:#0A7C54;color:#fff;font-size:13px;font-weight:800;letter-spacing:-.01em;text-decoration:none;padding:10px 16px;border-radius:11px;white-space:nowrap;box-shadow:0 10px 20px -14px rgba(10,124,84,.9);transition:transform .12s ease,background .15s ease}
+  .pilot-btn:hover{background:#086846}
+  .pilot-btn:active{transform:translateY(1px)}
+
   /* ---------- hero ---------- */
   .hero{padding:26px 0 8px}
   .hero-card{
@@ -327,6 +337,9 @@
   .footer-note a{color:#8792A4}
 
   @media (max-width:600px){
+    .pilot-banner{margin-top:12px;padding:12px 13px;gap:10px}
+    .pilot-copy p{font-size:13.5px}
+    .pilot-btn{flex:1 1 100%}
     .hero{padding:16px 0 4px}
     .hero-card{padding:26px 20px 22px;border-radius:20px}
     .pack{padding:20px 16px 18px}
@@ -357,6 +370,15 @@
 
 <main>
   <div class="wrap">
+
+    <!-- ============ 상단 파일럿 안내 ============ -->
+    <aside class="pilot-banner" aria-label="맞춤 자동화 파일럿 안내">
+      <div class="pilot-copy">
+        <span class="pilot-tag">파일럿 안내</span>
+        <p>주문 파일 한 종류를 구글시트 한 곳으로 정리하는 <b>맞춤 자동화</b></p>
+      </div>
+      <a class="pilot-btn" href="https://kmong.com/gig/895410" target="_blank" rel="noopener noreferrer">크몽에서 상담하기</a>
+    </aside>
 
     <!-- ============ 히어로 ============ -->
     <section class="hero">
