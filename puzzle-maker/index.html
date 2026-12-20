@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5FB">
+<title>퍼즐 생성기 (스도쿠·낱말찾기·미로) 무료 인쇄 · 미니툴</title>
+<meta name="description" content="스도쿠, 낱말찾기, 미로를 버튼 한 번으로 만들어 A4·US Letter(KDP) 규격으로 인쇄·PDF 저장하는 무료 퍼즐 생성기. 정답지 포함 인쇄, 서버 전송 없음.">
+<meta name="keywords" content="퍼즐 생성기, 스도쿠 만들기, 낱말찾기 생성기, 미로 만들기, 무료 퍼즐 인쇄, 스도쿠 PDF, 낱말찾기 PDF, 미로 PDF, 정답지 포함 인쇄, A4 인쇄, US Letter KDP, 방학 퍼즐, 수업 자료">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://minitool.kr/puzzle-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미니툴">
+<meta property="og:title" content="퍼즐 생성기 · 스도쿠·낱말찾기·미로 무료 인쇄">
+<meta property="og:description" content="난이도만 고르면 바로! A4·US Letter 인쇄, 정답지 포함 PDF 저장까지.">
+<meta property="og:url" content="https://minitool.kr/puzzle-maker/">
+<meta property="og:image" content="https://minitool.kr/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:secure_url" content="https://minitool.kr/og-image.png">
+<meta property="og:image:alt" content="미니툴 · 퍼즐 생성기 (스도쿠·낱말찾기·미로)">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://minitool.kr/og-image.png">
+<meta name="twitter:title" content="퍼즐 생성기 · 스도쿠·낱말찾기·미로 무료 인쇄 · 미니툴">
+<meta name="twitter:description" content="난이도만 고르면 바로! A4·US Letter 인쇄, 정답지 포함 PDF 저장까지. 무료.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "퍼즐 생성기 (스도쿠·낱말찾기·미로)",
+  "alternateName": "미니툴 퍼즐 생성기",
+  "url": "https://minitool.kr/puzzle-maker/",
+  "description": "난이도와 격자 크기를 고르고 버튼 한 번이면 스도쿠·낱말찾기·미로 퍼즐을 만들어 A4·US Letter(KDP) 규격으로 인쇄하거나 PDF로 저장하는 무료 웹 도구입니다. 정답지 포함 인쇄를 지원하고 입력한 낱말과 이름은 서버로 전송되지 않습니다.",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "퍼즐·학습 자료 생성",
+  "operatingSystem": "웹 브라우저(Windows, macOS, iOS, Android)",
+  "browserRequirements": "최신 웹 브라우저의 JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "정답이 하나뿐인 스도쿠 생성(초급·중급·고급)",
+    "한글·영문 8방향 낱말찾기 격자 생성(10×10·12×12·15×15)",
+    "막다른 길이 있는 진짜 미로 생성(쉬움·보통·어려움)",
+    "A4·US Letter(KDP) 규격 인쇄 미리보기와 PDF 저장",
+    "정답지 한 장 더 붙여 인쇄",
+    "입력한 낱말·이름 서버 미전송(브라우저에서만 생성)"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "미니툴",
+    "url": "https://minitool.kr/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "인쇄했을 때 잘리거나 여백이 이상하면요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "용지 규격을 A4 또는 US Letter로 고르고, 인쇄 창에서도 같은 용지를 선택하세요. 여백은 ‘기본값’으로 두면 페이지 규격에 맞춰 자동으로 잡힙니다. ‘여백 없음’이나 ‘페이지에 맞춤’으로 바꾸면 크기가 달라질 수 있어요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PDF로 저장하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄 / PDF 저장 버튼을 누른 뒤 인쇄 창의 ‘대상’에서 ‘PDF로 저장’을 고르세요. 저장된 PDF는 고른 규격 그대로라 인쇄소에 맡기거나 KDP 내지로 쓸 때도 비율이 유지됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스도쿠 정답은 정말 하나뿐인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 빈칸을 만들 때마다 정답이 하나만 남는지 경우의 수를 세어 확인하고, 정답이 두 개 이상 생기는 빈칸은 되돌립니다. 빈칸이 목표보다 조금 적게 나온 경우에도 정답이 하나인 퍼즐만 보여 드려요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 퍼즐을 수업 자료나 워크북에 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구로 만든 퍼즐은 가정·학교·학원 수업 자료는 물론 직접 만든 워크북에 넣어 판매해도 괜찮아요. 다만 다른 곳에서 만든 문제집을 복사해서 쓰는 것은 안 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 낱말이나 이름이 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 퍼즐 생성과 글자 입력은 모두 이 브라우저 안에서만 처리되고 어디에도 저장·전송되지 않아요. 새로고침하면 처음 상태로 돌아갑니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1820652406965878"
+     crossorigin="anonymous"></script>
+<style id="pageRules">@page{size:A4 portrait;margin:14mm}</style>
+<style>
+  /* ---------- 미니툴 공통 톤 (tool.css 요약 · 단일 파일용 인라인) ---------- */
+  :root{
+    --blue:#5661E0;--blue-d:#3B45B8;--blue-soft:#EDEFFE;
+    --bg:#F4F5FB;--ink:#191F28;--sub:#6B7684;--tert:#8B95A1;--line:#E5E8F0;
+    --card:#FFFFFF;--green:#0FA968;--green-soft:#E6F7EF;--orange:#E9711C;--orange-soft:#FFF2E6;
+    --gold:#E8A200;--gold-soft:#FFF6E0;
+    --radius:20px;--shadow:0 1px 2px rgba(20,30,50,.04), 0 8px 22px rgba(20,30,50,.05);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button,input,summary,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .app{width:100%;max-width:480px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- 상단 바 · 히어로 ---------- */
+  .mt-bar{background:rgba(255,255,255,.92);border-bottom:1px solid rgba(17,28,46,.09);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .mt-bar-inner{max-width:1120px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mt-home{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#3D4A63;text-decoration:none;padding:6px 12px;border-radius:999px;background:#EDF1F7;line-height:1.25}
+  .mt-home:active{background:#E1E8F2}
+  .mt-brand{font-size:12px;font-weight:800;color:#8A94A6;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero{padding:26px 4px 18px}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--blue-d);background:var(--blue-soft);padding:5px 10px;border-radius:999px}
+  .hero h1{font-size:25px;line-height:1.32;font-weight:800;letter-spacing:-.025em;margin-top:12px}
+  .hero p{margin-top:8px;font-size:13.5px;color:var(--sub);letter-spacing:-.01em;line-height:1.6}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hero-badges .free,.hero-badges .info{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px}
+  .hero-badges .free{color:#0A7048;background:#E6F7EF}
+  .hero-badges .info{color:var(--blue-d);background:var(--blue-soft)}
+
+  /* ---------- 탭 ---------- */
+  .tabs{display:flex;gap:5px;background:#fff;border-radius:16px;padding:5px;box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);margin-bottom:14px}
+  .tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;border-radius:12px;padding:12px 4px;font-size:13.5px;font-weight:800;color:var(--sub);-webkit-text-fill-color:currentColor;letter-spacing:-.03em;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+  .tab:hover{color:var(--blue-d);-webkit-text-fill-color:currentColor}
+  .tab[aria-selected="true"],
+  .tab[aria-selected="true"]:hover,
+  .tab[aria-selected="true"]:focus,
+  .tab[aria-selected="true"]:focus-visible{background:var(--blue);color:#ffffff;-webkit-text-fill-color:#ffffff;box-shadow:0 6px 16px -8px rgba(86,97,224,.85)}
+  .tab:focus-visible{outline:2px solid var(--blue-d);outline-offset:2px}
+
+  /* ---------- 레이아웃 ---------- */
+  .layout{display:flex;flex-direction:column;gap:14px}
+  .col-left{display:contents}
+  .area-tools{order:1;display:grid;gap:14px;min-width:0}
+  .area-preview{order:2;min-width:0;container-type:inline-size}
+  .area-print{order:3;min-width:0}
+  .card{background:var(--card);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);min-width:0}
+  .card-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .card-desc{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.55;letter-spacing:-.01em}
+
+  /* ---------- 컨트롤 ---------- */
+  .flabel{display:block;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:-.01em;margin:16px 0 0}
+  .segmented{display:flex;gap:4px;background:#F1F3F9;border-radius:12px;padding:4px;margin-top:8px}
+  .segmented button{flex:1;min-width:0;border:0;background:transparent;border-radius:9px;padding:10px 4px;white-space:nowrap;font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:-.02em;transition:background .15s,color .15s,box-shadow .15s}
+  .segmented button[aria-pressed="true"]{background:#fff;color:var(--blue-d);box-shadow:0 1px 3px rgba(20,30,50,.12)}
+  .segmented button:focus-visible{outline:2px solid var(--blue-d);outline-offset:2px}
+  .segmented.tight button{font-size:12px;padding:10px 2px;letter-spacing:-.03em}
+  #paperSeg button:first-child{flex:.62}
+  #paperSeg button:last-child{flex:1.38;font-size:11.5px}
+  .hint{margin-top:8px;font-size:11.5px;color:var(--tert);line-height:1.55;letter-spacing:-.01em}
+  .hint b{color:var(--sub);font-weight:800}
+  .status{margin-top:11px;min-height:17px;font-size:11.5px;font-weight:700;color:var(--sub)}
+  .status.warn{color:#B45309}
+  .btn-row{display:flex;gap:8px;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;padding:13px 10px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-align:center;transition:transform .08s,background .15s,opacity .15s}
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn-primary{flex:1.15;background:var(--blue);color:#fff;box-shadow:0 8px 18px -10px rgba(86,97,224,.9)}
+  .btn-primary:active{background:var(--blue-d)}
+  .btn-ghost{flex:1;background:#fff;color:var(--blue-d);border:1px solid #D5DAF6}
+  .btn-ghost[aria-pressed="true"]{background:var(--blue-soft);border-color:#C5CCF5}
+  .btn-print{width:100%;background:var(--ink);color:#fff;padding:15px 14px;font-size:15px;border-radius:14px;margin-top:14px;box-shadow:0 10px 20px -12px rgba(25,31,40,.85)}
+  .btn-print:active{background:#323B49}
+  textarea{display:block;width:100%;margin-top:6px;border:1.5px solid transparent;background:#F5F7FB;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:600;line-height:1.65;color:var(--ink);letter-spacing:-.01em;resize:vertical;min-height:112px;outline:none;transition:border-color .15s,background .15s}
+  textarea:focus{border-color:var(--blue);background:#fff}
+  .frm-grid{margin-top:2px}
+  .frm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .frm{display:block;margin-top:12px;min-width:0}
+  .frm > span{display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:800;color:var(--sub);letter-spacing:-.01em;margin-bottom:5px}
+  .frm > span em{font-style:normal;font-weight:600;font-size:10.5px;color:var(--tert)}
+  .frm input{display:block;width:100%;border:1.5px solid transparent;background:#F5F7FB;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700;color:var(--ink);outline:none;letter-spacing:-.01em;transition:border-color .15s,background .15s}
+  .frm input::placeholder{color:#A9B1BE;font-weight:600}
+  .frm input:focus{border-color:var(--blue);background:#fff}
+  .chk-line{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px;border-radius:13px;background:#F5F7FB;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.4;cursor:pointer}
+  .chk-line input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:var(--blue)}
+  .chk-line em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:2px;line-height:1.5}
+
+  /* ---------- 미리보기 헤더 ---------- */
+  .preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 4px 10px}
+  .ph-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--sub);letter-spacing:-.01em}
+  .ph-title i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+  .ph-badges{display:flex;flex-wrap:wrap;gap:6px}
+  .ph-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub);letter-spacing:-.01em;white-space:nowrap}
+  .ph-badge.accent{background:var(--blue-soft);color:var(--blue-d);border-color:transparent}
+
+  /* ---------- 종이(시트) ---------- */
+  .print-area{--pw:794px;--ar:1.4142}
+  .sheet{
+    width:100%;max-width:var(--pw,794px);margin:0 auto;background:#fff;border-radius:6px;
+    border:1px solid rgba(20,30,50,.07);
+    box-shadow:0 1px 2px rgba(20,30,50,.05),0 26px 44px -30px rgba(30,40,80,.35);
+    padding:6.2% 7% 4.6%;
+    min-height:calc(min(100cqw,var(--pw,794px)) * var(--ar,1.4142));
+    display:flex;flex-direction:column;
+  }
+  .sheet-head{border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:12px}
+  .sheet-title{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:var(--ink)}
+  .sheet-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-top:8px}
+  .sheet-kind{display:inline-block;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+  .sheet-fields{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub);font-weight:700}
+  .sheet-fields b{font-weight:800;color:var(--ink);margin-right:5px}
+  .sheet-fields i{font-style:normal;display:inline-block;min-width:88px;max-width:150px;border-bottom:1px solid #8E99A8;text-align:center;padding:0 4px 1px;font-weight:700;color:var(--ink);vertical-align:bottom;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet-howto{margin:0 0 12px;font-size:12px;color:var(--sub);line-height:1.55;letter-spacing:-.01em}
+  .sheet-body{flex:1;min-height:0}
+  .sheet-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:7px;border-top:1px solid var(--line);font-size:10px;color:var(--tert);font-weight:600;letter-spacing:-.01em}
+  .puzzle-frame{width:100%;max-width:500px;margin:0 auto}
+
+  /* ---------- 탭1 · 스도쿠 ---------- */
+  .sudoku-wrap{container-type:inline-size}
+  .sudoku{display:grid;grid-template-columns:repeat(9,1fr);width:100%;border:2.5px solid var(--ink);border-radius:5px;overflow:hidden;background:#fff;font-size:calc(60cqw / 9);font-weight:700;color:var(--ink);line-height:1}
+  .s-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-right:1px solid #CDD4DF;border-bottom:1px solid #CDD4DF;background:#fff;font-variant-numeric:tabular-nums}
+  .s-cell[data-c="2"],.s-cell[data-c="5"]{border-right:2.5px solid var(--ink)}
+  .s-cell[data-c="8"]{border-right:0}
+  .s-cell[data-r="2"],.s-cell[data-r="5"]{border-bottom:2.5px solid var(--ink)}
+  .s-cell[data-r="8"]{border-bottom:0}
+  .s-cell .given{font-weight:800}
+  .s-cell .ans{visibility:hidden;color:var(--blue-d);font-weight:800}
+  .sudoku.show-answer .ans{visibility:visible}
+  .sudoku.show-answer .s-cell.blank{background:var(--blue-soft)}
+
+  /* ---------- 탭2 · 낱말찾기 ---------- */
+  .ws-wrap{container-type:inline-size}
+  .ws-grid{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr));gap:1px;background:#D3DAE6;border:2.5px solid var(--ink);border-radius:5px;overflow:hidden;width:100%;line-height:1;font-weight:700;color:var(--ink)}
+  .ws-cell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#fff;line-height:1}
+  .ws-grid.show-answer .ws-cell.found{background:#DCE2FF;color:var(--blue-d);font-weight:800}
+  .ws-words{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;margin-top:14px;padding-top:11px;border-top:1px dashed #C4CCDA}
+  .ws-words .wl-title{font-size:11.5px;font-weight:800;color:var(--sub);margin-right:2px}
+  .ws-word{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;background:#F2F4FA;border-radius:8px;padding:4px 9px;line-height:1.35}
+  .ws-words.show-answer .ws-word.found{background:var(--blue-soft);color:var(--blue-d);font-weight:800}
+  .ws-empty{padding:44px 14px;border-radius:14px;background:#F6F8FC;text-align:center;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.7}
+
+  /* ---------- 탭3 · 미로 ---------- */
+  .maze-wrap{container-type:inline-size;max-width:560px}
+  .maze-svg{display:block;width:100%;height:auto}
+  .maze-wall{fill:none;stroke:var(--ink);stroke-linecap:square;stroke-linejoin:miter}
+  .maze-path{fill:none;stroke:var(--blue);stroke-linecap:round;stroke-linejoin:round;display:none}
+  .maze.show-answer .maze-path{display:inline}
+  .maze-lbl{font-weight:800;letter-spacing:-.02em;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif}
+  .maze-lbl.start{fill:#15803D}
+  .maze-lbl.end{fill:#B91C1C}
+
+  /* ---------- 정답지 구분선 ---------- */
+  .sheet-divider{display:flex;align-items:center;gap:10px;margin:18px 4px;color:var(--tert);font-size:11.5px;font-weight:700;letter-spacing:-.01em;text-align:center}
+  .sheet-divider::before,.sheet-divider::after{content:"";flex:1;border-top:1px dashed #C1C8D6}
+
+  /* ---------- 수익화 CTA ---------- */
+  .cta{max-width:760px;margin:22px auto 0;border-radius:20px;padding:18px 16px;background:linear-gradient(150deg,#2B3390,#5661E0);color:#fff;box-shadow:0 14px 30px -18px rgba(43,51,144,.9)}
+  .cta-lab{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#D9DCFF;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 9px}
+  .cta h2{font-size:16px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:9px}
+  .cta p{font-size:12.5px;color:#DDE0FB;line-height:1.65;margin-top:7px;letter-spacing:-.01em}
+  .cta p b{color:#fff}
+  .onsale{margin-top:11px;border-radius:13px;padding:11px 12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);display:flex;flex-direction:column;gap:2px}
+  .onsale .sl{font-size:10px;font-weight:800;letter-spacing:.04em;color:#FFE8C7}
+  .onsale b{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .onsale span:last-child{font-size:11.5px;color:#CDD1F7;line-height:1.5}
+  .cta-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .ctee{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:#ECEEFF;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:99px;padding:6px 12px;text-decoration:none}
+  .ctee:active{background:rgba(255,255,255,.2)}
+  .cta-note{font-size:10.5px;color:#B9BEF2;margin-top:9px;text-align:center}
+
+  /* ---------- FAQ · 안내 ---------- */
+  .faq-wrap{max-width:760px;margin:24px auto 0}
+  .faq-head{font-size:18px;font-weight:800;letter-spacing:-.02em;padding:0 4px}
+  .faq-sub{font-size:12.5px;color:var(--sub);padding:2px 4px 12px}
+  .faq{display:grid;gap:8px}
+  .q{background:#fff;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(20,30,50,.03);overflow:hidden}
+  .q > summary{list-style:none;display:flex;align-items:flex-start;gap:8px;justify-content:space-between;padding:14px 14px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;line-height:1.45}
+  .q > summary::-webkit-details-marker{display:none}
+  .q .qm{color:var(--blue);font-weight:800;flex:0 0 auto}
+  .q .qt{flex:1}
+  .q .chev{flex:0 0 auto;color:var(--tert);font-size:11px;margin-top:3px;transition:transform .2s}
+  .q[open] > summary .chev{transform:rotate(180deg)}
+  .q .a{padding:0 14px 15px 32px;font-size:13px;color:#4A5565;line-height:1.68;letter-spacing:-.01em}
+  .q .a b{color:var(--ink)}
+  .disclaimer{max-width:760px;margin:18px auto 0;padding:14px 15px;border-radius:16px;background:#E9EDF2;font-size:11px;color:#5A6676;line-height:1.7;letter-spacing:-.01em}
+  .disclaimer b{display:block;font-size:11.5px;color:#3B4757;font-weight:800;margin-bottom:3px}
+
+  /* ---------- 미니툴 푸터 ---------- */
+  .mt-footer{padding:26px 16px 42px;border-top:1px solid rgba(17,28,46,.09);background:rgba(255,255,255,.6);color:#6B7789;font-size:12.5px;line-height:1.7;word-break:keep-all}
+  .mt-footer-inner{max-width:520px;margin:0 auto}
+  .mt-footer-home{display:inline-block;font-size:13px;font-weight:800;color:#3D4A63;text-decoration:none;margin-bottom:10px}
+  .mt-footer-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+  .mt-footer-tools a{display:inline-block;padding:6px 11px;border-radius:999px;background:#F1F4F9;color:#4A576E;text-decoration:none;font-size:12px;font-weight:700}
+  .mt-footer-note{margin:0 0 6px;font-size:11.5px;color:#8792A4}
+  .mt-footer-note a{color:#6B7789;text-decoration:underline}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:359px){
+    .app{padding:0 12px 56px}
+    .card{padding:16px 13px}
+    .tab{font-size:12px;padding:11px 2px}
+    .btn{padding:12px 8px;font-size:12.5px}
+    .frm-row{grid-template-columns:1fr}
+  }
+  @media (min-width:920px){
+    .app{max-width:1160px;padding:0 24px 80px}
+    .hero{padding:40px 4px 22px}
+    .hero h1{font-size:31px}
+    .hero p{font-size:15px}
+    .layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px 22px;align-items:start}
+    .col-left{display:grid;gap:16px;min-width:0}
+    .area-tools,.area-preview,.area-print{order:initial}
+    .card{padding:22px 20px;border-radius:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- 인쇄 / PDF 저장 ---------- */
+  @media print{
+    html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .mt-bar,.hero,.tabs,.area-tools,.area-print,.preview-head,.cta,.faq-wrap,.disclaimer,.mt-footer,.sheet-divider{display:none!important}
+    .app{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+    .layout{display:block!important}
+    .col-left{display:block!important}
+    .area-preview{display:block!important;container-type:normal!important}
+    .print-area{display:block!important}
+    .sheet{
+      max-width:none!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+      border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important;
+    }
+    .answer-sheet{break-before:page;page-break-before:always}
+    .sheet[hidden]{display:none!important}
+    .sheet-title{font-size:22pt}
+    .sheet-kind{font-size:9.5pt;padding:2pt 8pt}
+    .sheet-meta{margin-top:6pt}
+    .sheet-fields{font-size:10pt}
+    .sheet-howto{font-size:10pt;margin:0 0 8pt}
+    .sheet-head{padding-bottom:6pt;margin-bottom:10pt;border-bottom-width:1.5pt}
+    .sheet-foot{font-size:7.5pt;margin-top:10pt;padding-top:5pt}
+    .puzzle-frame{max-width:156mm!important;margin:0 auto}
+    .maze-wrap{max-width:150mm!important}
+    .sudoku{font-size:26pt!important;border-width:1.6pt}
+    .s-cell[data-c="2"],.s-cell[data-c="5"]{border-right-width:1.6pt}
+    .s-cell[data-r="2"],.s-cell[data-r="5"]{border-bottom-width:1.6pt}
+    .ws-grid{border-width:1.6pt}
+    .ws-grid.ws-n10{font-size:24pt!important}
+    .ws-grid.ws-n12{font-size:20pt!important}
+    .ws-grid.ws-n15{font-size:16pt!important}
+    .ws-words{margin-top:9pt;padding-top:7pt;gap:4pt 5pt}
+    .ws-words .wl-title{font-size:9pt}
+    .ws-word{font-size:10pt;padding:2pt 6pt}
+    /* 본 퍼즐에는 화면의 '정답 보기' 상태와 상관없이 정답을 찍지 않는다 */
+    .sheet:not(.answer-sheet) .sudoku .ans{visibility:hidden!important}
+    .sheet:not(.answer-sheet) .sudoku .s-cell.blank{background:#fff!important}
+    .sheet:not(.answer-sheet) .ws-grid .ws-cell.found{background:#fff!important;color:var(--ink)!important;font-weight:700!important}
+    .sheet:not(.answer-sheet) .ws-words .ws-word.found{background:#F2F4FA!important;color:var(--ink)!important}
+    .sheet:not(.answer-sheet) .maze-path{display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="mt-bar">
+  <div class="mt-bar-inner">
+    <a class="mt-home" href="https://minitool.kr/">← 전체 도구</a>
+    <span class="mt-brand">미니툴 · 퍼즐 생성기</span>
+  </div>
+</div>
+
+<main class="app">
+  <header class="hero">
+    <span class="eyebrow">무료 · 인쇄·PDF 저장</span>
+    <h1>스도쿠·낱말찾기·미로,<br>바로 뽑아 쓰는 퍼즐 생성기</h1>
+    <p>난이도와 격자 크기를 고르고 버튼 한 번이면 새 퍼즐이 만들어져요.<br>A4·US Letter(KDP) 인쇄와 정답지 포함 저장까지 한 번에.</p>
+    <div class="hero-badges">
+      <span class="free">🔒 서버로 보내지 않고 브라우저에서만 만들어요</span>
+      <span class="info">🖨 인쇄·PDF 저장 최적화</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="퍼즐 종류 선택">
+    <button class="tab" type="button" role="tab" id="tab-sudoku" aria-controls="panel-sudoku" aria-selected="true" data-tab="sudoku">🧩 스도쿠</button>
+    <button class="tab" type="button" role="tab" id="tab-word" aria-controls="panel-word" aria-selected="false" tabindex="-1" data-tab="word">🔤 낱말찾기</button>
+    <button class="tab" type="button" role="tab" id="tab-maze" aria-controls="panel-maze" aria-selected="false" tabindex="-1" data-tab="maze">🌀 미로</button>
+  </div>
+
+  <div class="layout">
+    <div class="col-left">
+    <div class="area-tools">
+      <!-- ============ 탭 1 · 스도쿠 ============ -->
+      <section class="card panel" id="panel-sudoku" role="tabpanel" aria-labelledby="tab-sudoku">
+        <h2 class="card-title">스도쿠 생성기</h2>
+        <p class="card-desc">난이도를 고르면 정답이 하나뿐인 스도쿠를 바로 만들어요.</p>
+        <span class="flabel" id="sdDiffLabel">난이도</span>
+        <div class="segmented" id="sdDiffSeg" role="group" aria-labelledby="sdDiffLabel">
+          <button type="button" data-sd-diff="easy" aria-pressed="true">초급</button>
+          <button type="button" data-sd-diff="medium" aria-pressed="false">중급</button>
+          <button type="button" data-sd-diff="hard" aria-pressed="false">고급</button>
+        </div>
+        <p class="hint">초급은 빈칸 36개 · 중급 46개 · 고급 54개</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnSudokuNew">새 퍼즐 만들기</button>
+          <button type="button" class="btn btn-ghost" id="btnSudokuAns" aria-pressed="false">정답 보기</button>
+        </div>
+        <p class="hint status" id="sdStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ============ 탭 2 · 낱말찾기 ============ -->
+      <section class="card panel" id="panel-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+        <h2 class="card-title">낱말찾기 생성기</h2>
+        <p class="card-desc">찾을 낱말을 한 줄에 하나씩 또는 쉼표로 구분해 넣으세요. 한글·영문 모두 됩니다.</p>
+        <label class="flabel" for="wsWords">낱말 목록</label>
+        <textarea id="wsWords" rows="5" spellcheck="false" autocapitalize="characters" placeholder="사과, 바나나, 포도">사과, 바나나, 포도, 딸기, 수박, 참외, 복숭아, 키위</textarea>
+        <span class="flabel" id="wsSizeLabel">격자 크기</span>
+        <div class="segmented" id="wsSizeSeg" role="group" aria-labelledby="wsSizeLabel">
+          <button type="button" data-ws-size="10" aria-pressed="false">10×10</button>
+          <button type="button" data-ws-size="12" aria-pressed="true">12×12</button>
+          <button type="button" data-ws-size="15" aria-pressed="false">15×15</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnWordNew">새 낱말찾기 만들기</button>
+          <button type="button" class="btn btn-ghost" id="btnWordAns" aria-pressed="false">정답 보기</button>
+        </div>
+        <p class="hint status" id="wsStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ============ 탭 3 · 미로 ============ -->
+      <section class="card panel" id="panel-maze" role="tabpanel" aria-labelledby="tab-maze" hidden>
+        <h2 class="card-title">미로 생성기</h2>
+        <p class="card-desc">막다른 길이 있는 진짜 미로를 매번 새로 만듭니다. 답은 항상 하나예요.</p>
+        <span class="flabel" id="mzSizeLabel">난이도 · 크기</span>
+        <div class="segmented" id="mzSizeSeg" role="group" aria-labelledby="mzSizeLabel">
+          <button type="button" data-mz-size="11" aria-pressed="false">쉬움</button>
+          <button type="button" data-mz-size="17" aria-pressed="true">보통</button>
+          <button type="button" data-mz-size="23" aria-pressed="false">어려움</button>
+        </div>
+        <p class="hint">쉬움 11×11 · 보통 17×17 · 어려움 23×23</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnMazeNew">새 미로 만들기</button>
+          <button type="button" class="btn btn-ghost" id="btnMazeAns" aria-pressed="false">정답 경로 보기</button>
+        </div>
+        <p class="hint status" id="mzStatus" role="status" aria-live="polite"></p>
+      </section>
+      </div>
+
+      <!-- ============ 인쇄 · PDF 설정 ============ -->
+      <section class="card area-print" id="printCard" aria-labelledby="printTitle">
+        <h2 class="card-title" id="printTitle">인쇄 · PDF 저장</h2>
+        <p class="card-desc">용지와 제목을 정하면 오른쪽 미리보기와 인쇄 결과에 바로 반영돼요.</p>
+        <span class="flabel" id="paperLabel">용지 규격</span>
+        <div class="segmented tight" id="paperSeg" role="group" aria-labelledby="paperLabel">
+          <button type="button" data-paper="A4" aria-pressed="true">A4</button>
+          <button type="button" data-paper="Letter" aria-pressed="false">US Letter (8.5×11″ · KDP)</button>
+        </div>
+        <p class="hint" id="paperHint"></p>
+
+        <div class="frm-grid">
+          <label class="frm"><span>제목 <em>선택</em></span><input id="inTitle" type="text" maxlength="40" value="오늘의 퍼즐" placeholder="예: 겨울방학 퍼즐" autocomplete="off"></label>
+          <div class="frm-row">
+            <label class="frm"><span>이름 <em>선택</em></span><input id="inName" type="text" maxlength="20" placeholder="비워 두면 쓰는 칸" autocomplete="off"></label>
+            <label class="frm"><span>날짜 <em>선택</em></span><input id="inDate" type="text" maxlength="20" placeholder="예: 2026. 12. 20." autocomplete="off"></label>
+          </div>
+        </div>
+
+        <label class="chk-line" for="chkAnswers">
+          <input type="checkbox" id="chkAnswers">
+          <span>정답지 함께 인쇄<em>체크하면 다음 페이지에 정답지가 한 장 더 붙어요</em></span>
+        </label>
+
+        <button type="button" class="btn btn-print" id="btnPrint">🖨 인쇄 / PDF 저장</button>
+        <p class="hint">인쇄 창에서 용지를 고른 규격(<b>A4</b> 또는 <b>US Letter</b>)으로 맞추고, 대상에서 ‘PDF로 저장’을 고르면 PDF 파일로 받을 수 있어요. 여백은 ‘기본값’으로 두면 자동으로 맞춰집니다.</p>
+      </section>
+    </div>
+
+    <!-- ============ 미리보기 시트 ============ -->
+    <div class="area-preview">
+      <div class="preview-head">
+        <span class="ph-title"><i></i>인쇄 미리보기</span>
+        <div class="ph-badges">
+          <span class="ph-badge accent" id="badgePaper">A4</span>
+          <span class="ph-badge" id="badgeAnswer" hidden>정답지 1장 포함</span>
+          <span class="ph-badge">서버 전송 없음</span>
+        </div>
+      </div>
+      <div id="printArea" class="print-area">
+        <article class="sheet" id="sheetMain" aria-label="퍼즐 인쇄 미리보기"></article>
+        <div class="sheet-divider" id="sheetDivider" hidden><span>아래는 정답지 · 인쇄하면 다음 페이지에 나와요</span></div>
+        <article class="sheet answer-sheet" id="sheetAnswer" aria-label="정답지 인쇄 미리보기" hidden></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 수익화 전환 영역 (미리보기) ============ -->
+  <section class="cta" aria-labelledby="ctaTitle">
+    <span class="cta-lab">첫화면연구소 · 디지털 워크북</span>
+    <h2 id="ctaTitle">인쇄해서 바로 쓰는 퍼즐 워크북,<br>난이도별 PDF로 준비 중이에요</h2>
+    <p>이 생성기는 계속 무료예요. 아이 방학·수업 자료로 뽑아 쓰는 <b>스도쿠·낱말찾기·미로 PDF 워크북</b>을 정리해서 크티(CTEE)에 올릴 예정입니다.</p>
+    <div class="onsale">
+      <span class="sl">추후 오픈 예정</span>
+      <b>퍼즐 PDF 워크북 · 난이도별 모음</b>
+      <span>오픈되면 이 자리에서 바로 안내할게요 · 가격 미정</span>
+    </div>
+    <div class="cta-pills">
+      <a class="ctee" href="https://kmong.com/gig/925417" target="_blank" rel="noopener noreferrer">오픈마켓 상품 1개 건당 순이익 진단 · 크몽 5,000원부터 →</a>
+      <a class="ctee" href="https://ctee.kr/item/store/129695" target="_blank" rel="noopener noreferrer">스마트스토어 정산·마진 장부 엑셀 · 크티(CTEE) 14,000원 →</a>
+    </div>
+    <p class="cta-note">첫화면연구소가 만든 무료 도구 · 지금 판매 중인 디지털 상품만 연결했어요</p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq-wrap" aria-labelledby="faqTitle">
+    <h2 class="faq-head" id="faqTitle">자주 묻는 질문</h2>
+    <p class="faq-sub">인쇄 전에 궁금한 것만 모았어요.</p>
+    <div class="faq">
+      <details class="q">
+        <summary><span class="qm">Q.</span><span class="qt">인쇄했을 때 잘리거나 여백이 이상하면요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">용지 규격을 <b>A4</b> 또는 <b>US Letter</b>로 고르고, 인쇄 창에서도 같은 용지를 선택하세요. 여백은 ‘기본값’으로 두면 페이지 규격에 맞춰 자동으로 잡힙니다. ‘여백 없음’이나 ‘페이지에 맞춤’으로 바꾸면 크기가 달라질 수 있어요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q.</span><span class="qt">PDF로 저장하려면 어떻게 하나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a"><b>인쇄 / PDF 저장</b> 버튼을 누른 뒤 인쇄 창의 ‘대상’에서 ‘PDF로 저장’을 고르세요. 저장된 PDF는 고른 규격 그대로라 인쇄소에 맡기거나 KDP 내지로 쓸 때도 비율이 유지됩니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q.</span><span class="qt">스도쿠 정답은 정말 하나뿐인가요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">네. 빈칸을 만들 때마다 정답이 하나만 남는지 경우의 수를 세어 확인하고, 정답이 두 개 이상 생기는 빈칸은 되돌립니다. 빈칸이 목표보다 조금 적게 나온 경우에도 정답이 하나인 퍼즐만 보여 드려요.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q.</span><span class="qt">만든 퍼즐을 수업 자료나 워크북에 써도 되나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">이 도구로 만든 퍼즐은 가정·학교·학원 수업 자료는 물론 직접 만든 워크북에 넣어 판매해도 괜찮아요. 다만 다른 곳에서 만든 문제집을 복사해서 쓰는 것은 안 됩니다.</div>
+      </details>
+      <details class="q">
+        <summary><span class="qm">Q.</span><span class="qt">입력한 낱말이나 이름이 서버로 전송되나요?</span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="a">아니요. 퍼즐 생성과 글자 입력은 모두 이 브라우저 안에서만 처리되고 어디에도 저장·전송되지 않아요. 새로고침하면 처음 상태로 돌아갑니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <p class="disclaimer"><b>참고</b>이 페이지는 미니툴의 무료 퍼즐 생성기입니다. 모든 퍼즐은 브라우저에서 즉석으로 만들어지며, 같은 문제가 다시 나오지 않을 수 있어요. 인쇄 전에는 미리보기로 페이지 배치를 꼭 확인해 주세요.</p>
+</main>
+
+<footer class="mt-footer">
+  <div class="mt-footer-inner">
+    <a class="mt-footer-home" href="https://minitool.kr/">← 전체 도구 보기</a>
+    <ul class="mt-footer-tools">
+      <li><a href="https://minitool.kr/chart-maker/">차트 이미지</a></li>
+      <li><a href="https://minitool.kr/pdf-excel/">PDF→엑셀</a></li>
+      <li><a href="https://minitool.kr/margin-checklist/">마진 체크리스트</a></li>
+      <li><a href="https://minitool.kr/seollal-calc/">설 선물 마진 계산</a></li>
+      <li><a href="https://minitool.kr/seo-check/">SEO 진단</a></li>
+    </ul>
+    <p class="mt-footer-note"><a href="https://minitool.kr/about.html">미니툴 소개</a> · <a href="https://minitool.kr/contact.html">문의·제보</a> · <a href="https://minitool.kr/privacy.html">개인정보·광고 안내</a></p>
+    <p class="mt-footer-note">미니툴의 모든 도구는 무료이고, 입력한 내용은 이 기기 안에서만 쓰입니다.</p>
+    <p class="mt-footer-note">© 2026 미니툴 · 사이트 운영을 위해 광고·제휴 링크가 포함될 수 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // ================= 공통 유틸 =================
+  function $(id){ return document.getElementById(id); }
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function setStatus(id, text, warn){
+    const el=$(id); if(!el) return;
+    el.textContent = text;
+    el.classList.toggle('warn', !!warn);
+  }
+  function setSeg(segId, attr, val){
+    document.querySelectorAll('#'+segId+' button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset[attr]===String(val) ? 'true' : 'false');
+    });
+  }
+
+  // ================= 상태 =================
+  var state = {
+    tab: 'sudoku',
+    sudoku: { diff:'easy', puzzle:null, solution:null, blanks:0, showAns:false },
+    word:   { size:12, data:null, showAns:false },
+    maze:   { size:17, data:null, showAns:false },
+    paper:  'A4',
+    title:  '오늘의 퍼즐',
+    name:   '',
+    date:   '',
+    withAnswers: false
+  };
+
+  // ================= 1. 스도쿠 =================
+  var POP = new Uint8Array(512);
+  for(var pi=1; pi<512; pi++) POP[pi] = POP[pi>>1] + (pi&1);
+  var DIGIT = new Uint8Array(512);
+  for(var di=0; di<9; di++) DIGIT[1<<di] = di+1;
+
+  var SUDOKU_DIFFS = {
+    easy:   { label:'초급', blanks:36 },
+    medium: { label:'중급', blanks:46 },
+    hard:   { label:'고급', blanks:54 }
+  };
+
+  // 빈칸이 있는 스도쿠의 정답 개수를 limit개까지만 센다 (MRV + 비트마스크)
+  function countSolutions(grid, limit){
+    var g = Int8Array.from(grid);
+    var rows = new Uint16Array(9), cols = new Uint16Array(9), boxes = new Uint16Array(9);
+    for(var i=0; i<81; i++){
+      var v = g[i]; if(!v) continue;
+      var r=(i/9)|0, c=i%9, b=((r/3)|0)*3+((c/3)|0), bit=1<<(v-1);
+      rows[r]|=bit; cols[c]|=bit; boxes[b]|=bit;
+    }
+    var count = 0;
+    function rec(){
+      var best=-1, bestMask=0, bestCnt=10;
+      for(var k=0; k<81; k++){
+        if(g[k]) continue;
+        var r=(k/9)|0, c=k%9, b=((r/3)|0)*3+((c/3)|0);
+        var mask = (~(rows[r]|cols[c]|boxes[b])) & 0x1FF;
+        var n = POP[mask];
+        if(n===0) return;
+        if(n<bestCnt){ bestCnt=n; best=k; bestMask=mask; if(n===1) break; }
+      }
+      if(best<0){ count++; return; }
+      var rr=(best/9)|0, cc=best%9, bb=((rr/3)|0)*3+((cc/3)|0);
+      var m = bestMask;
+      while(m){
+        var bit = m & -m; m ^= bit;
+        g[best] = DIGIT[bit];
+        rows[rr]|=bit; cols[cc]|=bit; boxes[bb]|=bit;
+        rec();
+        g[best]=0;
+        rows[rr]^=bit; cols[cc]^=bit; boxes[bb]^=bit;
+        if(count>=limit) return;
+      }
+    }
+    rec();
+    return count;
+  }
+
+  // 무작위 완성 보드 하나 (백트래킹 + 후보 순서 셔플)
+  function randomSolution(){
+    var g = new Int8Array(81);
+    var rows = new Uint16Array(9), cols = new Uint16Array(9), boxes = new Uint16Array(9);
+    function rec(){
+      var best=-1, bestMask=0, bestCnt=10;
+      for(var k=0; k<81; k++){
+        if(g[k]) continue;
+        var r=(k/9)|0, c=k%9, b=((r/3)|0)*3+((c/3)|0);
+        var mask = (~(rows[r]|cols[c]|boxes[b])) & 0x1FF;
+        var n = POP[mask];
+        if(n===0) return false;
+        if(n<bestCnt){ bestCnt=n; best=k; bestMask=mask; if(n===1) break; }
+      }
+      if(best<0) return true;
+      var rr=(best/9)|0, cc=best%9, bb=((rr/3)|0)*3+((cc/3)|0);
+      var cands = [];
+      for(var d=0; d<9; d++) if(bestMask & (1<<d)) cands.push(d);
+      shuffle(cands);
+      for(var ci=0; ci<cands.length; ci++){
+        var dd = cands[ci], bit = 1<<dd;
+        g[best] = dd+1;
+        rows[rr]|=bit; cols[cc]|=bit; boxes[bb]|=bit;
+        if(rec()) return true;
+        g[best]=0;
+        rows[rr]^=bit; cols[cc]^=bit; boxes[bb]^=bit;
+      }
+      return false;
+    }
+    rec();
+    return g;
+  }
+
+  // 빈칸을 하나씩 지워 보며 '정답이 하나만 남는지' 검증 → 통과한 빈칸만 남긴다
+  function makeSudoku(blankTarget){
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var best = null;
+    for(var attempt=0; attempt<40; attempt++){
+      var sol = randomSolution();
+      var puz = sol.slice();
+      var order = shuffle(Array.from({length:81}, function(_,i){ return i; }));
+      var blanks = 0;
+      for(var oi=0; oi<order.length; oi++){
+        if(blanks >= blankTarget) break;
+        var idx = order[oi];
+        var saved = puz[idx];
+        puz[idx] = 0;
+        if(countSolutions(puz, 2) === 1) blanks++;
+        else puz[idx] = saved;
+      }
+      if(!best || blanks > best.blanks) best = { puzzle: puz, solution: sol, blanks: blanks };
+      if(blanks >= blankTarget) break;
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      if(now - t0 > 2400) break;
+    }
+    return best;
+  }
+
+  function generateSudoku(){
+    var diff = SUDOKU_DIFFS[state.sudoku.diff];
+    var res = makeSudoku(diff.blanks);
+    state.sudoku.puzzle = res.puzzle;
+    state.sudoku.solution = res.solution;
+    state.sudoku.blanks = res.blanks;
+    if(res.blanks >= diff.blanks){
+      setStatus('sdStatus', '빈칸 ' + res.blanks + '개 · 정답이 하나뿐인지 확인했어요', false);
+    } else {
+      setStatus('sdStatus', '빈칸 ' + res.blanks + '개 (' + diff.label + ' 목표 ' + diff.blanks + '개에 가장 가깝게) · 정답 1개 확인', true);
+    }
+  }
+
+  function regenerateSudoku(){
+    var btn = $('btnSudokuNew');
+    setStatus('sdStatus', '새 스도쿠를 만드는 중…', false);
+    btn.disabled = true;
+    setTimeout(function(){
+      try { generateSudoku(); } finally { btn.disabled = false; }
+      render();
+    }, 30);
+  }
+
+  function sudokuHTML(data, showAnswer){
+    if(!data || !data.puzzle) return '';
+    var cells = '';
+    for(var i=0; i<81; i++){
+      var r=(i/9)|0, c=i%9, v=data.puzzle[i];
+      if(v){
+        cells += '<div class="s-cell" data-r="'+r+'" data-c="'+c+'"><span class="given">'+v+'</span></div>';
+      } else {
+        cells += '<div class="s-cell blank" data-r="'+r+'" data-c="'+c+'"><span class="ans">'+data.solution[i]+'</span></div>';
+      }
+    }
+    return '<div class="puzzle-frame sudoku-wrap"><div class="sudoku'+(showAnswer?' show-answer':'')+'" role="img" aria-label="스도쿠 9×9 퍼즐">'+cells+'</div></div>';
+  }
+
+  // ================= 2. 낱말찾기 =================
+  var DIRS8 = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+  var EN_POOL = 'EEEEEEAAAAIIIIOOOOUNNNNRRRRTTTTLLLLSSSSUUUUDDDDGGGBBBCCMMPPFFHHVVWWYYKJXQZ';
+  var KO_COMMON = '가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후기니디리미비시이지치키티피히벼봄여름가을겨울';
+
+  // 입력 문자열을 낱말 배열로 (쉼표·줄바꿈·공백 구분, 중복 제거)
+  function parseWordInput(text){
+    var raw = String(text || '').split(/[\n,，、;；\/]+/);
+    var parts = [];
+    raw.forEach(function(seg){
+      seg.split(/\s+/).forEach(function(t){ if(t.trim()) parts.push(t.trim()); });
+    });
+    var seen = {}, out = [], tooShort = [];
+    parts.forEach(function(p){
+      var w = p.replace(/[^\p{L}\p{N}]/gu, '');
+      if(!w) return;
+      if(/^[A-Za-z0-9]+$/.test(w)) w = w.toUpperCase();
+      if(Array.from(w).length < 2){ tooShort.push(w); return; }
+      var key = w.toLowerCase();
+      if(seen[key]) return;
+      seen[key] = true;
+      out.push(w);
+    });
+    return { words: out, tooShort: tooShort };
+  }
+
+  function findWordSpot(grid, size, chars){
+    var L = chars.length, opts = [];
+    for(var r=0; r<size; r++){
+      for(var c=0; c<size; c++){
+        for(var di=0; di<DIRS8.length; di++){
+          var dr=DIRS8[di][0], dc=DIRS8[di][1];
+          var er=r+dr*(L-1), ec=c+dc*(L-1);
+          if(er<0||er>=size||ec<0||ec>=size) continue;
+          var ok=true, ov=0;
+          for(var k=0; k<L; k++){
+            var cur = grid[r+dr*k][c+dc*k];
+            if(cur){ if(cur!==chars[k]){ ok=false; break; } ov++; }
+          }
+          if(ok) opts.push({ r:r, c:c, dr:dr, dc:dc, ov:ov });
+        }
+      }
+    }
+    if(!opts.length) return null;
+    var minOv = Infinity;
+    for(var oi=0; oi<opts.length; oi++) if(opts[oi].ov < minOv) minOv = opts[oi].ov;
+    // 겹침이 가장 적은 후보 + 1글자 교차 정도만 허용
+    var cap = minOv + 1;
+    var cands = opts.filter(function(o){ return o.ov <= cap; });
+    return cands[rnd(cands.length)];
+  }
+
+  function wordOccurrences(grid, size, chars){
+    var res=[], L=chars.length;
+    for(var r=0; r<size; r++) for(var c=0; c<size; c++){
+      for(var di=0; di<DIRS8.length; di++){
+        var dr=DIRS8[di][0], dc=DIRS8[di][1];
+        var er=r+dr*(L-1), ec=c+dc*(L-1);
+        if(er<0||er>=size||ec<0||ec>=size) continue;
+        var ok=true;
+        for(var k=0; k<L; k++){ if(grid[r+dr*k][c+dc*k]!==chars[k]){ ok=false; break; } }
+        if(ok) res.push([r,c,dr,dc]);
+      }
+    }
+    return res;
+  }
+
+  function makeKoPool(words){
+    var set = {};
+    Array.from(KO_COMMON).forEach(function(ch){ set[ch]=true; });
+    words.forEach(function(w){ Array.from(w).forEach(function(ch){ if(/[가-힣]/.test(ch)) set[ch]=true; }); });
+    return Object.keys(set);
+  }
+
+  function makeWordSearch(words, size){
+    var grid = Array.from({length:size}, function(){ return Array(size).fill(''); });
+    var placements = [], skipped = [];
+    var list = words.slice(0, 24);
+    words.slice(24).forEach(function(w){ skipped.push(w); });
+    var sorted = list.map(function(w,i){ return { w:w, i:i, chars:Array.from(w) }; })
+                     .sort(function(a,b){ return b.chars.length - a.chars.length; });
+    sorted.forEach(function(item){
+      if(item.chars.length > size){ skipped.push(item.w); return; }
+      var spot = findWordSpot(grid, size, item.chars);
+      if(!spot){ skipped.push(item.w); return; }
+      for(var k=0; k<item.chars.length; k++){
+        grid[spot.r+spot.dr*k][spot.c+spot.dc*k] = item.chars[k];
+      }
+      placements.push({ word:item.w, r:spot.r, c:spot.c, dr:spot.dr, dc:spot.dc, len:item.chars.length, idx:item.i });
+    });
+
+    var mode = list.some(function(w){ return /[가-힣]/.test(w); }) ? 'ko' : 'en';
+    var pool = mode==='ko' ? makeKoPool(list) : Array.from(EN_POOL);
+    // 빈칸 채우기
+    for(var r=0; r<size; r++) for(var c=0; c<size; c++){
+      if(!grid[r][c]) grid[r][c] = pool[rnd(pool.length)];
+    }
+    // 우연히 다른 자리에 같은 낱말이 생겼으면 그 칸을 다시 뽑는다
+    var owner = Array.from({length:size}, function(){ return Array(size).fill(-1); });
+    placements.forEach(function(p, pi){
+      for(var k=0; k<p.len; k++) owner[p.r+p.dr*k][p.c+p.dc*k] = pi;
+    });
+    for(var fix=0; fix<80; fix++){
+      var badCell = null;
+      outer:
+      for(var pj=0; pj<placements.length; pj++){
+        var p = placements[pj];
+        var occ = wordOccurrences(grid, size, Array.from(p.word));
+        for(var oi=0; oi<occ.length; oi++){
+          var m = occ[oi];
+          if(m[0]===p.r && m[1]===p.c && m[2]===p.dr && m[3]===p.dc) continue;
+          for(var k2=0; k2<p.len; k2++){
+            var rr=m[0]+m[2]*k2, cc=m[1]+m[3]*k2;
+            if(owner[rr][cc] === -1){ badCell = [rr, cc]; break outer; }
+          }
+        }
+      }
+      if(!badCell) break;
+      var br=badCell[0], bc=badCell[1], nch, guard=0;
+      do { nch = pool[rnd(pool.length)]; } while(nch===grid[br][bc] && guard++<20);
+      grid[br][bc] = nch;
+    }
+    placements.sort(function(a,b){ return a.idx - b.idx; });
+    return { size:size, grid:grid, placements:placements, skipped:skipped, mode:mode };
+  }
+
+  function generateWord(){
+    var parsed = parseWordInput($('wsWords').value);
+    var size = state.word.size;
+    if(!parsed.words.length){
+      state.word.data = { size:size, grid:null, placements:[], skipped:parsed.tooShort, mode:'ko' };
+      setStatus('wsStatus', '낱말을 2글자 이상 1개 이상 입력해 주세요.', true);
+      return;
+    }
+    var d = makeWordSearch(parsed.words, size);
+    d.tooShort = parsed.tooShort;
+    state.word.data = d;
+    if(d.skipped.length){
+      var shown = d.skipped.slice(0,3).join(', ') + (d.skipped.length>3 ? ' 외 ' + (d.skipped.length-3) + '개' : '');
+      setStatus('wsStatus', d.placements.length + '개 낱말 배치 · ' + d.skipped.length + '개는 ' + size + '×' + size + '에 넣지 못했어요: ' + shown, true);
+    } else {
+      setStatus('wsStatus', d.placements.length + '개 낱말을 모두 숨겼어요 · ' + (d.mode==='ko' ? '한글' : '영문') + ' · ' + size + '×' + size, false);
+    }
+  }
+
+  function wordHTML(data, showAnswer){
+    if(!data || !data.grid){
+      return '<div class="ws-empty">낱말을 2글자 이상 입력하면 여기에 격자가 만들어져요.<br>예: 사과, 바나나, 포도</div>';
+    }
+    var n = data.size;
+    var found = Array.from({length:n}, function(){ return Array(n).fill(false); });
+    data.placements.forEach(function(p){
+      for(var k=0; k<p.len; k++) found[p.r+p.dr*k][p.c+p.dc*k] = true;
+    });
+    var cells = '';
+    for(var r=0; r<n; r++) for(var c=0; c<n; c++){
+      cells += '<div class="ws-cell'+(found[r][c]?' found':'')+'">'+esc(data.grid[r][c])+'</div>';
+    }
+    var words = data.placements.map(function(p){
+      return '<span class="ws-word found">'+esc(p.word)+'</span>';
+    }).join('');
+    return '<div class="puzzle-frame ws-wrap"><div class="ws-grid ws-n'+n+(showAnswer?' show-answer':'')+'" style="--n:'+n+';font-size:calc(58cqw / '+n+')" role="img" aria-label="낱말찾기 '+n+'×'+n+' 격자">'+cells+'</div></div>'
+      + '<div class="ws-words'+(showAnswer?' show-answer':'')+'"><span class="wl-title">찾을 낱말 '+data.placements.length+'개</span>'+words+'</div>';
+  }
+
+  // ================= 3. 미로 =================
+  // 방(R×R) 격자에 벽(h: 위쪽 경계, v: 왼쪽 경계)을 두고 재귀 백트래킹 DFS로 길을 뚫는다
+  function makeMaze(n){
+    var R = (n-1)/2; // 11→5, 17→8, 23→11
+    var h = Array.from({length:R+1}, function(){ return Array(R).fill(true); });
+    var v = Array.from({length:R}, function(){ return Array(R+1).fill(true); });
+    var seen = Array.from({length:R}, function(){ return Array(R).fill(false); });
+    var sr = 0, sc = 0;
+    seen[sr][sc] = true;
+    var stack = [[sr,sc]];
+    while(stack.length){
+      var cur = stack[stack.length-1], r = cur[0], c = cur[1];
+      var nbrs = [];
+      if(r>0 && !seen[r-1][c]) nbrs.push([r-1,c,0]);
+      if(r<R-1 && !seen[r+1][c]) nbrs.push([r+1,c,1]);
+      if(c>0 && !seen[r][c-1]) nbrs.push([r,c-1,2]);
+      if(c<R-1 && !seen[r][c+1]) nbrs.push([r,c+1,3]);
+      if(!nbrs.length){ stack.pop(); continue; }
+      var pick = nbrs[rnd(nbrs.length)];
+      var nr=pick[0], nc=pick[1], dir=pick[2];
+      if(dir===0) h[r][c] = false;
+      else if(dir===1) h[r+1][c] = false;
+      else if(dir===2) v[r][c] = false;
+      else v[r][c+1] = false;
+      seen[nr][nc] = true;
+      stack.push([nr,nc]);
+    }
+    // 입구: 왼쪽 위 방의 위쪽 벽, 출구: 오른쪽 아래 방의 아래쪽 벽
+    h[0][0] = false;
+    h[R][R-1] = false;
+    // BFS로 유일한 정답 경로 찾기
+    var prev = Array.from({length:R}, function(){ return Array(R).fill(null); });
+    prev[0][0] = [0,0];
+    var q = [[0,0]];
+    for(var qi=0; qi<q.length; qi++){
+      var qr=q[qi][0], qc=q[qi][1];
+      if(qr===R-1 && qc===R-1) break;
+      var moves = [];
+      if(qr>0 && !h[qr][qc]) moves.push([qr-1,qc]);
+      if(qr<R-1 && !h[qr+1][qc]) moves.push([qr+1,qc]);
+      if(qc>0 && !v[qr][qc]) moves.push([qr,qc-1]);
+      if(qc<R-1 && !v[qr][qc+1]) moves.push([qr,qc+1]);
+      for(var mi=0; mi<moves.length; mi++){
+        var mr=moves[mi][0], mc=moves[mi][1];
+        if(prev[mr][mc]) continue;
+        prev[mr][mc] = [qr,qc];
+        q.push([mr,mc]);
+      }
+    }
+    var path = [],
+        curR = R-1, curC = R-1;
+    while(true){
+      path.push([curR, curC]);
+      var pv = prev[curR][curC];
+      if(!pv || (pv[0]===curR && pv[1]===curC)) break;
+      curR = pv[0]; curC = pv[1];
+    }
+    path.reverse();
+    return { n:n, R:R, h:h, v:v, path:path };
+  }
+
+  function generateMaze(){
+    var d = makeMaze(state.maze.size);
+    state.maze.data = d;
+    var lvl = d.n===11?'쉬움':d.n===17?'보통':'어려움';
+    setStatus('mzStatus', lvl + ' · ' + d.n + '×' + d.n + ' · 방 ' + (d.R*d.R) + '칸을 모두 이었어요', false);
+  }
+
+  function mazeHTML(data, showAnswer){
+    if(!data) return '';
+    var R = data.R;
+    var k = R / 560;                 // 560px 기준 렌더 폭을 viewBox 단위로 환산
+    var wallW = 3.1 * k, pathW = 5.2 * k, fontS = 14.5 * k;
+    var arrowH = 9 * k, arrowHalf = 5.5 * k;
+    var padX = 20 * k, padTop = 34 * k, padBottom = 32 * k;
+
+    var dWalls = '';
+    for(var r=0; r<=R; r++){
+      for(var c=0; c<R; c++){
+        if(data.h[r][c]) dWalls += 'M'+c+' '+r+'h1';
+      }
+    }
+    for(var r2=0; r2<R; r2++){
+      for(var c2=0; c2<=R; c2++){
+        if(data.v[r2][c2]) dWalls += 'M'+c2+' '+r2+'v1';
+      }
+    }
+    var pts = [[0.5, 0]];
+    data.path.forEach(function(pc){ pts.push([pc[1]+0.5, pc[0]+0.5]); });
+    pts.push([R-0.5, R]);
+    var dPath = 'M' + pts.map(function(p){ return p[0].toFixed(2)+' '+p[1].toFixed(2); }).join(' L ');
+
+    var sx = 0.5, ex = R - 0.5;
+    var triStart = (sx-arrowHalf)+','+(-arrowH-2*k)+' '+(sx+arrowHalf)+','+(-arrowH-2*k)+' '+sx+','+(-2*k);
+    var triEnd = (ex-arrowHalf)+','+(R+2*k)+' '+(ex+arrowHalf)+','+(R+2*k)+' '+ex+','+(R+2*k+arrowH);
+    var vx = -padX, vy = -padTop, vw = R + 2*padX, vh = R + padTop + padBottom;
+
+    var svg = ''
+      + '<svg class="maze-svg maze'+(showAnswer?' show-answer':'')+'" viewBox="'+vx+' '+vy+' '+vw+' '+vh+'" role="img" aria-label="미로 '+data.n+'×'+data.n+'">'
+      + '<rect x="0" y="0" width="1" height="1" fill="#E7F6EC"></rect>'
+      + '<rect x="'+(R-1)+'" y="'+(R-1)+'" width="1" height="1" fill="#FCEBEB"></rect>'
+      + '<path class="maze-wall" d="'+dWalls+'" stroke-width="'+wallW.toFixed(4)+'"></path>'
+      + '<path class="maze-path" d="'+dPath+'" stroke-width="'+pathW.toFixed(4)+'"></path>'
+      + '<polygon class="maze-start" points="'+triStart+'"></polygon>'
+      + '<polygon class="maze-end" points="'+triEnd+'"></polygon>'
+      + '<text class="maze-lbl start" x="'+sx+'" y="'+(-16*k).toFixed(4)+'" text-anchor="middle" font-size="'+fontS.toFixed(4)+'">출발</text>'
+      + '<text class="maze-lbl end" x="'+ex+'" y="'+(R+24*k).toFixed(4)+'" text-anchor="middle" font-size="'+fontS.toFixed(4)+'">도착</text>'
+      + '</svg>';
+    return '<div class="puzzle-frame maze-wrap">'+svg+'</div>';
+  }
+
+  // ================= 미리보기 시트 렌더 =================
+  function sheetInner(o){
+    var fields = o.fields
+      ? '<div class="sheet-fields">'
+        + '<span class="sf"><b>이름</b><i>'+(state.name ? esc(state.name) : '&nbsp;')+'</i></span>'
+        + '<span class="sf"><b>날짜</b><i>'+(state.date ? esc(state.date) : '&nbsp;')+'</i></span>'
+        + '</div>'
+      : '';
+    return '<header class="sheet-head">'
+      + '<h2 class="sheet-title">'+esc(o.title)+'</h2>'
+      + '<div class="sheet-meta"><span class="sheet-kind">'+esc(o.kind)+'</span>'+fields+'</div>'
+      + '</header>'
+      + '<p class="sheet-howto">'+esc(o.howto)+'</p>'
+      + '<div class="sheet-body">'+o.body+'</div>'
+      + '<footer class="sheet-foot"><span>미니툴 · 무료 퍼즐 생성기</span><span>minitool.kr/puzzle-maker</span></footer>';
+  }
+
+  function currentShowAns(){
+    if(state.tab==='sudoku') return state.sudoku.showAns;
+    if(state.tab==='word') return state.word.showAns;
+    return state.maze.showAns;
+  }
+
+  function metaForTab(){
+    if(state.tab==='sudoku'){
+      var d = SUDOKU_DIFFS[state.sudoku.diff];
+      return {
+        kind: '스도쿠 · ' + d.label + ' · 빈칸 ' + state.sudoku.blanks + '개',
+        howto: '가로·세로·3×3 상자에 1부터 9까지 숫자를 한 번씩만 넣어 빈칸을 모두 채우세요.',
+        body: function(ans){ return sudokuHTML(state.sudoku, ans); },
+        fallback: '스도쿠 퍼즐'
+      };
+    }
+    if(state.tab==='word'){
+      var wd = state.word.data;
+      var n = state.word.size;
+      var cnt = wd ? wd.placements.length : 0;
+      return {
+        kind: '낱말찾기 · ' + n + '×' + n + ' · 낱말 ' + cnt + '개',
+        howto: '아래 낱말을 격자에서 가로·세로·대각선(반대 방향 포함)으로 찾아 표시하세요.',
+        body: function(ans){ return wordHTML(wd, ans); },
+        fallback: '낱말찾기 퍼즐'
+      };
+    }
+    var md = state.maze.data;
+    var sz = state.maze.size;
+    var lvl = sz===11 ? '쉬움' : sz===17 ? '보통' : '어려움';
+    return {
+      kind: '미로 · ' + lvl + ' · ' + sz + '×' + sz,
+      howto: '초록색 출발점에서 빨간색 도착점까지 벽을 넘지 않고 이어지는 길을 찾아보세요.',
+      body: function(ans){ return mazeHTML(md, ans); },
+      fallback: '미로 퍼즐'
+    };
+  }
+
+  function syncAnsBtn(id, on, offTxt, onTxt){
+    var b = $(id); if(!b) return;
+    b.textContent = on ? onTxt : offTxt;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function render(){
+    var m = metaForTab();
+    var title = state.title.trim() || m.fallback;
+    $('sheetMain').innerHTML = sheetInner({ title:title, kind:m.kind, howto:m.howto, body:m.body(currentShowAns()), fields:true });
+    $('sheetAnswer').innerHTML = sheetInner({ title:'정답지', kind:m.kind + ' · 정답', howto:'색으로 표시한 부분이 정답입니다.', body:m.body(true), fields:false });
+    $('sheetAnswer').hidden = !state.withAnswers;
+    $('sheetDivider').hidden = !state.withAnswers;
+    $('badgeAnswer').hidden = !state.withAnswers;
+
+    syncAnsBtn('btnSudokuAns', state.sudoku.showAns, '정답 보기', '정답 숨기기');
+    syncAnsBtn('btnWordAns', state.word.showAns, '정답 보기', '정답 숨기기');
+    syncAnsBtn('btnMazeAns', state.maze.showAns, '정답 경로 보기', '정답 경로 숨기기');
+  }
+
+  // ================= 용지 규격 =================
+  var PAPERS = {
+    A4: { badge:'A4', pw:794, ar:297/210, rule:'@page{size:A4 portrait;margin:14mm}', hint:'210×297mm · 국내 인쇄 기본 규격' },
+    Letter: { badge:'US Letter · KDP 겸용', pw:816, ar:11/8.5, rule:'@page{size:letter portrait;margin:0.55in}', hint:'8.5×11in(215.9×279.4mm) · KDP 겸용 (아마존 페이퍼백 내지 규격)' }
+  };
+  function applyPaper(){
+    var p = PAPERS[state.paper];
+    $('pageRules').textContent = p.rule;
+    var area = $('printArea');
+    area.style.setProperty('--pw', p.pw + 'px');
+    area.style.setProperty('--ar', String(p.ar));
+    $('paperHint').textContent = p.hint;
+    $('badgePaper').textContent = p.badge;
+    document.querySelectorAll('#paperSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.paper === state.paper ? 'true' : 'false');
+    });
+  }
+
+  // ================= 탭 =================
+  var tabBtns = Array.from(document.querySelectorAll('.tab'));
+  function ensureData(tab){
+    if(tab==='sudoku' && !state.sudoku.puzzle) generateSudoku();
+    else if(tab==='word' && !state.word.data) generateWord();
+    else if(tab==='maze' && !state.maze.data) generateMaze();
+  }
+  function selectTab(tab){
+    state.tab = tab;
+    tabBtns.forEach(function(b){
+      var on = b.dataset.tab === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var panel = $('panel-' + b.dataset.tab);
+      if(panel) panel.hidden = !on;
+    });
+    ensureData(tab);
+    render();
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectTab(b.dataset.tab); });
+    b.addEventListener('keydown', function(e){
+      if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+      e.preventDefault();
+      var i = tabBtns.indexOf(b);
+      var ni = (i + (e.key==='ArrowRight' ? 1 : tabBtns.length-1)) % tabBtns.length;
+      tabBtns[ni].focus();
+      selectTab(tabBtns[ni].dataset.tab);
+    });
+  });
+
+  // ================= 이벤트: 스도쿠 =================
+  document.querySelectorAll('[data-sd-diff]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.sudoku.diff = b.dataset.sdDiff;
+      setSeg('sdDiffSeg', 'sdDiff', state.sudoku.diff);
+      state.sudoku.showAns = false;
+      regenerateSudoku();
+    });
+  });
+  $('btnSudokuNew').addEventListener('click', function(){ state.sudoku.showAns = false; regenerateSudoku(); });
+  $('btnSudokuAns').addEventListener('click', function(){ state.sudoku.showAns = !state.sudoku.showAns; render(); });
+
+  // ================= 이벤트: 낱말찾기 =================
+  document.querySelectorAll('[data-ws-size]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.word.size = Number(b.dataset.wsSize);
+      setSeg('wsSizeSeg', 'wsSize', state.word.size);
+      state.word.showAns = false;
+      generateWord();
+      render();
+    });
+  });
+  $('btnWordNew').addEventListener('click', function(){ state.word.showAns = false; generateWord(); render(); });
+  $('btnWordAns').addEventListener('click', function(){ state.word.showAns = !state.word.showAns; render(); });
+  var wsTimer = null;
+  $('wsWords').addEventListener('input', function(){
+    clearTimeout(wsTimer);
+    wsTimer = setTimeout(function(){ state.word.showAns = false; generateWord(); render(); }, 300);
+  });
+
+  // ================= 이벤트: 미로 =================
+  document.querySelectorAll('[data-mz-size]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.maze.size = Number(b.dataset.mzSize);
+      setSeg('mzSizeSeg', 'mzSize', state.maze.size);
+      state.maze.showAns = false;
+      generateMaze();
+      render();
+    });
+  });
+  $('btnMazeNew').addEventListener('click', function(){ state.maze.showAns = false; generateMaze(); render(); });
+  $('btnMazeAns').addEventListener('click', function(){ state.maze.showAns = !state.maze.showAns; render(); });
+
+  // ================= 이벤트: 인쇄 설정 =================
+  document.querySelectorAll('#paperSeg button').forEach(function(b){
+    b.addEventListener('click', function(){ state.paper = b.dataset.paper; applyPaper(); render(); });
+  });
+  $('inTitle').addEventListener('input', function(e){ state.title = e.target.value; render(); });
+  $('inName').addEventListener('input', function(e){ state.name = e.target.value; render(); });
+  $('inDate').addEventListener('input', function(e){ state.date = e.target.value; render(); });
+  $('chkAnswers').addEventListener('change', function(e){ state.withAnswers = e.target.checked; render(); });
+  $('btnPrint').addEventListener('click', function(){ window.print(); });
+
+  // ================= 시작 =================
+  applyPaper();
+  selectTab('sudoku');
+
+})();
+</script>
+</body>
+</html>
